@@ -1,0 +1,26 @@
+# אתר עו"ד יאיר אפטרגוט (Next.js + Vercel)
+
+## העלאה לאוויר
+1. מעלים את התיקייה ל-GitHub (או `npx vercel` מהתיקייה).
+2. ב-Vercel: New Project → בוחרים את הריפו → Deploy.
+3. Settings → Environment Variables: ממלאים לפי `.env.example` (טלפון, WhatsApp, GTM, מפתחות Meta).
+4. Settings → Domains: מוסיפים את הדומיין. ב-LiveDNS: רשומת A ל-`76.76.21.21` ו-CNAME של `www` ל-`cname.vercel-dns.com` (Vercel יציג את הערכים המדויקים).
+
+## דפים
+- `/` דף בית · `/road-accidents` · `/work-accidents` · `/bituach-leumi` · `/idf-veterans` · `/terror-victims` · `/insurance-claims`
+- `/privacy`, `/accessibility`
+
+## כותרות דינמיות (Google Ads)
+Final URL suffix ברמת החשבון: `kw={keyword}&utm_source=google&utm_medium=cpc&utm_campaign={campaignid}`
+הכותרת נבחרת מרשימה מאושרת ב-`lib/areas.ts` (שדה `rules`) לפי מילת החיפוש. מילת החיפוש עצמה לעולם לא מודפסת בדף.
+
+## לידים
+`app/api/lead/route.ts`: כל ליד שולח WhatsApp לפונה (תבנית `lead_thanks_case_type`), WhatsApp ליאיר (תבנית `new_lead_alert`), ו-SMS כגיבוי אם WhatsApp נכשל. אפשר גם לשמור ל-Google Sheet דרך `LEADS_WEBHOOK_URL`.
+
+תבנית ליאיר להגשה ב-Meta (UTILITY, he), שם `new_lead_alert`:
+> ליד חדש מהאתר: {{1}}, טלפון {{2}}, תחום: {{3}}. מומלץ לחזור תוך 5 דקות.
+
+## מדידה (GTM-KNR636BM)
+הטופס דוחף ל-dataLayer אירוע `generate_lead` עם `lead_source`, `lead_area` ו-`user_data.phone_number` (ל-Enhanced Conversions).
+ב-GTM: טריגר Custom Event `generate_lead` → תג GA4 Event + תג Google Ads Conversion (AW-18617723094).
+קליקים על טלפון/WhatsApp: טריגר Click URL מתחיל ב-`tel:` / `https://wa.me`.

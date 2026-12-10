@@ -1,0 +1,165 @@
+import Link from "next/link";
+import Icon from "./Icon";
+import LeadForm from "./LeadForm";
+import { AREAS, type Area } from "@/lib/areas";
+import { SITE, telHref, waHref } from "@/lib/site";
+
+export function Hero({ h1, sub, area, points }: { h1: string; sub: string; area?: Area; points: string[] }) {
+  return (
+    <section className="hero">
+      <svg className="flourish" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-40 560 C 200 600, 380 470, 520 330 C 640 200, 700 60, 640 70 C 580 80, 560 260, 620 420 C 660 520, 760 520, 900 420 C 1020 330, 1120 250, 1260 170" />
+      </svg>
+      <div className="hero-in">
+        <div className="hero-copy">
+          <p className="kicker">{area ? area.name : "משרד עורכי דין לנזקי גוף"} · {SITE.city}</p>
+          <h1>{h1}</h1>
+          <p className="hero-sub">{sub}</p>
+          <ul className="ticks">{points.map((p) => <li key={p}><Icon name="check" size={18} />{p}</li>)}</ul>
+          <div className="hero-cta">
+            <a href={telHref()} className="btn-gold"><Icon name="phone" size={18} />התקשרו: <span dir="ltr">{SITE.phone}</span></a>
+            <a href={waHref()} className="btn-line" target="_blank" rel="noopener"><Icon name="wa" size={18} />WhatsApp</a>
+          </div>
+        </div>
+        <figure className="hero-pic">
+          <img src="/images/yair.jpg" alt='עו"ד יאיר אפטרגוט' width={900} height={1350} />
+          <figcaption><b>עו"ד יאיר אפטרגוט</b><span>נכה צה"ל, לוחם וחובש קרבי בגולני</span></figcaption>
+        </figure>
+        <div className="hero-form" id="form">
+          <LeadForm source="hero" area={area?.slug} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Proof() {
+  const items = [
+    ["הוכשר בביטוח הלאומי", "התמחות בלשכה המשפטית, מחוז חיפה"],
+    ["נכה צה\"ל בעצמו", "מכיר את הוועדות מניסיון אישי"],
+    ["כעשור בעולם הביטוח", "קורא כל פוליסה ומזהה כל זכות"],
+    ["ליווי אישי וזמין", "יאיר מטפל בתיק שלכם בעצמו"],
+  ];
+  return (
+    <section className="proof" aria-label="למה אנחנו">
+      {items.map(([t, d]) => <div key={t}><b>{t}</b><span>{d}</span></div>)}
+    </section>
+  );
+}
+
+export function AreaGrid({ exclude }: { exclude?: string }) {
+  return (
+    <section className="band areas">
+      <h2>{exclude ? "תחומים נוספים במשרד" : "במה נוכל לעזור לכם"}</h2>
+      <div className="grid">
+        {AREAS.filter((a) => a.slug !== exclude).map((a) => (
+          <Link key={a.slug} href={`/${a.slug}`} className="card">
+            <span className="ic"><Icon name={a.icon} size={30} /></span>
+            <b>{a.name}</b>
+            <span>{a.short}</span>
+            <em>לפרטים ←</em>
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function Rights({ area }: { area: Area }) {
+  return (
+    <section className="band rights">
+      <h2>מה מגיע לכם</h2>
+      <div className="rgrid">
+        {area.rights.map((r) => <div key={r.t}><b>{r.t}</b><p>{r.d}</p></div>)}
+      </div>
+    </section>
+  );
+}
+
+export function Tracks({ area }: { area: Area }) {
+  if (!area.tracks) return null;
+  return (
+    <section className="band tracks">
+      <h2>שני מסלולי פיצוי, תיק אחד</h2>
+      <div className="tgrid">
+        {area.tracks.map((t, i) => (
+          <div key={t.t} className={i === 2 ? "join" : ""}>
+            <span className="tn">{i === 2 ? "+" : i + 1}</span>
+            <b>{t.t}</b>
+            <p>{t.d}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function About({ short }: { short?: boolean }) {
+  return (
+    <section className="band about" id="about">
+      <div className="about-in">
+        <img src="/images/yair.jpg" alt='עו"ד יאיר אפטרגוט' width={900} height={1350} loading="lazy" />
+        <div>
+          <h2>מי שעבר את זה בעצמו, יודע להילחם בשבילכם</h2>
+          <p>עו"ד יאיר אפטרגוט מתמחה בייצוג נפגעי גוף ובמיצוי זכויות מול המוסד לביטוח לאומי, משרד הביטחון וחברות הביטוח. המשרד, הממוקם בקריית אתא, מעניק ללקוחותיו ליווי אישי, מקצועי וצמוד, מהגשת התביעה הראשונה ועד קבלת מלוא הפיצוי המגיע להם.</p>
+          <p>יאיר שירת כלוחם וכחובש קרבי בגדוד 51 של חטיבת גולני, ונפגע במהלך שירותו הצבאי. כנכה צה"ל, הוא מכיר מניסיונו האישי את הדרך הארוכה מול הוועדות הרפואיות והרשויות, ואת המשמעות האמיתית של פגיעה גופנית על החיים.</p>
+          {!short && (
+            <>
+              <p>את התמחותו עשה בלשכה המשפטית של המוסד לביטוח לאומי בחיפה, שם הכין כתבי טענות וחוות דעת משפטיות, טיפל בערעורים וסייע בייצוג בבתי הדין האזוריים לעבודה. ההיכרות מבפנים עם שיקולי המוסד מעניקה ללקוחותיו יתרון ממשי, כבר משלב הגשת התביעה.</p>
+              <p>לאחר הסמכתו צבר ניסיון במשרדים מובילים בתחום הנזיקין, בוועדות רפואיות ובוועדות ערר, בבתי משפט, בעריכת תחשיבי נזק ובמשא ומתן מול חברות הביטוח. לצד זאת הוא מביא כעשור של ניסיון בעולם הביטוח, בפוליסות בריאות, סיעוד, חיים ורכב.</p>
+            </>
+          )}
+          <a href="#form" className="btn-gold">לבדיקת זכויות ללא עלות</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Process() {
+  const steps = [
+    ["שיחת ייעוץ", "מספרים לנו מה קרה. בודקים יחד אילו זכויות קיימות, בלי עלות ובלי התחייבות."],
+    ["בניית התיק", "אוספים מסמכים רפואיים וחוות דעת, וממלאים את הטפסים בדיוק הנדרש."],
+    ["ייצוג בוועדות", "מכינים אתכם לוועדה הרפואית ומלווים אתכם בה, וגם בערר אם צריך."],
+    ["קבלת הפיצוי", "משא ומתן או הליך משפטי, עד שהכסף שמגיע לכם בחשבון."],
+  ];
+  return (
+    <section className="band process">
+      <h2>איך זה עובד</h2>
+      <ol>{steps.map(([t, d], i) => <li key={t}><span className="n">{i + 1}</span><b>{t}</b><p>{d}</p></li>)}</ol>
+    </section>
+  );
+}
+
+const GENERAL_FAQ = [
+  { q: "כמה עולה הייעוץ הראשוני?", a: "הייעוץ הראשוני ללא עלות וללא התחייבות. נבדוק את המקרה ונגיד לכם בכנות אם יש לכם תביעה." },
+  { q: "איך משלמים שכר טרחה?", a: "ברוב התיקים שכר הטרחה הוא אחוז מהסכום שמתקבל בפועל, בהתאם לתקרות שבחוק." },
+  { q: "אני גר רחוק מקריית אתא, אפשר לעבוד איתכם?", a: "כן. אפשר לנהל את רוב התיק בטלפון, ב-WhatsApp ובפגישות וידאו, ויאיר מגיע לוועדות ולדיונים." },
+];
+
+export function Faq({ items }: { items?: { q: string; a: string }[] }) {
+  const all = [...(items || []), ...GENERAL_FAQ];
+  return (
+    <section className="band faq">
+      <h2>שאלות נפוצות</h2>
+      <div className="faq-list">
+        {all.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: all.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }) }} />
+    </section>
+  );
+}
+
+export function Closing({ area }: { area?: Area }) {
+  return (
+    <section className="closing">
+      <div className="closing-in">
+        <div>
+          <h2>כל יום שעובר יכול לעלות לכם בזכויות</h2>
+          <p>השאירו פרטים עכשיו, ויאיר יחזור אליכם בהקדם לשיחת ייעוץ ללא עלות.</p>
+        </div>
+        <LeadForm source="closing" area={area?.slug} title="" compact idPrefix="cl" />
+      </div>
+    </section>
+  );
+}
