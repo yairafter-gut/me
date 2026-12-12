@@ -12,7 +12,7 @@ export function Header() {
       </Link>
       <nav className="nav" aria-label="תחומים">
         {AREAS.slice(0, 4).map((a) => <Link key={a.slug} href={`/${a.slug}`}>{a.name}</Link>)}
-        <Link href="/#about">אודות</Link>
+        <Link href="/about">אודות</Link>
       </nav>
       <a className="hdr-call" href={telHref()}><Icon name="phone" size={18} /><span dir="ltr">{SITE.phone}</span></a>
     </header>
