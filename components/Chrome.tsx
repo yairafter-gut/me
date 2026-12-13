@@ -53,7 +53,7 @@ export function Footer() {
             <li><a href={telHref()} dir="ltr">{SITE.phone}</a></li>
             <li><a href={waHref()} target="_blank" rel="noopener">WhatsApp</a></li>
             <li><a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a></li>
-            <li><a href={SITE.gbp} target="_blank" rel="noopener">{SITE.street}, {SITE.city}</a></li>
+            <li><a href={SITE.gbp} target="_blank" rel="noopener">המשרד שלנו ב{SITE.city}: {SITE.street}</a></li>
             <li><a href={SITE.gbp} target="_blank" rel="noopener">ביקורות והגעה ב-Google</a></li>
           </ul>
         </div>
