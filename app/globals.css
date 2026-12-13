@@ -566,3 +566,44 @@ main > .desk-page:first-child { padding-top: calc(66px + clamp(32px, 5vw, 64px))
 .pop-areas label:hover span { border-color: var(--gold); background: #fff; }
 .pop-back { border: 0; background: none; color: var(--navy); font: inherit; font-size: 14px; padding: 6px 0; margin-bottom: 6px; cursor: pointer; text-decoration: underline; }
 @media (min-width: 720px) { .pop-areas { grid-template-columns: 1fr 1fr; } .pop-areas legend { grid-column: 1 / -1; } }
+
+/* ── hero v3: headline beside Yair's portrait, one consultation button instead of an open form ── */
+.hero-in { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); grid-template-areas: "head pic" "rest pic"; align-items: end; row-gap: 0; }
+.hero-head { grid-area: head; align-self: end; padding-top: 8px; }
+.hero-rest { grid-area: rest; align-self: start; padding-bottom: 56px; }
+.hero-pic { display: block; grid-area: pic; max-width: 420px; justify-self: center; width: 100%; }
+.hero-cta { align-items: center; }
+.btn-consult { min-height: 56px; padding: 0 28px; font-size: 18px; box-shadow: 0 12px 30px -8px rgba(198,164,100,.6); }
+.hero-alt { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero-alt .btn-line { min-height: 48px; padding: 0 16px; font-weight: 500; }
+@media (max-width: 1100px) {
+  .hero-in { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); grid-template-areas: "head pic" "rest pic"; }
+  .hero-pic { display: block; }
+}
+@media (max-width: 720px) {
+  .hero { padding-top: 20px; }
+  .hero-in { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); grid-template-areas: "head pic" "rest rest"; column-gap: 12px; align-items: end; }
+  .hero-head { align-self: center; padding: 0 0 14px; }
+  .hero h1 { font-size: clamp(25px, 7.2vw, 34px); line-height: 1.12; margin: 0; }
+  .kicker { font-size: 12px; padding: 3px 10px; margin-bottom: 10px; }
+  .hero-pic img { aspect-ratio: 3 / 4.3; }
+  .hero-pic figcaption { inset-inline: 6px; bottom: 8px; padding: 6px 8px; }
+  .hero-pic b { font-size: 13px; }
+  .hero-pic span { display: none; }
+  .hero-rest { padding: 18px 0 26px; border-top: 1px solid rgba(198,164,100,.35); }
+  .hero-cta { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+  .btn-consult { justify-content: center; width: 100%; }
+  .hero-alt { display: grid; grid-template-columns: 1fr 1fr; }
+  .hero-alt .btn-line { justify-content: center; }
+  .hero-alt .btn-line span[dir] { font-size: 15px; }
+}
+
+/* page background: warm ivory instead of bright white (cards stay white for lift) */
+:root { --paper: #f7f5f0; }
+body { background: var(--paper); }
+.about, .legal-body { background: transparent; }
+.desk { background: linear-gradient(180deg, #efece4, var(--paper)); }
+.areas { background: linear-gradient(180deg, var(--paper) 0%, #ece7dc 100%); }
+.reviews { background: #efebe2; }
+.card { background: rgba(255,255,255,.85); }
+@media (max-width: 720px) { .hero-head .kicker { display: none; } }

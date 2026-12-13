@@ -23,9 +23,18 @@ export default function Popup({ area }: { area?: string }) {
     };
     const t = setTimeout(show, 20000);
     const onLeave = (e: MouseEvent) => { if (!e.relatedTarget && e.clientY <= 0) show(); };
+    // opened on request by a "consultation" button (ConsultButton): always opens, even after the timed one
+    const onAsk = (e: Event) => {
+      const a = (e as CustomEvent<string | undefined>).detail || area;
+      try { sessionStorage.setItem("ya_pop", "1"); } catch {}
+      back.current = document.activeElement as HTMLElement;
+      setPick(a); setStep(a ? 2 : 1); setOpen(true);
+    };
+    (window as unknown as { __yaPop?: boolean }).__yaPop = true;
     document.addEventListener("mouseout", onLeave);
-    return () => { clearTimeout(t); document.removeEventListener("mouseout", onLeave); };
-  }, []);
+    window.addEventListener("ya:consult", onAsk);
+    return () => { clearTimeout(t); document.removeEventListener("mouseout", onLeave); window.removeEventListener("ya:consult", onAsk); (window as unknown as { __yaPop?: boolean }).__yaPop = false; };
+  }, [area]);
 
   useEffect(() => {
     if (!open) return;

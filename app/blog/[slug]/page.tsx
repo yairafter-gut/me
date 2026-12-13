@@ -9,6 +9,7 @@ import { Faq, Closing } from "@/components/Sections";
 import LeadForm from "@/components/LeadForm";
 import Icon from "@/components/Icon";
 import Popup from "@/components/Popup";
+import ConsultButton from "@/components/ConsultButton";
 
 type P = Promise<{ slug: string }>;
 type SP = Promise<Record<string, string | string[] | undefined>>;
@@ -84,7 +85,7 @@ export default async function PostPage({ params, searchParams }: { params: P; se
                 <aside className="post-cta">
                   <b>רוצים לדעת מה מגיע לכם?</b>
                   <span>בדיקת זכויות ראשונית ללא התחייבות.</span>
-                  <a href="#form" className="btn-gold">השאירו פרטים</a>
+                  <ConsultButton area={post.area}>השאירו פרטים</ConsultButton>
                 </aside>
               )}
             </section>
@@ -93,7 +94,7 @@ export default async function PostPage({ params, searchParams }: { params: P; se
           {area && <p className="post-area">עוד על התחום: <Link href={`/${area.slug}`}>עורך דין {area.name} ←</Link></p>}
         </article>
 
-        <aside className="post-side" id="form">
+        <aside className="post-side">
           <div className="post-side-in">
             <LeadForm source={`blog:${post.slug}`} area={post.area} />
             <div className="post-side-cta">
