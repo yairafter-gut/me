@@ -76,7 +76,7 @@ export default function Popup({ area }: { area?: string }) {
           ) : (
             <>
               {!area && <button type="button" className="pop-back" onClick={() => setStep(1)}>→ חזרה לבחירת תחום</button>}
-              <LeadForm source="popup" area={pick} title="השאירו שם וטלפון, ויאיר יחזור אליכם" compact idPrefix="pop" />
+              <LeadForm source="popup" area={pick} title="השאירו שם וטלפון, ויאיר יחזור אליכם מייד" compact idPrefix="pop" />
             </>
           )}
         </div>
