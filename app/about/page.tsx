@@ -1,4 +1,5 @@
 import JsonLd from "@/components/JsonLd";
+import { pageMeta, SEO } from "@/lib/seo";
 import { page, ID } from "@/lib/schema";
 import Link from "next/link";
 import Icon from "@/components/Icon";
@@ -8,11 +9,7 @@ import { AREAS, pickHeadline } from "@/lib/areas";
 import Reviews from "@/components/Reviews";
 import { SITE, telHref, waHref } from "@/lib/site";
 
-export const metadata = {
-  title: 'אודות עו"ד יאיר אפטרגוט',
-  description: 'עו"ד יאיר אפטרגוט: לוחם וחובש קרבי בגולני ונכה צה"ל, הוכשר בלשכה המשפטית של הביטוח הלאומי. ייצוג נפגעי גוף ומיצוי זכויות בקריית אתא.',
-  alternates: { canonical: "/about" },
-};
+export const metadata = pageMeta("/about");
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
@@ -26,7 +23,7 @@ export default async function AboutPage({ searchParams }: { searchParams: SP }) 
   const h1 = hit ? `נעים להכיר, אני יאיר. עורך דין ${hit.area.name}.` : A.hero.title;
   return (
     <div className="ab">
-      <JsonLd data={page({ path: "/about", name: metadata.title, description: metadata.description, type: "AboutPage", crumbs: [{ name: "אודות" }], about: { "@id": ID.person }, image: "/images/about-suit.jpg", extra: [{ "@type": "ProfilePage", "@id": `${SITE.url}/about#profile`, url: `${SITE.url}/about`, mainEntity: { "@id": ID.person } }] })} />
+      <JsonLd data={page({ path: "/about", name: SEO["/about"].title, description: SEO["/about"].description, type: "AboutPage", crumbs: [{ name: "אודות" }], about: { "@id": ID.person }, image: "/images/about-suit.jpg", extra: [{ "@type": "ProfilePage", "@id": `${SITE.url}/about#profile`, url: `${SITE.url}/about`, mainEntity: { "@id": ID.person } }] })} />
       {/* 1. hero: full-bleed portrait under a petrol gradient */}
       <section className="ab-hero">
         <img src={A.hero.img} alt='עו"ד יאיר אפטרגוט' width={1100} height={1650} fetchPriority="high" />
@@ -52,7 +49,7 @@ export default async function AboutPage({ searchParams }: { searchParams: SP }) 
       {A.slides.map((s, i) => (
         <section key={s.title} className={`ab-slide${i % 2 ? " flip" : ""}`}>
           <figure>
-            <img src={s.img} alt="" width={1100} height={1650} loading="lazy" />
+            <img src={s.img} alt={`עו"ד יאיר אפטרגוט: ${s.title.replace(/\.$/, "")}`} width={1100} height={1650} loading="lazy" decoding="async" />
             <figcaption><span className="ab-no">{String(i + 2).padStart(2, "0")}</span><h2>{s.title}</h2></figcaption>
           </figure>
           <div className="ab-slide-tx">{s.text.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}</div>
@@ -76,7 +73,7 @@ export default async function AboutPage({ searchParams }: { searchParams: SP }) 
 
       {/* 6. why us */}
       <section className="ab-hero ab-why">
-        <img src={A.why.img} alt="" width={1100} height={1650} loading="lazy" />
+        <img src={A.why.img} alt='עו"ד יאיר אפטרגוט, עורך דין נזקי גוף בקריית אתא' width={1100} height={1650} loading="lazy" decoding="async" />
         <div className="ab-hero-tx">
           <h2>{A.why.title}</h2>
           <p className="ab-intro">{A.why.text}</p>

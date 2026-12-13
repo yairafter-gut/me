@@ -1,16 +1,19 @@
 import JsonLd from "@/components/JsonLd";
+import PageIcon from "@/components/PageIcon";
+import { pageMeta, SEO } from "@/lib/seo";
 import { page } from "@/lib/schema";
 import { SITE } from "@/lib/site";
 
-export const metadata = { title: "הצהרת נגישות", alternates: { canonical: "/accessibility" } };
+export const metadata = pageMeta("/accessibility");
 
 // Accessibility statement per Equal Rights for Persons with Disabilities (Service Accessibility) Regulations 2013, reg. 35.
 export default function A11yStatement() {
   const tel = `tel:${SITE.phone.replace(/[^0-9+]/g, "")}`;
   return (
     <article className="legal">
-      <JsonLd data={page({ path: "/accessibility", name: "הצהרת נגישות", crumbs: [{ name: "הצהרת נגישות" }] })} />
+      <JsonLd data={page({ path: "/accessibility", name: "הצהרת נגישות", description: SEO["/accessibility"].description, crumbs: [{ name: "הצהרת נגישות" }] })} />
       <header className="legal-hd">
+        <PageIcon name="a11y" />
         <p className="legal-kick">מידע משפטי</p>
         <h1>הצהרת נגישות.</h1>
         <p>עדכון אחרון: דצמבר 2026</p>

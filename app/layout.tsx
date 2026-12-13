@@ -6,16 +6,21 @@ import { Header, Footer, StickyBar } from "@/components/Chrome";
 import { SITE } from "@/lib/site";
 import Cookies from "@/components/Cookies";
 import A11y from "@/components/A11y";
+import WaPrefill from "@/components/WaPrefill";
 import JsonLd from "@/components/JsonLd";
 import { siteGraph } from "@/lib/schema";
+import { SEO, OG_IMAGE } from "@/lib/seo";
 
 const text = Heebo({ subsets: ["hebrew", "latin"], weight: ["400", "500", "700", "800"], variable: "--f-text" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: `${SITE.name} | נזקי גוף, ביטוח לאומי ונכי צה"ל | קריית אתא`, template: `%s | ${SITE.name}` },
-  description: 'עו"ד יאיר אפטרגוט: תאונות דרכים, תאונות עבודה, ביטוח לאומי, נכי צה"ל, נפגעי איבה ותביעות ביטוח. ייעוץ ראשוני ללא התחייבות.',
-  openGraph: { type: "website", locale: "he_IL", siteName: SITE.name, images: [{ url: "/images/yair.jpg", width: 900, height: 1350, alt: SITE.name }] },
+  title: { default: SEO["/"].title, template: `%s | ${SITE.name}` },
+  description: SEO["/"].description,
+  applicationName: SITE.name,
+  authors: [{ name: SITE.name, url: `${SITE.url}/about` }],
+  openGraph: { type: "website", locale: "he_IL", siteName: SITE.name, images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
   formatDetection: { telephone: false },
 };
 
@@ -38,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <StickyBar />
         <Cookies />
         <A11y />
+        <WaPrefill />
       </body>
     </html>
   );

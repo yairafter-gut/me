@@ -107,7 +107,7 @@ export function crumbs(items: Crumb[], pageUrl: string) {
 }
 
 /** WebPage node (+ breadcrumb) for any page. type: WebPage, AboutPage, ContactPage, CollectionPage... */
-export function page(o: { path: string; name: string; description?: string; type?: string; crumbs?: Crumb[]; about?: object; extra?: object[]; image?: string }) {
+export function page(o: { path: string; name: string; description?: string; type?: string; crumbs?: Crumb[]; about?: object; extra?: object[]; image?: string; props?: object }) {
   const url = o.path === "/" ? U : `${U}${o.path}`;
   const graph: object[] = [
     {
@@ -122,6 +122,7 @@ export function page(o: { path: string; name: string; description?: string; type
       publisher: { "@id": ID.office },
       primaryImageOfPage: { "@type": "ImageObject", url: `${U}${o.image || "/images/yair.jpg"}` },
       ...(o.crumbs ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
+      ...(o.props || {}),
     },
     ...(o.crumbs ? [crumbs(o.crumbs, url)] : []),
     ...(o.extra || []),

@@ -44,6 +44,7 @@ h2 { font-size: clamp(28px, 3.4vw, 40px); color: var(--navy); }
 .kicker { color: var(--gold-2); font-size: 15px; margin: 0 0 12px; }
 .hero h1 { font-size: clamp(32px, 3.7vw, 50px); color: #fff; }
 .hero-sub { font-size: 18px; color: #dbe2f2; max-width: 34em; margin: 0 0 18px; }
+h2.hero-sub { font-family: inherit; font-weight: 400; line-height: 1.6; letter-spacing: normal; text-wrap: wrap; }
 .ticks { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 8px; }
 .ticks li { display: flex; gap: 10px; align-items: center; }
 .ticks svg { color: var(--gold); flex: none; }
@@ -720,3 +721,44 @@ body { background: var(--paper); }
 .pop-areas label { background: rgba(255,255,255,.7); }
 /* mobile: first screen leaves a ~40px peek of the next band above the sticky bar, so it is clear the page scrolls */
 @media (max-width: 720px) { .hero { min-height: calc(100svh - 64px - 70px); } }
+/* mobile hero: always clear the floating header (long dynamic H1s used to slide under it) */
+@media (max-width: 720px) { .hero { padding-top: 78px; } .hero-pic { margin-top: 0; } }
+
+/* FAQ page (/faq) + "more questions" link */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.btn-navy { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; }
+.btn-navy:hover { background: var(--navy-3); }
+.faq-more { text-align: center; margin-top: 28px; }
+.faqp-body { max-width: 860px; margin: 0 auto; padding: clamp(24px, 4vw, 48px) max(5vw, 16px) 24px; }
+.faqp-tools { position: sticky; top: 76px; z-index: 5; background: var(--paper); padding: 12px 0 14px; border-bottom: 1px solid var(--line); }
+.faqp-search { display: flex; align-items: center; gap: 10px; background: var(--cream-in); border: 1.5px solid var(--line); border-radius: 999px; padding: 0 18px; min-height: 54px; color: var(--muted); box-shadow: 0 4px 18px rgba(22,38,79,.06); }
+.faqp-search:focus-within { border-color: var(--navy); }
+.faqp-search input { flex: 1; border: 0; outline: 0; background: transparent; font: inherit; font-size: 17px; color: var(--ink); min-height: 50px; }
+.faqp-search input::-webkit-search-cancel-button { display: none; }
+.faqp-search button { border: 0; background: var(--mist); color: var(--navy); width: 32px; height: 32px; border-radius: 50%; font-size: 20px; cursor: pointer; }
+.faqp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; scrollbar-width: none; padding-bottom: 2px; }
+.faqp-chips::-webkit-scrollbar { display: none; }
+.faqp-chips button { flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--cream-in); color: var(--navy); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.faqp-chips button small { color: var(--muted); font-weight: 500; margin-inline-start: 2px; }
+.faqp-chips button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.faqp-chips button[aria-pressed="true"] small { color: var(--gold-2); }
+.faqp-group { margin-top: clamp(28px, 4vw, 44px); }
+.faqp-group h2 { font-size: clamp(24px, 2.6vw, 30px); text-align: start; margin: 0 0 4px; }
+.faqp-group .faq-list { max-width: none; }
+.faqp-link { color: var(--blue); font-weight: 600; white-space: nowrap; }
+.faqp-empty { text-align: center; padding: 40px 0; color: var(--muted); }
+.faqp-note { max-width: 860px; margin: 0 auto; padding: 8px max(5vw, 16px) 48px; font-size: 14px; color: var(--muted); }
+@media (max-width: 760px) { .faqp-tools { top: 64px; } .faqp-chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * max(5vw, 16px)); padding-inline: max(5vw, 16px); } }
+.faqp-chips button:disabled { opacity: .4; cursor: default; }
+/* cream instead of bright white on every form and card surface (Dan, 13.12) */
+:root { --cream: #faf6ec; --cream-in: #fffcf4; }
+.lead, .closing .lead, .pop, .pop-bd { background: var(--cream); }
+.lead input[type=text], .lead input[type=tel], .lead textarea, .lead select { background: var(--cream-in); border-color: #d8cfbd; }
+.pop-areas label { background: rgba(255,252,244,.8); }
+.pop-areas span::before, .pop-areas label:hover span { background: var(--cream-in); }
+.card, .rv-card, .desk-card, .a11y-panel, .ct-list li, .tgrid div, .rv-nav, .ck-no, .a11y-grid button, .a11y-size-row button { background: var(--cream); }
+.desk-card:hover { background: #f4eedf; }
+/* anchor jumps (#form etc.) land below the floating header */
+[id] { scroll-margin-top: 88px; }
+.wa-inline { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.wa-inline:hover { color: var(--gold-2, var(--gold)); }

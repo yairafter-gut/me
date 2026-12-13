@@ -1,15 +1,18 @@
 import JsonLd from "@/components/JsonLd";
+import PageIcon from "@/components/PageIcon";
+import { pageMeta, SEO } from "@/lib/seo";
 import { page } from "@/lib/schema";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 
-export const metadata = { title: "תנאי שימוש ומידע משפטי", alternates: { canonical: "/terms" } };
+export const metadata = pageMeta("/terms");
 
 export default function Terms() {
   return (
     <article className="legal">
-      <JsonLd data={page({ path: "/terms", name: "תנאי שימוש ומידע משפטי", crumbs: [{ name: "תנאי שימוש ומידע משפטי" }] })} />
+      <JsonLd data={page({ path: "/terms", name: "תנאי שימוש ומידע משפטי", description: SEO["/terms"].description, crumbs: [{ name: "תנאי שימוש ומידע משפטי" }] })} />
       <header className="legal-hd">
+        <PageIcon name="doc" />
         <p className="legal-kick">מידע משפטי</p>
         <h1>תנאי שימוש ומידע משפטי.</h1>
         <p>עדכון אחרון: דצמבר 2026</p>

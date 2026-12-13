@@ -4,10 +4,11 @@ import LeadForm from "./LeadForm";
 import ConsultButton from "./ConsultButton";
 import { AREAS, type Area } from "@/lib/areas";
 import { SITE, telHref, waHref } from "@/lib/site";
+import { GENERAL_FAQ, AREA_TOPIC } from "@/lib/faq";
 
-export function Hero({ h1, sub, area, points }: { h1: string; sub: string; area?: Area; points: string[] }) {
+export function Hero({ h1, sub, area, points, subH2 }: { h1: string; sub: string; area?: Area; points: string[]; subH2?: boolean }) {
   return (
-    <section className="hero">
+    <section className="hero" data-area={area?.name}>
       <svg className="flourish" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <path d="M-40 560 C 200 600, 380 470, 520 330 C 640 200, 700 60, 640 70 C 580 80, 560 260, 620 420 C 660 520, 760 520, 900 420 C 1020 330, 1120 250, 1260 170" />
       </svg>
@@ -21,7 +22,7 @@ export function Hero({ h1, sub, area, points }: { h1: string; sub: string; area?
           <figcaption><b>עו"ד יאיר אפטרגוט</b><span>נכה צה"ל, לוחם וחובש קרבי בגולני</span></figcaption>
         </figure>
         <div className="hero-rest">
-          <p className="hero-sub">{sub}</p>
+          {subH2 ? <h2 className="hero-sub">{sub}</h2> : <p className="hero-sub">{sub}</p>}
           <ul className="ticks">{points.map((p) => <li key={p}><Icon name="check" size={18} />{p}</li>)}</ul>
           <div className="hero-cta">
             <ConsultButton area={area?.slug} className="btn-gold btn-consult">לייעוץ ראשוני ללא התחייבות <span aria-hidden="true">←</span></ConsultButton>
@@ -99,11 +100,11 @@ export function Tracks({ area }: { area: Area }) {
   );
 }
 
-export function About({ short }: { short?: boolean }) {
+export function About({ short, alt = 'עו"ד יאיר אפטרגוט, עורך דין נזקי גוף בקריית אתא' }: { short?: boolean; alt?: string }) {
   return (
     <section className="band about" id="about">
       <div className="about-in">
-        <img src="/images/about-shirt-smile.jpg" alt='עו"ד יאיר אפטרגוט' width={900} height={1350} loading="lazy" />
+        <img src="/images/about-shirt-smile.webp" alt={alt} width={900} height={1350} loading="lazy" decoding="async" />
         <div>
           <h2>מי שעבר את זה בעצמו, יודע להילחם בשבילכם</h2>
           <p>עו"ד יאיר אפטרגוט מתמחה בייצוג נפגעי גוף ובמיצוי זכויות מול המוסד לביטוח לאומי, משרד הביטחון וחברות הביטוח. המשרד, הממוקם בקריית אתא, מעניק ללקוחותיו ליווי אישי, מקצועי וצמוד, מהגשת התביעה הראשונה ועד קבלת מלוא הפיצוי המגיע להם.</p>
@@ -123,7 +124,7 @@ export function About({ short }: { short?: boolean }) {
 
 export function Process() {
   const steps = [
-    ["שיחת ייעוץ", "מספרים לנו מה קרה. בודקים יחד אילו זכויות קיימות, בלי עלות ובלי התחייבות."],
+    ["שיחת ייעוץ", "מספרים לנו מה קרה. בודקים יחד אילו זכויות קיימות, בלי התחייבות."],
     ["בניית התיק", "אוספים מסמכים רפואיים וחוות דעת, וממלאים את הטפסים בדיוק הנדרש."],
     ["ייצוג בוועדות", "מכינים אתכם לוועדה הרפואית ומלווים אתכם בה, וגם בערר אם צריך."],
     ["קבלת הפיצוי", "משא ומתן או הליך משפטי, עד שהכסף שמגיע לכם בחשבון."],
@@ -136,12 +137,8 @@ export function Process() {
   );
 }
 
-const GENERAL_FAQ = [
-  { q: "מה קורה בשיחת הייעוץ הראשונית?", a: "מספרים ליאיר מה קרה, והוא בודק איתכם אילו זכויות ותביעות רלוונטיות למקרה שלכם. השיחה אינה מחייבת אתכם להמשיך." },
-  { q: "אני גר רחוק מקריית אתא, אפשר לעבוד איתכם?", a: "כן. אפשר לנהל את רוב התיק בטלפון, ב-WhatsApp ובפגישות וידאו, ויאיר מגיע לוועדות ולדיונים." },
-];
 
-export function Faq({ items }: { items?: { q: string; a: string }[] }) {
+export function Faq({ items, area }: { items?: { q: string; a: string }[]; area?: string }) {
   const all = [...(items || []), ...GENERAL_FAQ];
   return (
     <section className="band faq">
@@ -149,7 +146,8 @@ export function Faq({ items }: { items?: { q: string; a: string }[] }) {
       <div className="faq-list">
         {all.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
       </div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: all.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }) }} />
+      <p className="faq-more"><Link href={area && AREA_TOPIC[area] ? `/faq?topic=${AREA_TOPIC[area]}` : "/faq"} className="btn-navy">לעוד שאלות ותשובות <span aria-hidden="true">←</span></Link></p>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: all.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }).replace(/</g, "\\u003c") }} />
     </section>
   );
 }

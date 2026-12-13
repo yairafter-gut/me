@@ -19,5 +19,5 @@ export const SITE = {
 export const MAP_EMBED = "https://maps.google.com/maps?q=" + encodeURIComponent("יאיר אפטרגוט עורך דין, בית לחם 6, קריית אתא") + "&z=16&hl=iw&output=embed";
 
 export const telHref = () => `tel:${SITE.phone.replace(/[^0-9+]/g, "")}`;
-export const waHref = (text = "שלום, אשמח לייעוץ ראשוני") =>
+export const waHref = (text = "שלום יאיר, אשמח לייעוץ") =>
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;

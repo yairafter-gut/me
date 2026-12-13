@@ -1,7 +1,7 @@
 // About page copy. Edit text here; the page layout lives in app/about/page.tsx.
 export const ABOUT = {
   hero: {
-    img: "/images/about-suit-smile.jpg",
+    img: "/images/about-suit-smile.webp",
     kicker: 'עו"ד יאיר אפטרגוט · נזקי גוף ומיצוי זכויות · קריית אתא',
     title: "נעים להכיר, אני יאיר.",
     sub: "כי מי שעבר את זה בעצמו, יודע להילחם בשבילך.",
@@ -15,7 +15,7 @@ export const ABOUT = {
   },
   slides: [
     {
-      img: "/images/about-shirt.jpg",
+      img: "/images/about-shirt.webp",
       title: "ידע רפואי שעובד בשבילך.",
       text: [
         "הרקע של יאיר כחובש קרבי מעניק לו הבנה רפואית שנדירה אצל עורכי דין. הוא קורא מסמכים רפואיים ומבין אבחנות ופגיעות, ויודע לזהות מה חסר בתיק כבר בשלב מוקדם.",
@@ -23,7 +23,7 @@ export const ABOUT = {
       ],
     },
     {
-      img: "/images/about-suit.jpg",
+      img: "/images/about-suit.webp",
       title: "הכשרה בלב הביטוח הלאומי.",
       text: [
         "את התמחותו עשה בלשכה המשפטית של המוסד לביטוח לאומי בחיפה. שם הכין כתבי טענות וחוות דעת, טיפל בערעורים וסייע בייצוג בבתי הדין האזוריים לעבודה. ההיכרות מבפנים עם שיקולי המוסד מעניקה ללקוחותיו יתרון ממשי.",
@@ -34,7 +34,7 @@ export const ABOUT = {
   areasTitle: "במה אנחנו מתמחים.",
   areasSub: "רק מתחילים בשיחה, ויאיר בודק בעצמו מה מגיע לך.",
   why: {
-    img: "/images/about-shirt-smile.jpg",
+    img: "/images/about-shirt-smile.webp",
     title: "אצלנו התיק שלך הוא לא עוד מספר.",
     text: "יאיר מלווה כל לקוח באופן אישי, בשקיפות מלאה ובזמינות גבוהה, עד להשגת מלוא הזכויות. כתושב קריית אתא, המשרד שלו קרוב אליכם, ויש בו חניה.",
   },

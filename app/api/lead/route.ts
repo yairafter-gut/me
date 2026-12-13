@@ -10,6 +10,7 @@ import { areaBySlug } from "@/lib/areas";
   OWNER_WHATSAPP            Yair's mobile, e.g. 9725XXXXXXXX
   TWILIO_SID / TWILIO_TOKEN / TWILIO_FROM   optional SMS fallback
   LEADS_WEBHOOK_URL         optional: Google Apps Script / Make / Zapier URL that stores the lead (e.g. in a Sheet)
+  LEADS_WEBHOOK_SECRET      optional: shared secret sent as "secret" in the body; the Sheet script should reject other requests
 */
 
 const GRAPH = "https://graph.facebook.com/v23.0";
@@ -25,6 +26,7 @@ async function waTemplate(to: string, name: string, params: string[]) {
   const r = await fetch(`${GRAPH}/${id}/messages`, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+    signal: AbortSignal.timeout(8_000),
     body: JSON.stringify({
       messaging_product: "whatsapp",
       to,
@@ -32,7 +34,7 @@ async function waTemplate(to: string, name: string, params: string[]) {
       template: { name, language: { code: "he" }, components: [{ type: "body", parameters: params.map((text) => ({ type: "text", text })) }] },
     }),
   });
-  if (!r.ok) console.error("whatsapp", r.status, await r.text());
+  if (!r.ok) console.error("whatsapp", r.status, (await r.text()).slice(0, 300));
   return r.ok;
 }
 
@@ -42,22 +44,74 @@ async function sms(to: string, body: string) {
   const r = await fetch(`https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`, {
     method: "POST",
     headers: { Authorization: "Basic " + Buffer.from(`${sid}:${tok}`).toString("base64"), "Content-Type": "application/x-www-form-urlencoded" },
+    signal: AbortSignal.timeout(8_000),
     body: new URLSearchParams({ To: "+" + to, From: from, Body: body }),
   });
-  if (!r.ok) console.error("sms", r.status, await r.text());
+  if (!r.ok) console.error("sms", r.status, (await r.text()).slice(0, 300));
   return r.ok;
 }
 
-const clean = (v: unknown, n = 120) => String(v ?? "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, n);
+const clean = (v: unknown, n = 120) => String(v ?? "").replace(/[\u0000-\u001f\u007f<>]/g, "").trim().slice(0, n);
+const ok = () => NextResponse.json({ ok: true });
+const fail = (status: number) => NextResponse.json({ ok: false }, { status });
+/** "0501234567" → "050-***4567", so logs never hold a full phone number (Privacy Protection Regulations: data minimisation). */
+const mask = (intl: string) => "0" + intl.slice(3, 5) + "-***" + intl.slice(-4);
+
+/*
+  Abuse limits. Each lead triggers paid WhatsApp/SMS messages to the number typed in the form,
+  so a bot could use the form to spam strangers or run up the bill (SMS pumping).
+  In-memory counters are per server instance: a best-effort layer. For a hard limit, also add
+  a Vercel Firewall rate-limit rule on /api/lead (see README).
+*/
+const MAX_BODY = 4_000;
+const hits = new Map<string, number[]>();
+function limited(key: string, max: number, windowMs: number) {
+  const now = Date.now();
+  const list = (hits.get(key) || []).filter((t) => now - t < windowMs);
+  list.push(now);
+  hits.set(key, list);
+  if (hits.size > 5_000) for (const [k, v] of hits) if (!v.some((t) => now - t < 86_400_000)) hits.delete(k);
+  return list.length > max;
+}
+
+function sameSite(req: Request) {
+  const origin = req.headers.get("origin");
+  if (!origin) return req.headers.get("sec-fetch-site") !== "cross-site";
+  try {
+    const host = new URL(origin).host;
+    return host === req.headers.get("host") || host === new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.aftergut-law.co.il").host;
+  } catch { return false; }
+}
 
 export async function POST(req: Request) {
+  // Only the site's own forms may post here (blocks cross-site form spam / CSRF).
+  if (!sameSite(req)) return fail(403);
+  if (!(req.headers.get("content-type") || "").includes("application/json")) return fail(415);
+  if (Number(req.headers.get("content-length") || 0) > MAX_BODY) return fail(413);
+
+  const ip = (req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for")?.split(",")[0] || "unknown").trim();
+  if (limited("ip:" + ip, 5, 10 * 60_000) || limited("ipday:" + ip, 20, 86_400_000)) return fail(429);
+
   let b: Record<string, unknown>;
-  try { b = await req.json(); } catch { return NextResponse.json({ ok: false }, { status: 400 }); }
-  if (b.website) return NextResponse.json({ ok: true }); // honeypot: bots fill the hidden field
+  try {
+    const raw = await req.text();
+    if (raw.length > MAX_BODY) return fail(413);
+    b = JSON.parse(raw);
+    if (!b || typeof b !== "object" || Array.isArray(b)) return fail(400);
+  } catch { return fail(400); }
+
+  // Bots: the hidden honeypot field is filled, or the form was sent faster than a person can type.
+  // Answer "ok" so the bot learns nothing, but send and store nothing.
+  if (b.website) return ok();
+  const elapsed = Number(b.t);
+  if (Number.isFinite(elapsed) && elapsed >= 0 && elapsed < 1_500) return ok();
 
   const name = clean(b.name, 60);
   const phone = toIntl(clean(b.phone, 20));
-  if (name.length < 2 || !/^972\d{8,9}$/.test(phone)) return NextResponse.json({ ok: false }, { status: 422 });
+  // Israeli numbers only: mobile 05X (9 digits after 972) or landline (8 digits).
+  if (name.length < 2 || !/^972(5\d{8}|[2-489]\d{7})$/.test(phone)) return fail(422);
+  // The same number may get at most 2 messages a day, whoever sends the form.
+  if (limited("phone:" + phone, 2, 86_400_000)) return ok();
 
   const areaName = areaBySlug(clean(b.area, 40))?.name || "כללי";
   const lead = {
@@ -65,26 +119,34 @@ export async function POST(req: Request) {
     source: clean(b.source, 20), page: clean(b.page, 80), kw: clean(b.kw || b.utm_term),
     campaign: clean(b.utm_campaign), gclid: clean(b.gclid, 200),
   };
-  console.log("lead", JSON.stringify(lead));
+  console.log("lead", JSON.stringify({ time: lead.time, phone: mask(phone), area: areaName, source: lead.source, page: lead.page }));
 
+  const mobile = /^9725\d{8}$/.test(phone);
   const owner = process.env.OWNER_WHATSAPP;
   const local = "0" + phone.slice(3);
   const results = await Promise.allSettled([
-    // 1. Thank-you to the lead (WhatsApp, else SMS)
-    waTemplate(phone, process.env.WA_TEMPLATE_LEAD || "lead_thanks_case_type", [name]).then(
-      (ok) => ok || sms(phone, `שלום ${name}, תודה שפנית למשרד עו"ד יאיר אפטרגוט. נחזור אליך בהקדם.`)
-    ),
+    // 1. Thank-you to the lead (WhatsApp, else SMS). Mobile numbers only: landlines cannot receive either.
+    mobile
+      ? waTemplate(phone, process.env.WA_TEMPLATE_LEAD || "lead_thanks_case_type", [name]).then(
+          (ok) => ok || sms(phone, `שלום ${name}, תודה שפנית למשרד עו"ד יאיר אפטרגוט. נחזור אליך בהקדם.`)
+        )
+      : Promise.resolve(false),
     // 2. Alert to Yair
     owner
       ? waTemplate(owner, process.env.WA_TEMPLATE_OWNER || "new_lead_alert", [name, local, areaName]).then(
           (ok) => ok || sms(owner, `ליד חדש: ${name} ${local} (${areaName})${lead.kw ? " | " + lead.kw : ""}`)
         )
       : Promise.resolve(false),
-    // 3. Store
+    // 3. Store. LEADS_WEBHOOK_SECRET is sent so the Sheet script can reject requests that are not from this site.
     process.env.LEADS_WEBHOOK_URL
-      ? fetch(process.env.LEADS_WEBHOOK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(lead) }).then((r) => r.ok)
+      ? fetch(process.env.LEADS_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...lead, secret: process.env.LEADS_WEBHOOK_SECRET || "" }),
+          signal: AbortSignal.timeout(8_000),
+        }).then((r) => r.ok)
       : Promise.resolve(false),
   ]);
   console.log("lead-delivery", results.map((r) => (r.status === "fulfilled" ? r.value : "error")));
-  return NextResponse.json({ ok: true });
+  return ok();
 }

@@ -1,18 +1,17 @@
 import JsonLd from "@/components/JsonLd";
 import { page } from "@/lib/schema";
 import type { Metadata } from "next";
+import { pageMeta, SEO } from "@/lib/seo";
 import Icon from "@/components/Icon";
 import LeadForm from "@/components/LeadForm";
 import MapEmbed from "@/components/MapEmbed";
 import Reviews from "@/components/Reviews";
+import LocalArea from "@/components/LocalArea";
+import { AreaGrid } from "@/components/Sections";
 import { pickHeadline } from "@/lib/areas";
 import { SITE, telHref, waHref } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "צור קשר: משרד עורכי דין בקריית אתא",
-  description: `משרד עו"ד יאיר אפטרגוט, ${SITE.street}, ${SITE.city}. נזקי גוף, ביטוח לאומי ונכי צה"ל. טלפון ו-WhatsApp ${SITE.phone}, מייל ${SITE.email}.`,
-  alternates: { canonical: "/contact" },
-};
+export const metadata: Metadata = pageMeta("/contact");
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
@@ -24,7 +23,7 @@ export default async function Contact({ searchParams }: { searchParams: SP }) {
   const h1 = hit ? `עורך דין ${hit.area.name} בקריית אתא` : "המשרד שלנו בקריית אתא";
   return (
     <>
-      <JsonLd data={page({ path: "/contact", name: "צור קשר", description: String(metadata.description), type: "ContactPage", crumbs: [{ name: "צור קשר" }] })} />
+      <JsonLd data={page({ path: "/contact", name: "צור קשר", description: SEO["/contact"].description, type: "ContactPage", crumbs: [{ name: "צור קשר" }] })} />
       <article className="legal contact">
         <header className="legal-hd">
           <p className="legal-kick">צור קשר</p>
@@ -47,6 +46,8 @@ export default async function Contact({ searchParams }: { searchParams: SP }) {
           </div>
         </div>
       </article>
+      <LocalArea area={hit?.area} />
+      <AreaGrid title="תחומי העיסוק של המשרד" />
       <Reviews />
     </>
   );
