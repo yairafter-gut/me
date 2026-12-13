@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { normPhone } from "@/lib/phone";
 import { areaBySlug } from "@/lib/areas";
 
 /*
@@ -15,10 +16,6 @@ import { areaBySlug } from "@/lib/areas";
 
 const GRAPH = "https://graph.facebook.com/v23.0";
 
-function toIntl(p: string) {
-  const d = p.replace(/\D/g, "");
-  return d.startsWith("972") ? d : d.startsWith("0") ? "972" + d.slice(1) : d;
-}
 
 async function waTemplate(to: string, name: string, params: string[]) {
   const { WHATSAPP_TOKEN: token, WHATSAPP_PHONE_NUMBER_ID: id } = process.env;
@@ -107,9 +104,9 @@ export async function POST(req: Request) {
   if (Number.isFinite(elapsed) && elapsed >= 0 && elapsed < 1_500) return ok();
 
   const name = clean(b.name, 60);
-  const phone = toIntl(clean(b.phone, 20));
-  // Israeli numbers only: mobile 05X (9 digits after 972) or landline (8 digits).
-  if (name.length < 2 || !/^972(5\d{8}|[2-489]\d{7})$/.test(phone)) return fail(422);
+  const phone = normPhone(clean(b.phone, 20));
+  // Israeli numbers only, complete and not a dummy (lib/phone.ts). Same rule as the form.
+  if (name.length < 2 || !phone) return fail(422);
   // The same number may get at most 2 messages a day, whoever sends the form.
   if (limited("phone:" + phone, 2, 86_400_000)) return ok();
 
