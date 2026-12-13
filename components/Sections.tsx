@@ -104,7 +104,7 @@ export function About({ short, alt = 'עו"ד יאיר אפטרגוט, עורך 
   return (
     <section className="band about" id="about">
       <div className="about-in">
-        <img src="/images/about-shirt-smile.webp" alt={alt} width={900} height={1350} loading="lazy" decoding="async" />
+        <img src="/images/about-suit-tie.webp" alt={alt} width={900} height={1350} loading="lazy" decoding="async" />
         <div>
           <h2>מי שעבר את זה בעצמו, יודע להילחם בשבילכם</h2>
           <p>עו"ד יאיר אפטרגוט מתמחה בייצוג נפגעי גוף ובמיצוי זכויות מול המוסד לביטוח לאומי, משרד הביטחון וחברות הביטוח. המשרד, הממוקם בקריית אתא, מעניק ללקוחותיו ליווי אישי, מקצועי וצמוד, מהגשת התביעה הראשונה ועד קבלת מלוא הפיצוי המגיע להם.</p>
