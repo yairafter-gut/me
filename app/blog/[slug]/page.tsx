@@ -1,0 +1,115 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { POSTS, postBySlug, pickPostHeadline } from "@/lib/blog";
+import { areaBySlug } from "@/lib/areas";
+import { SITE, telHref, waHref } from "@/lib/site";
+import { Blocks, BlogDesk, fmtDate } from "@/components/Blog";
+import { Faq, Closing } from "@/components/Sections";
+import LeadForm from "@/components/LeadForm";
+import Icon from "@/components/Icon";
+import Popup from "@/components/Popup";
+
+type P = Promise<{ slug: string }>;
+type SP = Promise<Record<string, string | string[] | undefined>>;
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
+
+export function generateStaticParams() {
+  return POSTS.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: P }): Promise<Metadata> {
+  const p = postBySlug((await params).slug);
+  if (!p) return {};
+  return {
+    title: { absolute: p.metaTitle },
+    description: p.metaDesc,
+    keywords: p.keywords,
+    alternates: { canonical: `/blog/${p.slug}` },
+    openGraph: { type: "article", title: p.metaTitle, description: p.metaDesc, publishedTime: p.date, locale: "he_IL" },
+    // drafts stay out of Google until a lawyer has approved the text
+    robots: p.reviewed ? undefined : { index: false, follow: true },
+  };
+}
+
+export default async function PostPage({ params, searchParams }: { params: P; searchParams: SP }) {
+  const post = postBySlug((await params).slug);
+  if (!post) notFound();
+  const sp = await searchParams;
+  const hit = pickPostHeadline(post, one(sp.kw) || one(sp.utm_term));
+  const area = areaBySlug(post.area);
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.metaDesc,
+    datePublished: post.date,
+    dateModified: post.date,
+    inLanguage: "he",
+    mainEntityOfPage: `${SITE.url}/blog/${post.slug}`,
+    author: { "@type": "Person", name: "עו\"ד יאיר אפטרגוט", url: `${SITE.url}/about` },
+    publisher: { "@type": "LegalService", name: SITE.name, url: SITE.url },
+  };
+  const crumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "דף הבית", item: SITE.url },
+      { "@type": "ListItem", position: 2, name: "מאמרים", item: `${SITE.url}/blog` },
+      { "@type": "ListItem", position: 3, name: post.title },
+    ],
+  };
+  return (
+    <>
+      <section className="post-hero">
+        <div className="post-hero-in">
+          <nav className="crumbs" aria-label="פירורי לחם"><Link href="/">דף הבית</Link> / <Link href="/blog">מאמרים</Link> / <span>{post.cat}</span></nav>
+          <h1>{hit.h1}</h1>
+          <p className="post-lead">{hit.sub}</p>
+          <p className="post-meta">עו"ד יאיר אפטרגוט · <time dateTime={post.date}>{fmtDate(post.date)}</time> · {post.minutes} דקות קריאה</p>
+        </div>
+      </section>
+
+      <div className="post-wrap">
+        <article className="post">
+          <nav className="toc" aria-label="תוכן המאמר">
+            <p>במאמר:</p>
+            <ol>{post.sections.map((s, i) => <li key={s.h2}><a href={`#s${i + 1}`}>{s.h2}</a></li>)}</ol>
+          </nav>
+          {post.sections.map((s, i) => (
+            <section key={s.h2} id={`s${i + 1}`}>
+              <h2>{s.h2}</h2>
+              <Blocks blocks={s.blocks} />
+              {i === 1 && (
+                <aside className="post-cta">
+                  <b>רוצים לדעת מה מגיע לכם?</b>
+                  <span>בדיקת זכויות ראשונית ללא עלות וללא התחייבות.</span>
+                  <a href="#form" className="btn-gold">השאירו פרטים</a>
+                </aside>
+              )}
+            </section>
+          ))}
+          <p className="post-note">המידע במאמר כללי ואינו מהווה ייעוץ משפטי. כל מקרה נבחן לגופו, וסכומים ומועדים עשויים להשתנות. עודכן: {fmtDate(post.date)}.</p>
+          {area && <p className="post-area">עוד על התחום: <Link href={`/${area.slug}`}>עורך דין {area.name} ←</Link></p>}
+        </article>
+
+        <aside className="post-side" id="form">
+          <div className="post-side-in">
+            <LeadForm source={`blog:${post.slug}`} area={post.area} />
+            <div className="post-side-cta">
+              <a href={telHref()} className="btn-gold" data-track="call"><Icon name="phone" size={18} /><span dir="ltr">{SITE.phone}</span></a>
+              <a href={waHref()} className="btn-wa" target="_blank" rel="noopener" data-track="whatsapp"><Icon name="wa" size={18} />WhatsApp</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <Faq items={post.faq} />
+      <BlogDesk limit={3} title="מאמרים נוספים" exclude={post.slug} />
+      <Closing area={area} />
+      <Popup area={post.area} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
+    </>
+  );
+}
