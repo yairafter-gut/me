@@ -8,7 +8,6 @@ import { Blocks, BlogDesk, fmtDate } from "@/components/Blog";
 import { Faq, Closing } from "@/components/Sections";
 import LeadForm from "@/components/LeadForm";
 import Icon from "@/components/Icon";
-import Popup from "@/components/Popup";
 
 type P = Promise<{ slug: string }>;
 type SP = Promise<Record<string, string | string[] | undefined>>;
@@ -83,7 +82,7 @@ export default async function PostPage({ params, searchParams }: { params: P; se
               {i === 1 && (
                 <aside className="post-cta">
                   <b>רוצים לדעת מה מגיע לכם?</b>
-                  <span>בדיקת זכויות ראשונית ללא עלות וללא התחייבות.</span>
+                  <span>בדיקת זכויות ראשונית ללא התחייבות.</span>
                   <a href="#form" className="btn-gold">השאירו פרטים</a>
                 </aside>
               )}
@@ -107,7 +106,6 @@ export default async function PostPage({ params, searchParams }: { params: P; se
       <Faq items={post.faq} />
       <BlogDesk limit={3} title="מאמרים נוספים" exclude={post.slug} />
       <Closing area={area} />
-      <Popup area={post.area} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
     </>

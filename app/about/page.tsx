@@ -2,17 +2,26 @@ import Link from "next/link";
 import Icon from "@/components/Icon";
 import LeadForm from "@/components/LeadForm";
 import { ABOUT } from "@/lib/about";
-import { AREAS } from "@/lib/areas";
+import { AREAS, pickHeadline } from "@/lib/areas";
+import Reviews from "@/components/Reviews";
 import { SITE, telHref, waHref } from "@/lib/site";
 
 export const metadata = {
   title: 'אודות עו"ד יאיר אפטרגוט',
   description: 'עו"ד יאיר אפטרגוט: לוחם וחובש קרבי בגולני ונכה צה"ל, הוכשר בלשכה המשפטית של הביטוח הלאומי. ייצוג נפגעי גוף ומיצוי זכויות בקריית אתא.',
+  alternates: { canonical: "/about" },
 };
+
+type SP = Promise<Record<string, string | string[] | undefined>>;
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 const A = ABOUT;
 
-export default function AboutPage() {
+export default async function AboutPage({ searchParams }: { searchParams: SP }) {
+  // Dynamic H1 by search term (standing rule): name the practice area the visitor searched for.
+  const sp = await searchParams;
+  const hit = pickHeadline(undefined, one(sp.kw) || one(sp.utm_term));
+  const h1 = hit ? `נעים להכיר, אני יאיר. עורך דין ${hit.area.name}.` : A.hero.title;
   return (
     <div className="ab">
       {/* 1. hero: full-bleed portrait under a petrol gradient */}
@@ -20,7 +29,7 @@ export default function AboutPage() {
         <img src={A.hero.img} alt='עו"ד יאיר אפטרגוט' width={1100} height={1650} fetchPriority="high" />
         <div className="ab-hero-tx">
           <p className="ab-kick">{A.hero.kicker}</p>
-          <h1>{A.hero.title}</h1>
+          <h1>{h1}</h1>
           <p className="ab-lead">{A.hero.sub}</p>
           <p className="ab-intro">{A.hero.intro}</p>
           <a href="#ab-form" className="ab-pill">לייעוץ ללא התחייבות</a>
@@ -72,6 +81,8 @@ export default function AboutPage() {
       </section>
 
       {/* 7. closing CTA */}
+      <Reviews />
+
       <section className="ab-cta" id="ab-form">
         <div className="ab-cta-in">
           <div>

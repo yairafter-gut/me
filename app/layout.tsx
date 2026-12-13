@@ -13,6 +13,27 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: `${SITE.name} | נזקי גוף, ביטוח לאומי ונכי צה"ל | קריית אתא`, template: `%s | ${SITE.name}` },
   description: 'עו"ד יאיר אפטרגוט: תאונות דרכים, תאונות עבודה, ביטוח לאומי, נכי צה"ל, נפגעי איבה ותביעות ביטוח. ייעוץ ראשוני ללא התחייבות.',
+  openGraph: { type: "website", locale: "he_IL", siteName: SITE.name, images: [{ url: "/images/yair.jpg", width: 900, height: 1350, alt: SITE.name }] },
+  formatDetection: { telephone: false },
+};
+
+// Local business markup: name, address and phone match the Google Business Profile (NAP consistency).
+const LD = {
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "@id": `${SITE.url}/#office`,
+  name: SITE.name,
+  url: SITE.url,
+  telephone: "+972-50-477-4032",
+  email: SITE.email,
+  image: `${SITE.url}/images/yair.jpg`,
+  logo: `${SITE.url}/images/logo.jpg`,
+  address: { "@type": "PostalAddress", streetAddress: SITE.street, addressLocality: SITE.city, addressCountry: "IL" },
+  geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng },
+  areaServed: ["קריית אתא", "הקריות", "חיפה", "הצפון"],
+  hasMap: SITE.gbp,
+  sameAs: [SITE.gbp],
+  founder: { "@type": "Person", name: "יאיר אפטרגוט", jobTitle: "עורך דין" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -25,6 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${SITE.gtmId}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} /></noscript>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }} />
         <a href="#main" className="skip">דלג לתוכן הראשי</a>
         <Header />
         <main id="main" tabIndex={-1}>{children}</main>
