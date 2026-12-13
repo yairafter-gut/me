@@ -29,8 +29,8 @@ export const siteGraph = {
       hasMap: SITE.gbp,
       sameAs: [SITE.gbp, ...socialUrls()],
       areaServed: [
-        { "@type": "City", name: "קרית אתא" }, { "@type": "City", name: "קריית ביאליק" }, { "@type": "City", name: "קריית מוצקין" },
-        { "@type": "City", name: "קריית ים" }, { "@type": "City", name: "חיפה" }, { "@type": "AdministrativeArea", name: "מחוז חיפה" },
+        { "@type": "City", name: "קרית אתא" }, { "@type": "City", name: "קרית ביאליק" }, { "@type": "City", name: "קרית מוצקין" },
+        { "@type": "City", name: "קרית ים" }, { "@type": "City", name: "חיפה" }, { "@type": "AdministrativeArea", name: "מחוז חיפה" },
         { "@type": "AdministrativeArea", name: "מחוז הצפון" }, { "@type": "Country", name: "ישראל" },
       ],
       knowsLanguage: ["he"],
