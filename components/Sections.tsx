@@ -8,7 +8,7 @@ import { GENERAL_FAQ, AREA_TOPIC } from "@/lib/faq";
 
 export function Hero({ h1, sub, area, points, subH2 }: { h1: string; sub: string; area?: Area; points: string[]; subH2?: boolean }) {
   return (
-    <section className="hero" data-area={area?.name}>
+    <section className="hero">
       <svg className="flourish" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <path d="M-40 560 C 200 600, 380 470, 520 330 C 640 200, 700 60, 640 70 C 580 80, 560 260, 620 420 C 660 520, 760 520, 900 420 C 1020 330, 1120 250, 1260 170" />
       </svg>

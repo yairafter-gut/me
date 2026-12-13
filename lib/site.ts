@@ -21,3 +21,7 @@ export const MAP_EMBED = "https://maps.google.com/maps?q=" + encodeURIComponent(
 export const telHref = () => `tel:${SITE.phone.replace(/[^0-9+]/g, "")}`;
 export const waHref = (text = "שלום יאיר, אשמח לייעוץ") =>
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(text)}`;
+
+// E-mail links: fixed subject (Dan, 13.12): the address appears only in the footer and on /contact.
+export const mailHref = () =>
+  `mailto:${SITE.email}?subject=${encodeURIComponent("פנייה מהאתר לייעוץ משפטי דחוף")}&body=${encodeURIComponent("שלום יאיר,\n\nאשמח ליצירת קשר דחוף.\n\nשם:\nטלפון:\n")}`;
