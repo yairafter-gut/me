@@ -6,7 +6,7 @@ import { AREAS, type Area } from "@/lib/areas";
 import { SITE, telHref, waHref } from "@/lib/site";
 import { GENERAL_FAQ, AREA_TOPIC } from "@/lib/faq";
 
-export function Hero({ h1, sub, area, points }: { h1: string; sub: string; area?: Area; points: string[] }) {
+export function Hero({ h1, sub, area, points, subH2 }: { h1: string; sub: string; area?: Area; points: string[]; subH2?: boolean }) {
   return (
     <section className="hero">
       <svg className="flourish" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -22,7 +22,7 @@ export function Hero({ h1, sub, area, points }: { h1: string; sub: string; area?
           <figcaption><b>עו"ד יאיר אפטרגוט</b><span>נכה צה"ל, לוחם וחובש קרבי בגולני</span></figcaption>
         </figure>
         <div className="hero-rest">
-          <p className="hero-sub">{sub}</p>
+          {subH2 ? <h2 className="hero-sub">{sub}</h2> : <p className="hero-sub">{sub}</p>}
           <ul className="ticks">{points.map((p) => <li key={p}><Icon name="check" size={18} />{p}</li>)}</ul>
           <div className="hero-cta">
             <ConsultButton area={area?.slug} className="btn-gold btn-consult">לייעוץ ראשוני ללא התחייבות <span aria-hidden="true">←</span></ConsultButton>
