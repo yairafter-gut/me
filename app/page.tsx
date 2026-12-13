@@ -20,7 +20,7 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
     <>
       <JsonLd data={page({ path: "/", name: SEO["/"].title, description: SEO["/"].description })} />
       <Hero
-        h1={hit?.h1 || "עורך דין נזקי גוף בקריות ובחיפה: נילחם על כל מה שמגיע לכם"}
+        h1={hit?.h1 || "עורך דין נזקי גוף בקריית אתא: נילחם על כל מה שמגיע לכם"}
         sub={hit?.sub || "מיצוי זכויות מול הביטוח הלאומי, משרד הביטחון וחברות הביטוח."}
         area={hit?.area}
         points={["ייעוץ ראשוני ללא התחייבות", "הוכשר בלשכה המשפטית של הביטוח הלאומי", "נכה צה\"ל, לוחם וחובש בגולני"]}
