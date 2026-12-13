@@ -1,6 +1,7 @@
 import { pickHeadline } from "@/lib/areas";
 import { Hero, Proof, AreaGrid, About, Process, Faq, Closing } from "@/components/Sections";
 import Popup from "@/components/Popup";
+import { BlogDesk } from "@/components/Blog";
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
@@ -22,6 +23,7 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
       <Process />
       <Faq />
       <Closing />
+      <BlogDesk />
       <Popup area={hit?.area?.slug} />
     </>
   );

@@ -5,7 +5,7 @@ import { SITE, telHref, waHref } from "@/lib/site";
 import Menu from "./Menu";
 import { CookieSettings } from "./Cookies";
 
-const MAIN = [{ href: "/", label: "דף הבית" }, { href: "/about", label: "אודות" }, { href: "/#form", label: "ייעוץ ללא התחייבות" }];
+const MAIN = [{ href: "/", label: "דף הבית" }, { href: "/about", label: "אודות" }, { href: "/blog", label: "מאמרים" }, { href: "/#form", label: "ייעוץ ללא התחייבות" }];
 const INFO = [{ href: "/privacy", label: "מדיניות פרטיות" }, { href: "/terms", label: "תנאי שימוש ומידע משפטי" }, { href: "/accessibility", label: "הצהרת נגישות" }];
 const AREA_LINKS = AREAS.map((a) => ({ href: `/${a.slug}`, label: a.name }));
 
@@ -19,6 +19,7 @@ export function Header() {
         </Link>
         <nav className="nav" aria-label="תחומים">
           <Link href="/about">אודות</Link>
+          <Link href="/blog">מאמרים</Link>
           {AREAS.slice(0, 4).map((a) => <Link key={a.slug} href={`/${a.slug}`}>{a.name}</Link>)}
         </nav>
         <a className="hdr-call" href={telHref()} data-track="call" aria-label={`התקשרו ${SITE.phone}`}><Icon name="phone" size={18} /><span dir="ltr">{SITE.phone}</span></a>
@@ -52,6 +53,7 @@ export function Footer() {
           <ul>
             <li><Link href="/privacy">מדיניות פרטיות</Link></li>
             <li><Link href="/about">אודות המשרד</Link></li>
+            <li><Link href="/blog">מאמרים ומדריכים</Link></li>
             <li><Link href="/terms">תנאי שימוש ומידע משפטי</Link></li>
             <li><Link href="/accessibility">הצהרת נגישות</Link></li>
             <li><CookieSettings /></li>
