@@ -1,13 +1,14 @@
 import JsonLd from "@/components/JsonLd";
 import { page } from "@/lib/schema";
 import type { Metadata } from "next";
+import { pageMeta, SEO } from "@/lib/seo";
 import { pickHeadline } from "@/lib/areas";
 import Reviews from "@/components/Reviews";
 import { Hero, Proof, AreaGrid, About, Process, Faq, Closing } from "@/components/Sections";
 import { BlogDesk } from "@/components/Blog";
 import Popup from "@/components/Popup";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = pageMeta("/");
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
@@ -17,9 +18,9 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
   const hit = pickHeadline(undefined, one(sp.kw) || one(sp.utm_term));
   return (
     <>
-      <JsonLd data={page({ path: "/", name: 'עו"ד יאיר אפטרגוט | נזקי גוף, ביטוח לאומי ונכי צה"ל | קריית אתא', description: 'עו"ד יאיר אפטרגוט: תאונות דרכים, תאונות עבודה, ביטוח לאומי, נכי צה"ל, נפגעי איבה ותביעות ביטוח. ייעוץ ראשוני ללא התחייבות.' })} />
+      <JsonLd data={page({ path: "/", name: SEO["/"].title, description: SEO["/"].description })} />
       <Hero
-        h1={hit?.h1 || "נפגעתם? נילחם על כל הזכויות והפיצוי שמגיעים לכם"}
+        h1={hit?.h1 || "עורך דין נזקי גוף בקריית אתא: נילחם על כל מה שמגיע לכם"}
         sub={hit?.sub || "מיצוי זכויות מול הביטוח הלאומי, משרד הביטחון וחברות הביטוח."}
         area={hit?.area}
         points={["ייעוץ ראשוני ללא התחייבות", "הוכשר בלשכה המשפטית של הביטוח הלאומי", "נכה צה\"ל, לוחם וחובש בגולני"]}

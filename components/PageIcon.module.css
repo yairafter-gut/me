@@ -1,0 +1,1 @@
+.ic { display: grid; place-items: center; width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; background: var(--navy); color: var(--gold-2); box-shadow: 0 6px 18px rgba(22, 38, 79, .18); }

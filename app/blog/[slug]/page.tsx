@@ -11,6 +11,7 @@ import Icon from "@/components/Icon";
 import Popup from "@/components/Popup";
 import ConsultButton from "@/components/ConsultButton";
 import JsonLd from "@/components/JsonLd";
+import { OG_IMAGE } from "@/lib/seo";
 import { page, serviceRef, ID } from "@/lib/schema";
 
 type P = Promise<{ slug: string }>;
@@ -29,7 +30,8 @@ export async function generateMetadata({ params }: { params: P }): Promise<Metad
     description: p.metaDesc,
     keywords: p.keywords,
     alternates: { canonical: `/blog/${p.slug}` },
-    openGraph: { type: "article", title: p.metaTitle, description: p.metaDesc, publishedTime: p.date, locale: "he_IL" },
+    openGraph: { type: "article", title: p.metaTitle, description: p.metaDesc, url: `/blog/${p.slug}`, siteName: SITE.name, publishedTime: p.date, locale: "he_IL", images: [OG_IMAGE] },
+    twitter: { card: "summary_large_image", title: p.metaTitle, description: p.metaDesc, images: [OG_IMAGE.url] },
     // drafts stay out of Google until a lawyer has approved the text
     robots: p.reviewed ? undefined : { index: false, follow: true },
   };

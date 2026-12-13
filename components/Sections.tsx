@@ -99,11 +99,11 @@ export function Tracks({ area }: { area: Area }) {
   );
 }
 
-export function About({ short }: { short?: boolean }) {
+export function About({ short, alt = 'עו"ד יאיר אפטרגוט, עורך דין נזקי גוף בקריית אתא' }: { short?: boolean; alt?: string }) {
   return (
     <section className="band about" id="about">
       <div className="about-in">
-        <img src="/images/about-shirt-smile.jpg" alt='עו"ד יאיר אפטרגוט' width={900} height={1350} loading="lazy" />
+        <img src="/images/about-shirt-smile.webp" alt={alt} width={900} height={1350} loading="lazy" decoding="async" />
         <div>
           <h2>מי שעבר את זה בעצמו, יודע להילחם בשבילכם</h2>
           <p>עו"ד יאיר אפטרגוט מתמחה בייצוג נפגעי גוף ובמיצוי זכויות מול המוסד לביטוח לאומי, משרד הביטחון וחברות הביטוח. המשרד, הממוקם בקריית אתא, מעניק ללקוחותיו ליווי אישי, מקצועי וצמוד, מהגשת התביעה הראשונה ועד קבלת מלוא הפיצוי המגיע להם.</p>
@@ -123,7 +123,7 @@ export function About({ short }: { short?: boolean }) {
 
 export function Process() {
   const steps = [
-    ["שיחת ייעוץ", "מספרים לנו מה קרה. בודקים יחד אילו זכויות קיימות, בלי עלות ובלי התחייבות."],
+    ["שיחת ייעוץ", "מספרים לנו מה קרה. בודקים יחד אילו זכויות קיימות, בלי התחייבות."],
     ["בניית התיק", "אוספים מסמכים רפואיים וחוות דעת, וממלאים את הטפסים בדיוק הנדרש."],
     ["ייצוג בוועדות", "מכינים אתכם לוועדה הרפואית ומלווים אתכם בה, וגם בערר אם צריך."],
     ["קבלת הפיצוי", "משא ומתן או הליך משפטי, עד שהכסף שמגיע לכם בחשבון."],
