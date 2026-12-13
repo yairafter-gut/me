@@ -1,15 +1,18 @@
 import JsonLd from "@/components/JsonLd";
+import PageIcon from "@/components/PageIcon";
+import { pageMeta, SEO } from "@/lib/seo";
 import { page } from "@/lib/schema";
 import { SITE } from "@/lib/site";
 import { CookieSettings } from "@/components/Cookies";
 
-export const metadata = { title: "מדיניות פרטיות", alternates: { canonical: "/privacy" } };
+export const metadata = pageMeta("/privacy");
 
 export default function Privacy() {
   return (
     <article className="legal">
-      <JsonLd data={page({ path: "/privacy", name: "מדיניות פרטיות", crumbs: [{ name: "מדיניות פרטיות" }] })} />
+      <JsonLd data={page({ path: "/privacy", name: "מדיניות פרטיות", description: SEO["/privacy"].description, crumbs: [{ name: "מדיניות פרטיות" }] })} />
       <header className="legal-hd">
+        <PageIcon name="shield" />
         <p className="legal-kick">מידע משפטי</p>
         <h1>מדיניות פרטיות.</h1>
         <p>עדכון אחרון: דצמבר 2026</p>
