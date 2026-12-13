@@ -1,13 +1,18 @@
 import Link from "next/link";
 import Icon from "./Icon";
-import { AREAS } from "@/lib/areas";
+import { AREAS, GROUPS, areasIn } from "@/lib/areas";
+import AreasMenu, { type MenuGroup } from "./AreasMenu";
 import { SITE, telHref, waHref } from "@/lib/site";
 import Menu from "./Menu";
 import { CookieSettings } from "./Cookies";
 
-const MAIN = [{ href: "/", label: "דף הבית" }, { href: "/about", label: "אודות" }, { href: "/blog", label: "מאמרים" }, { href: "/#form", label: "ייעוץ ללא התחייבות" }];
+const MAIN = [{ href: "/", label: "דף הבית" }, { href: "/about", label: "אודות" }, { href: "/blog", label: "מאמרים" }, { href: "#contact", label: "צור קשר" }];
 const INFO = [{ href: "/privacy", label: "מדיניות פרטיות" }, { href: "/terms", label: "תנאי שימוש ומידע משפטי" }, { href: "/accessibility", label: "הצהרת נגישות" }];
-const AREA_LINKS = AREAS.map((a) => ({ href: `/${a.slug}`, label: a.name }));
+// Grouped the way leading injury/rights firms do it: by who you claim from.
+const MENU: MenuGroup[] = GROUPS.map((g) => ({
+  label: g.label,
+  links: areasIn(g.key).map((a) => ({ href: `/${a.slug}`, label: a.main && areasIn(g.key).some((x) => x.parent === a.slug) ? `${a.name}: כל הזכויות` : a.name, hub: !!a.main })),
+}));
 
 export function Header() {
   return (
@@ -19,11 +24,12 @@ export function Header() {
         </Link>
         <nav className="nav" aria-label="תחומים">
           <Link href="/about">אודות</Link>
+          <AreasMenu groups={MENU} />
           <Link href="/blog">מאמרים</Link>
-          {AREAS.slice(0, 4).map((a) => <Link key={a.slug} href={`/${a.slug}`}>{a.name}</Link>)}
+          <a href="#contact">צור קשר</a>
         </nav>
         <a className="hdr-call" href={telHref()} data-track="call" aria-label={`התקשרו ${SITE.phone}`}><Icon name="phone" size={18} /><span dir="ltr">{SITE.phone}</span></a>
-        <Menu main={MAIN} areas={AREA_LINKS} info={INFO} />
+        <Menu main={MAIN} groups={MENU} info={INFO} />
       </header>
     </div>
   );
@@ -37,10 +43,10 @@ export function Footer() {
           <img src="/images/logo.jpg" alt={SITE.name} width={110} height={110} />
         </div>
         <div>
-          <p className="ftr-h">תחומי התמחות</p>
-          <ul>{AREAS.map((a) => <li key={a.slug}><Link href={`/${a.slug}`}>{a.name}</Link></li>)}</ul>
+          <p className="ftr-h">תחומי עיסוק</p>
+          <ul>{AREAS.filter((a) => a.main).map((a) => <li key={a.slug}><Link href={`/${a.slug}`}>{a.name}</Link></li>)}</ul>
         </div>
-        <div>
+        <div id="contact">
           <p className="ftr-h">יצירת קשר</p>
           <ul>
             <li><a href={telHref()} dir="ltr">{SITE.phone}</a></li>

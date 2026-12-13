@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { AREAS, areaBySlug, pickHeadline } from "@/lib/areas";
+import { AREAS, areaBySlug, pickHeadline, childrenOf } from "@/lib/areas";
 import { Hero, Proof, AreaGrid, About, Process, Faq, Closing, Rights, Tracks } from "@/components/Sections";
 import Popup from "@/components/Popup";
 
@@ -22,16 +22,20 @@ export default async function AreaPage({ params, searchParams }: { params: P; se
   if (!area) notFound();
   const sp = await searchParams;
   const hit = pickHeadline(area, one(sp.kw) || one(sp.utm_term))!;
+  // Hub pages list their sub-areas; a sub-area links to its hub and its siblings.
+  const hub = area.parent ? areaBySlug(area.parent) : area;
+  const family = hub ? [hub, ...childrenOf(hub.slug)].filter((a) => a.slug !== area.slug) : [];
   return (
     <>
       <Hero h1={hit.h1} sub={hit.sub} area={area} points={area.points} />
       <Proof />
       <Tracks area={area} />
       <Rights area={area} />
+      <AreaGrid items={family} title={area.parent ? `עוד בתחום ${hub!.name}` : `${area.name}: במה אנחנו מטפלים`} />
       <About short />
       <Process />
       <Faq items={area.faq} />
-      <AreaGrid exclude={area.slug} />
+      <AreaGrid exclude={hub?.slug || area.slug} />
       <Closing area={area} />
       <Popup area={area.slug} />
     </>

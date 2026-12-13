@@ -47,12 +47,14 @@ export function Proof() {
   );
 }
 
-export function AreaGrid({ exclude }: { exclude?: string }) {
+export function AreaGrid({ exclude, items, title }: { exclude?: string; items?: Area[]; title?: string }) {
+  const list = (items || AREAS.filter((a) => a.main)).filter((a) => a.slug !== exclude);
+  if (!list.length) return null;
   return (
     <section className="band areas">
-      <h2>{exclude ? "תחומים נוספים במשרד" : "במה נוכל לעזור לכם"}</h2>
+      <h2>{title || (exclude ? "תחומים נוספים במשרד" : "במה נוכל לעזור לכם")}</h2>
       <div className="grid">
-        {AREAS.filter((a) => a.slug !== exclude).map((a) => (
+        {list.map((a) => (
           <Link key={a.slug} href={`/${a.slug}`} className="card">
             <span className="ic"><Icon name={a.icon} size={30} /></span>
             <b>{a.name}</b>
@@ -80,7 +82,7 @@ export function Tracks({ area }: { area: Area }) {
   if (!area.tracks) return null;
   return (
     <section className="band tracks">
-      <h2>שני מסלולי פיצוי, תיק אחד</h2>
+      <h2>{area.tracksTitle || "שני מסלולי פיצוי, תיק אחד"}</h2>
       <div className="tgrid">
         {area.tracks.map((t, i) => (
           <div key={t.t} className={i === 2 ? "join" : ""}>
