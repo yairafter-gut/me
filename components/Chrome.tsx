@@ -5,6 +5,7 @@ import AreasMenu, { type MenuGroup } from "./AreasMenu";
 import { SITE, telHref, waHref, mailHref } from "@/lib/site";
 import Menu from "./Menu";
 import { CookieSettings } from "./Cookies";
+import MapEmbed from "./MapEmbed";
 
 const MAIN = [{ href: "/", label: "דף הבית" }, { href: "/about", label: "אודות" }, { href: "/practice-areas", label: "תחומי עיסוק" }, { href: "/blog", label: "מאמרים" }, { href: "/faq", label: "שאלות ותשובות" }, { href: "/contact", label: "צור קשר" }];
 const INFO = [{ href: "/privacy", label: "מדיניות פרטיות" }, { href: "/terms", label: "תנאי שימוש ומידע משפטי" }, { href: "/accessibility", label: "הצהרת נגישות" }];
@@ -56,6 +57,7 @@ export function Footer() {
             <li><a href={SITE.gbp} target="_blank" rel="noopener">המשרד שלנו ב{SITE.city}: {SITE.street}</a></li>
             <li><a href={SITE.gbp} target="_blank" rel="noopener">ביקורות והגעה ב-Google</a></li>
           </ul>
+          <MapEmbed zoom={18} className="ftr-map" />
         </div>
         <div>
           <p className="ftr-h">מידע</p>

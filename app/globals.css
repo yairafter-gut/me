@@ -805,3 +805,9 @@ body { background: var(--paper); }
 /* "all practice areas" link at the foot of the mega menu */
 .mega-all { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 12px; margin: 0; }
 .mega-panel .mega-all a { display: inline; font-weight: 800; color: var(--gold-ink); }
+/* footer map (Dan 2026-12-13): street-level zoom under the contact links */
+.ftr-map { margin-top: 14px; aspect-ratio: 4 / 3; max-width: 320px; border-color: rgba(198,164,100,.45); border-radius: 14px; }
+.ftr-map .ct-map-off { gap: 8px; padding: 14px; }
+.ftr-map .ct-map-off p { font-size: 13px; }
+.ftr-map .ct-map-off b { font-size: 16px; }
+@media (max-width: 720px) { .ftr-in > div:has(> .ftr-map) { grid-column: 1 / -1; } .ftr-map { max-width: none; aspect-ratio: 16 / 10; } }
