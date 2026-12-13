@@ -10,6 +10,7 @@ export type FaqItem = Faq & { topic: TopicKey; href?: string; hrefLabel?: string
 export const TOPICS = [
   { key: "road", label: "תאונות דרכים" },
   { key: "work", label: "תאונות עבודה" },
+  { key: "micro", label: "מיקרוטראומה" },
   { key: "btl", label: "ביטוח לאומי וועדות" },
   { key: "idf", label: 'נכי צה"ל' },
   { key: "terror", label: "נפגעי איבה" },
@@ -20,7 +21,7 @@ export type TopicKey = (typeof TOPICS)[number]["key"];
 
 /** practice area -> FAQ topic */
 export const AREA_TOPIC: Record<string, TopicKey> = {
-  "road-accidents": "road", "work-accidents": "work",
+  "road-accidents": "road", "work-accidents": "work", "micro-trauma": "micro",
   "bituach-leumi": "btl", "general-disability": "btl", mobility: "btl", "disabled-child": "btl", "medical-committees": "btl",
   "idf-veterans": "idf", "terror-victims": "terror",
   "insurance-claims": "ins", "loss-of-work-capacity": "ins", "nursing-insurance": "ins",
