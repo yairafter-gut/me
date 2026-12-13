@@ -8,6 +8,7 @@ import { Blocks, BlogDesk, fmtDate } from "@/components/Blog";
 import { Faq, Closing } from "@/components/Sections";
 import LeadForm from "@/components/LeadForm";
 import Icon from "@/components/Icon";
+import Popup from "@/components/Popup";
 
 type P = Promise<{ slug: string }>;
 type SP = Promise<Record<string, string | string[] | undefined>>;
@@ -108,6 +109,7 @@ export default async function PostPage({ params, searchParams }: { params: P; se
       <Closing area={area} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
+      <Popup area={post.area} />
     </>
   );
 }
