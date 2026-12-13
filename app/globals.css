@@ -722,3 +722,13 @@ body { background: var(--paper); }
 @media (max-width: 720px) { .hero { min-height: calc(100svh - 64px - 70px); } }
 /* mobile hero: always clear the floating header (long dynamic H1s used to slide under it) */
 @media (max-width: 720px) { .hero { padding-top: 78px; } .hero-pic { margin-top: 0; } }
+/* cream instead of bright white on every form and card surface (Dan, 13.12) */
+:root { --cream: #faf6ec; --cream-in: #fffcf4; }
+.lead, .closing .lead, .pop, .pop-bd { background: var(--cream); }
+.lead input[type=text], .lead input[type=tel], .lead textarea, .lead select { background: var(--cream-in); border-color: #d8cfbd; }
+.pop-areas label { background: rgba(255,252,244,.8); }
+.pop-areas span::before, .pop-areas label:hover span { background: var(--cream-in); }
+.card, .rv-card, .desk-card, .a11y-panel, .ct-list li, .tgrid div, .rv-nav, .ck-no, .a11y-grid button, .a11y-size-row button { background: var(--cream); }
+.desk-card:hover { background: #f4eedf; }
+/* anchor jumps (#form etc.) land below the floating header */
+[id] { scroll-margin-top: 88px; }
