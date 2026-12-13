@@ -147,7 +147,7 @@ export function Faq({ items, area }: { items?: { q: string; a: string }[]; area?
         {all.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
       </div>
       <p className="faq-more"><Link href={area && AREA_TOPIC[area] ? `/faq?topic=${AREA_TOPIC[area]}` : "/faq"} className="btn-navy">לעוד שאלות ותשובות <span aria-hidden="true">←</span></Link></p>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: all.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: all.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }).replace(/</g, "\\u003c") }} />
     </section>
   );
 }

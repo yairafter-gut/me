@@ -26,6 +26,7 @@ export const leadSent = () => { try { return localStorage.getItem("ya_lead") ===
 export default function LeadForm({ source, area, title = "ייעוץ ראשוני ללא התחייבות", compact, idPrefix = "lf" }: Props) {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [err, setErr] = useState("");
+  const [shownAt] = useState(() => Date.now());
   useEffect(() => { tracking(); }, []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -40,7 +41,7 @@ export default function LeadForm({ source, area, title = "ייעוץ ראשונ�
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, area, source, page: location.pathname, website: fd.get("website"), ...tracking() }),
+        body: JSON.stringify({ name, phone, area, source, page: location.pathname, website: fd.get("website"), ...tracking(), t: Date.now() - shownAt }),
       });
       if (!res.ok) throw new Error();
       setState("done");
