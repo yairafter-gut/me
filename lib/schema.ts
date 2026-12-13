@@ -1,11 +1,11 @@
 // Structured data (schema.org JSON-LD) for the whole site, as one linked graph.
 // Site-wide nodes (office, Yair, website) live in the root layout; every page adds its own
 // WebPage + BreadcrumbList (+ Service / BlogPosting / FAQPage) and points back to them by @id.
-// Rules: NAP must match the Google Business Profile. No priceRange (bar ad rule: no fee references).
-// No aggregateRating/review markup: Google ignores self-serving reviews on LocalBusiness, and the
-// reviews on the site come from Google, not from the site itself.
+// Rules: NAP and opening hours must match the verified Google Business Profile.
+// No priceRange (bar ad rule: no fee references). Reviews: only the real Google reviews in lib/reviews.ts.
 import { SITE } from "./site";
 import { AREAS, type Area } from "./areas";
+import { REVIEWS, RATING } from "./reviews";
 
 const U = SITE.url;
 export const ID = { office: `${U}/#office`, person: `${U}/#yair`, site: `${U}/#website`, logo: `${U}/#logo` };
@@ -42,6 +42,19 @@ export const siteGraph = {
         { "@type": "ContactPoint", contactType: "customer service", telephone: PHONE, email: SITE.email, availableLanguage: ["Hebrew"], areaServed: "IL" },
       ],
       potentialAction: { "@type": "CommunicateAction", target: `https://wa.me/${SITE.whatsapp}`, name: "WhatsApp" },
+      // hours as on the verified Google Business Profile (checked 13.12.2026)
+      openingHoursSpecification: [
+        { "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], opens: "09:00", closes: "19:00" },
+        { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday", opens: "09:00", closes: "12:00" },
+      ],
+      aggregateRating: { "@type": "AggregateRating", ratingValue: RATING.value, reviewCount: RATING.count, bestRating: "5", worstRating: "1" },
+      review: REVIEWS.map((r) => ({
+        "@type": "Review",
+        author: { "@type": "Person", name: r.name || r.initials },
+        reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
+        reviewBody: r.text,
+        publisher: { "@type": "Organization", name: "Google" },
+      })),
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "תחומי עיסוק",
