@@ -75,6 +75,7 @@ h2.hero-sub { font-family: inherit; font-weight: 400; line-height: 1.6; letter-s
 .lead button:disabled { opacity: .7; cursor: wait; }
 .lead .err { color: #b3261e; font-size: 14px; margin: 10px 0 0; }
 .lead.done strong { font-family: var(--f-display), serif; font-size: 24px; color: var(--navy); }
+:is(main, .pop, body) .lead.done p { color: var(--navy); font-weight: 500; font-size: 17px; margin: 8px 0 0; text-align: start; }
 .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }
 
 /* proof strip */
@@ -774,7 +775,7 @@ body { background: var(--paper); }
 }
 
 /* justified running text site-wide (Dan 2026-12-13); centered blocks, headings, buttons, nav stay as-is */
-:is(main, footer) :is(p, blockquote, dd, li:not(:has(> a:only-child))):not(:is(.legal-hd, .faq-more, .rv-foot, .rv-head, .ct-map-off, .pop-hd, .hero-pic) *):not(.rv-foot, .faq-more, .lead-t, .ab-kick, .desk-kick, .post-meta, .hp) {
+:is(main, footer) :is(p, blockquote, dd, li:not(:has(> a:only-child))):not(:is(.lead.done, .legal-hd, .faq-more, .rv-foot, .rv-head, .ct-map-off, .pop-hd, .hero-pic) *):not(.rv-foot, .faq-more, .lead-t, .ab-kick, .desk-kick, .post-meta, .hp) {
   text-align: justify;
   text-justify: inter-word;
 }

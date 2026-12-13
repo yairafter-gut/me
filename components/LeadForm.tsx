@@ -22,6 +22,16 @@ function tracking() {
   } catch { return out; }
 }
 
+/** Office hours, Israel time (verified GBP): Sun-Thu 09-19, Fri 09-12. */
+function openNow() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jerusalem", weekday: "short", hour: "numeric", hourCycle: "h23" })
+    .formatToParts(new Date()).map((x) => [x.type, x.value]));
+  const h = Number(p.hour);
+  if (["Sun", "Mon", "Tue", "Wed", "Thu"].includes(p.weekday)) return h >= 9 && h < 19;
+  if (p.weekday === "Fri") return h >= 9 && h < 12;
+  return false;
+}
+
 export const leadSent = () => { try { return localStorage.getItem("ya_lead") === "1"; } catch { return false; } };
 
 export default function LeadForm({ source, area, title = "ייעוץ ראשוני ללא התחייבות", compact, idPrefix = "lf" }: Props) {
@@ -62,7 +72,7 @@ export default function LeadForm({ source, area, title = "ייעוץ ראשונ�
     return (
       <div className="lead done" role="status">
         <strong>תודה, קיבלנו!</strong>
-        <p>עו"ד יאיר אפטרגוט יחזור אליכם בהקדם.</p>
+        <p>{openNow() ? "עו\"ד יאיר אפטרגוט יחזור אליכם תוך מספר דקות." : "עו\"ד יאיר אפטרגוט יחזור אליכם מיד עם פתיחת המשרד בשעות המשרד הרגילות."}</p>
       </div>
     );
 
