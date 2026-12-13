@@ -39,7 +39,7 @@ export default async function AreaPage({ params, searchParams }: { params: P; se
       <About short />
       <Reviews />
       <Process />
-      <Faq items={area.faq} />
+      <Faq items={area.faq} area={area.slug} />
       <AreaGrid exclude={hub?.slug || area.slug} />
       <Closing area={area} />
       <Popup area={area.slug} />
