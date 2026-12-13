@@ -45,7 +45,7 @@ export function Footer() {
         </div>
         <div>
           <p className="ftr-h">תחומי עיסוק</p>
-          <ul>{AREAS.filter((a) => a.main).map((a) => <li key={a.slug}><Link href={`/${a.slug}`}>{a.name}</Link></li>)}</ul>
+          <ul>{AREAS.filter((a) => a.main || a.footer).map((a) => <li key={a.slug}><Link href={`/${a.slug}`}>{a.name}</Link></li>)}</ul>
         </div>
         <div id="contact">
           <p className="ftr-h">יצירת קשר</p>
