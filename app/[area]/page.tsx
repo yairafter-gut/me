@@ -40,7 +40,7 @@ export default async function AreaPage({ params, searchParams }: { params: P; se
       <Tracks area={area} />
       <Rights area={area} />
       <AreaGrid items={family} title={area.parent ? `עוד בתחום ${hub!.name}` : `${area.name}: במה אנחנו מטפלים`} />
-      <About short alt={`עו"ד יאיר אפטרגוט, עורך דין ${area.name} בקריית אתא`} />
+      <About short alt={`עו"ד יאיר אפטרגוט, עורך דין ${area.name} בקרית אתא`} />
       <Reviews />
       <Process />
       <Faq items={area.faq} area={area.slug} />
