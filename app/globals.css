@@ -805,3 +805,14 @@ body { background: var(--paper); }
 /* "all practice areas" link at the foot of the mega menu */
 .mega-all { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 12px; margin: 0; }
 .mega-panel .mega-all a { display: inline; font-weight: 800; color: var(--gold-ink); }
+/* footer map (Dan 2026-12-13): street-level zoom under the contact links */
+.ftr-map { margin-top: 14px; aspect-ratio: 4 / 3; max-width: 320px; border-color: rgba(198,164,100,.45); border-radius: 14px; }
+.ftr-map .ct-map-off { gap: 8px; padding: 14px; }
+.ftr-map .ct-map-off p { font-size: 13px; }
+.ftr-map .ct-map-off b { font-size: 16px; }
+@media (max-width: 720px) { .ftr-in > div:has(> .ftr-map) { grid-column: 1 / -1; } .ftr-map { max-width: none; aspect-ratio: 16 / 10; } }
+.ftr-social { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.ftr-social a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid rgba(198,164,100,.5); border-radius: 999px; color: #fff; text-decoration: none; font-size: 15px; }
+.ftr-social a:hover { background: rgba(198,164,100,.15); }
+.ftr-social svg { color: var(--gold); }
+.ftr-social .soon { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid rgba(198,164,100,.3); border-radius: 999px; color: #c9d0df; font-size: 15px; cursor: default; }

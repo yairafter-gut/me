@@ -15,6 +15,13 @@ export const SITE = {
   gbp: "https://maps.google.com/?cid=12878982401753298063",
 };
 
+// Social profiles. Leave a URL empty to hide it (footer + schema sameAs pick these up automatically).
+export const SOCIAL: { key: "facebook" | "instagram"; label: string; url: string }[] = [
+  { key: "facebook", label: "Facebook", url: process.env.NEXT_PUBLIC_FACEBOOK || "" },
+  { key: "instagram", label: "Instagram", url: process.env.NEXT_PUBLIC_INSTAGRAM || "" },
+];
+export const socialUrls = () => SOCIAL.map((s) => s.url).filter(Boolean);
+
 // Map embed of the Google Business Profile location (no API key needed).
 export const MAP_EMBED = "https://maps.google.com/maps?q=" + encodeURIComponent("יאיר אפטרגוט עורך דין, בית לחם 6, קריית אתא") + "&z=16&hl=iw&output=embed";
 

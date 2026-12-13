@@ -3,7 +3,7 @@
 // WebPage + BreadcrumbList (+ Service / BlogPosting / FAQPage) and points back to them by @id.
 // Rules: NAP and opening hours must match the verified Google Business Profile.
 // No priceRange (bar ad rule: no fee references). Reviews: only the real Google reviews in lib/reviews.ts.
-import { SITE } from "./site";
+import { SITE, socialUrls } from "./site";
 import { AREAS, type Area } from "./areas";
 import { REVIEWS, RATING } from "./reviews";
 
@@ -28,7 +28,7 @@ export const siteGraph = {
       address: { "@type": "PostalAddress", streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: "מחוז חיפה", addressCountry: "IL" },
       geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng },
       hasMap: SITE.gbp,
-      sameAs: [SITE.gbp],
+      sameAs: [SITE.gbp, ...socialUrls()],
       areaServed: [
         { "@type": "City", name: "קריית אתא" }, { "@type": "City", name: "קריית ביאליק" }, { "@type": "City", name: "קריית מוצקין" },
         { "@type": "City", name: "קריית ים" }, { "@type": "City", name: "חיפה" }, { "@type": "AdministrativeArea", name: "מחוז חיפה" },
@@ -78,7 +78,7 @@ export const siteGraph = {
       hasOccupation: { "@type": "Occupation", name: "עורך דין", occupationLocation: { "@type": "Country", name: "ישראל" } },
       knowsAbout: AREAS.map((a) => a.name),
       knowsLanguage: ["he"],
-      sameAs: [SITE.gbp],
+      sameAs: [SITE.gbp, ...socialUrls()],
     },
     {
       "@type": "WebSite",
