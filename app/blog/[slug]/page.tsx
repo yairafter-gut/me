@@ -69,7 +69,7 @@ export default async function PostPage({ params, searchParams }: { params: P; se
   });
   return (
     <>
-      <section className="post-hero" data-area={area?.name}>
+      <section className="post-hero">
         <div className="post-hero-in">
           <nav className="crumbs" aria-label="פירורי לחם"><Link href="/">דף הבית</Link> / <Link href="/blog">מאמרים</Link> / <span>{post.cat}</span></nav>
           <h1>{hit.h1}</h1>

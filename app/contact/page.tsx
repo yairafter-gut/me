@@ -9,7 +9,7 @@ import Reviews from "@/components/Reviews";
 import LocalArea from "@/components/LocalArea";
 import { AreaGrid } from "@/components/Sections";
 import { pickHeadline } from "@/lib/areas";
-import { SITE, telHref, waHref } from "@/lib/site";
+import { SITE, telHref, waHref, mailHref } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta("/contact");
 
@@ -35,7 +35,7 @@ export default async function Contact({ searchParams }: { searchParams: SP }) {
             <ul className="ct-list">
               <li><span className="ct-ic"><Icon name="phone" size={22} /></span><div><small>טלפון</small><a href={telHref()} data-track="call" dir="ltr">{SITE.phone}</a></div></li>
               <li><span className="ct-ic wa"><Icon name="wa" size={22} /></span><div><small>WhatsApp</small><a href={waHref()} target="_blank" rel="noopener" data-track="whatsapp">שלחו הודעה</a></div></li>
-              <li><span className="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6" /></svg></span><div><small>מייל</small><a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a></div></li>
+              <li><span className="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6" /></svg></span><div><small>מייל</small><a href={mailHref()} dir="ltr">{SITE.email}</a></div></li>
               <li><span className="ct-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z" /></svg></span><div><small>כתובת המשרד</small><a href={SITE.gbp} target="_blank" rel="noopener">{SITE.street}, {SITE.city}</a></div></li>
             </ul>
             <p className="ct-note">פגישות במשרד בתיאום מראש. אפשר לנהל את רוב התיק גם בטלפון, ב-WhatsApp ובשיחות וידאו.</p>

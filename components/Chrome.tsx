@@ -2,7 +2,7 @@ import Link from "next/link";
 import Icon from "./Icon";
 import { AREAS, GROUPS, areasIn } from "@/lib/areas";
 import AreasMenu, { type MenuGroup } from "./AreasMenu";
-import { SITE, telHref, waHref } from "@/lib/site";
+import { SITE, telHref, waHref, mailHref } from "@/lib/site";
 import Menu from "./Menu";
 import { CookieSettings } from "./Cookies";
 
@@ -52,7 +52,7 @@ export function Footer() {
           <ul>
             <li><a href={telHref()} dir="ltr">{SITE.phone}</a></li>
             <li><a href={waHref()} target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a></li>
+            <li><a href={mailHref()} dir="ltr">{SITE.email}</a></li>
             <li><a href={SITE.gbp} target="_blank" rel="noopener">המשרד שלנו ב{SITE.city}: {SITE.street}</a></li>
             <li><a href={SITE.gbp} target="_blank" rel="noopener">ביקורות והגעה ב-Google</a></li>
           </ul>
