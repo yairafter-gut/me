@@ -31,6 +31,7 @@ export default function AreasMenu({ groups }: { groups: MenuGroup[] }) {
             <ul>{g.links.map((l) => <li key={l.href}><Link href={l.href} className={l.hub ? "hub" : undefined}>{l.label}</Link></li>)}</ul>
           </div>
         ))}
+        <p className="mega-all"><Link href="/practice-areas">כל תחומי העיסוק במשרד ←</Link></p>
       </div>
     </div>
   );
