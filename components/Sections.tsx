@@ -17,7 +17,7 @@ export function Hero({ h1, sub, area, points }: { h1: string; sub: string; area?
           <h1>{h1}</h1>
         </div>
         <figure className="hero-pic">
-          <img src="/images/yair.jpg" alt='עו"ד יאיר אפטרגוט' width={900} height={1350} fetchPriority="high" />
+          <img src="/images/yair-cut.webp" alt='עו"ד יאיר אפטרגוט' width={640} height={963} fetchPriority="high" />
           <figcaption><b>עו"ד יאיר אפטרגוט</b><span>נכה צה"ל, לוחם וחובש קרבי בגולני</span></figcaption>
         </figure>
         <div className="hero-rest">
