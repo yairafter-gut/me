@@ -5,7 +5,6 @@
 // No priceRange (bar ad rule: no fee references). Reviews: only the real Google reviews in lib/reviews.ts.
 import { SITE, socialUrls } from "./site";
 import { AREAS, type Area } from "./areas";
-import { REVIEWS, RATING } from "./reviews";
 
 const U = SITE.url;
 export const ID = { office: `${U}/#office`, person: `${U}/#yair`, site: `${U}/#website`, logo: `${U}/#logo` };
@@ -47,14 +46,7 @@ export const siteGraph = {
         { "@type": "OpeningHoursSpecification", dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], opens: "09:00", closes: "19:00" },
         { "@type": "OpeningHoursSpecification", dayOfWeek: "Friday", opens: "09:00", closes: "12:00" },
       ],
-      aggregateRating: { "@type": "AggregateRating", ratingValue: RATING.value, reviewCount: RATING.count, bestRating: "5", worstRating: "1" },
-      review: REVIEWS.map((r) => ({
-        "@type": "Review",
-        author: { "@type": "Person", name: r.name || r.initials },
-        reviewRating: { "@type": "Rating", ratingValue: "5", bestRating: "5" },
-        reviewBody: r.text,
-        publisher: { "@type": "Organization", name: "Google" },
-      })),
+      // reviews stay as on-page text only: self-serving review markup on LegalService is ineligible for stars and risks a policy flag
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "תחומי עיסוק",
