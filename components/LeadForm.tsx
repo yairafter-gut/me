@@ -66,9 +66,9 @@ export default function LeadForm({ source, area, title = "ייעוץ ראשונ�
     <form className={`lead${compact ? " compact" : ""}`} onSubmit={onSubmit} noValidate>
       <p className="lead-t">{title}</p>
       <label htmlFor={`${idPrefix}-name`}>שם מלא</label>
-      <input id={`${idPrefix}-name`} name="name" type="text" autoComplete="name" required placeholder="השם שלכם" />
+      <input id={`${idPrefix}-name`} name="name" type="text" autoComplete="name" required />
       <label htmlFor={`${idPrefix}-tel`}>טלפון</label>
-      <input id={`${idPrefix}-tel`} name="tel" type="tel" inputMode="tel" autoComplete="tel" required placeholder="050-0000000" dir="ltr" />
+      <input id={`${idPrefix}-tel`} name="tel" type="tel" inputMode="tel" autoComplete="tel" required dir="ltr" />
       <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       {/* Privacy Protection Law s.11 notice. A pre-ticked box is not valid consent, so the notice replaces it. */}
       <p className="consent">הפרטים ישמשו רק כדי לחזור אליכם בטלפון או ב-WhatsApp בנוגע לפנייה. <a href="/privacy">מדיניות הפרטיות</a></p>
