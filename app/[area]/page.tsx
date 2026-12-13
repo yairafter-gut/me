@@ -43,7 +43,7 @@ export default async function AreaPage({ params, searchParams }: { params: P; se
       <About short alt={`עו"ד יאיר אפטרגוט, עורך דין ${area.name} בקריית אתא`} />
       <Reviews />
       <Process />
-      <Faq items={area.faq} />
+      <Faq items={area.faq} area={area.slug} />
       <AreaGrid exclude={hub?.slug || area.slug} />
       <LocalArea area={area} />
       <Closing area={area} />

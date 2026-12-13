@@ -4,6 +4,7 @@ import LeadForm from "./LeadForm";
 import ConsultButton from "./ConsultButton";
 import { AREAS, type Area } from "@/lib/areas";
 import { SITE, telHref, waHref } from "@/lib/site";
+import { GENERAL_FAQ, AREA_TOPIC } from "@/lib/faq";
 
 export function Hero({ h1, sub, area, points }: { h1: string; sub: string; area?: Area; points: string[] }) {
   return (
@@ -136,12 +137,8 @@ export function Process() {
   );
 }
 
-const GENERAL_FAQ = [
-  { q: "מה קורה בשיחת הייעוץ הראשונית?", a: "מספרים ליאיר מה קרה, והוא בודק איתכם אילו זכויות ותביעות רלוונטיות למקרה שלכם. השיחה אינה מחייבת אתכם להמשיך." },
-  { q: "אני גר רחוק מקריית אתא, אפשר לעבוד איתכם?", a: "כן. אפשר לנהל את רוב התיק בטלפון, ב-WhatsApp ובפגישות וידאו, ויאיר מגיע לוועדות ולדיונים." },
-];
 
-export function Faq({ items }: { items?: { q: string; a: string }[] }) {
+export function Faq({ items, area }: { items?: { q: string; a: string }[]; area?: string }) {
   const all = [...(items || []), ...GENERAL_FAQ];
   return (
     <section className="band faq">
@@ -149,6 +146,7 @@ export function Faq({ items }: { items?: { q: string; a: string }[] }) {
       <div className="faq-list">
         {all.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}
       </div>
+      <p className="faq-more"><Link href={area && AREA_TOPIC[area] ? `/faq?topic=${AREA_TOPIC[area]}` : "/faq"} className="btn-navy">לעוד שאלות ותשובות <span aria-hidden="true">←</span></Link></p>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: all.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }) }} />
     </section>
   );
