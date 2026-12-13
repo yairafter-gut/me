@@ -6,7 +6,7 @@ import { SITE, telHref, waHref, mailHref } from "@/lib/site";
 import Menu from "./Menu";
 import { CookieSettings } from "./Cookies";
 
-const MAIN = [{ href: "/", label: "דף הבית" }, { href: "/about", label: "אודות" }, { href: "/blog", label: "מאמרים" }, { href: "/faq", label: "שאלות ותשובות" }, { href: "/contact", label: "צור קשר" }];
+const MAIN = [{ href: "/", label: "דף הבית" }, { href: "/about", label: "אודות" }, { href: "/practice-areas", label: "תחומי עיסוק" }, { href: "/blog", label: "מאמרים" }, { href: "/faq", label: "שאלות ותשובות" }, { href: "/contact", label: "צור קשר" }];
 const INFO = [{ href: "/privacy", label: "מדיניות פרטיות" }, { href: "/terms", label: "תנאי שימוש ומידע משפטי" }, { href: "/accessibility", label: "הצהרת נגישות" }];
 // Grouped the way leading injury/rights firms do it: by who you claim from.
 const MENU: MenuGroup[] = GROUPS.map((g) => ({
@@ -45,7 +45,7 @@ export function Footer() {
         </div>
         <div>
           <p className="ftr-h">תחומי עיסוק</p>
-          <ul>{AREAS.filter((a) => a.main).map((a) => <li key={a.slug}><Link href={`/${a.slug}`}>{a.name}</Link></li>)}</ul>
+          <ul>{AREAS.filter((a) => a.main).map((a) => <li key={a.slug}><Link href={`/${a.slug}`}>{a.name}</Link></li>)}<li><Link href="/practice-areas">כל תחומי העיסוק</Link></li></ul>
         </div>
         <div id="contact">
           <p className="ftr-h">יצירת קשר</p>
@@ -62,6 +62,7 @@ export function Footer() {
           <ul>
             <li><Link href="/privacy">מדיניות פרטיות</Link></li>
             <li><Link href="/about">אודות המשרד</Link></li>
+            <li><Link href="/practice-areas">תחומי עיסוק</Link></li>
             <li><Link href="/contact">צור קשר והגעה</Link></li>
             <li><Link href="/blog">מאמרים ומדריכים</Link></li>
             <li><Link href="/faq">שאלות ותשובות</Link></li>
