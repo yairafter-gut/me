@@ -2,20 +2,29 @@ import Link from "next/link";
 import Icon from "./Icon";
 import { AREAS } from "@/lib/areas";
 import { SITE, telHref, waHref } from "@/lib/site";
+import Menu from "./Menu";
+import { CookieSettings } from "./Cookies";
+
+const MAIN = [{ href: "/", label: "דף הבית" }, { href: "/about", label: "אודות" }, { href: "/#form", label: "ייעוץ ללא התחייבות" }];
+const INFO = [{ href: "/privacy", label: "מדיניות פרטיות" }, { href: "/terms", label: "תנאי שימוש ומידע משפטי" }, { href: "/accessibility", label: "הצהרת נגישות" }];
+const AREA_LINKS = AREAS.map((a) => ({ href: `/${a.slug}`, label: a.name }));
 
 export function Header() {
   return (
-    <header className="hdr">
-      <Link href="/" className="brand" aria-label="דף הבית">
-        <img src="/images/monogram.jpg" alt="" width={72} height={40} />
-        <span><b>{SITE.name}</b><small>{SITE.tagline} · {SITE.city}</small></span>
-      </Link>
-      <nav className="nav" aria-label="תחומים">
-        {AREAS.slice(0, 4).map((a) => <Link key={a.slug} href={`/${a.slug}`}>{a.name}</Link>)}
-        <Link href="/about">אודות</Link>
-      </nav>
-      <a className="hdr-call" href={telHref()}><Icon name="phone" size={18} /><span dir="ltr">{SITE.phone}</span></a>
-    </header>
+    <div className="hdr-wrap">
+      <header className="hdr">
+        <Link href="/" className="brand">
+          <img src="/images/monogram.jpg" alt="" width={72} height={40} />
+          <span><b>{SITE.name}</b><small>{SITE.tagline} · {SITE.city}</small></span>
+        </Link>
+        <nav className="nav" aria-label="תחומים">
+          <Link href="/about">אודות</Link>
+          {AREAS.slice(0, 4).map((a) => <Link key={a.slug} href={`/${a.slug}`}>{a.name}</Link>)}
+        </nav>
+        <a className="hdr-call" href={telHref()} data-track="call" aria-label={`התקשרו ${SITE.phone}`}><Icon name="phone" size={18} /><span dir="ltr">{SITE.phone}</span></a>
+        <Menu main={MAIN} areas={AREA_LINKS} info={INFO} />
+      </header>
+    </div>
   );
 }
 
@@ -42,7 +51,10 @@ export function Footer() {
           <p className="ftr-h">מידע</p>
           <ul>
             <li><Link href="/privacy">מדיניות פרטיות</Link></li>
+            <li><Link href="/about">אודות המשרד</Link></li>
+            <li><Link href="/terms">תנאי שימוש ומידע משפטי</Link></li>
             <li><Link href="/accessibility">הצהרת נגישות</Link></li>
+            <li><CookieSettings /></li>
           </ul>
         </div>
       </div>
