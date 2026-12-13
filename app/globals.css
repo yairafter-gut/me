@@ -676,3 +676,20 @@ body { background: var(--paper); }
   .hero-head { align-self: end; padding-top: 0; }
   .hero-sub { align-self: start; }
 }
+/* mobile hero v7: consult button sits beside the portrait at ~55–65% of the screen height */
+@media (max-width: 720px) {
+  .hero-in { grid-template-rows: 1fr auto auto 0.35fr auto; grid-template-areas: "head pic" "sub pic" "btn pic" ". pic" "alt alt"; }
+  .hero-sub { margin-bottom: 14px; }
+  .btn-consult { margin: 0; min-height: 54px; padding: 0 10px; font-size: 15px; white-space: nowrap; align-self: start; }
+  .btn-consult span[aria-hidden] { display: none; }
+  .hero-alt { margin-top: 16px; }
+}
+@media (max-width: 720px) {
+  .hero-in { grid-template-rows: 1fr auto auto 0.55fr auto; grid-template-areas: none; }
+  .hero-head { grid-area: auto; grid-column: 1; grid-row: 1; }
+  .hero-sub { grid-area: auto; grid-column: 1; grid-row: 2; }
+  .hero-pic { grid-area: auto; grid-column: 2; grid-row: 1 / 5; }
+  .btn-consult { grid-area: auto; grid-column: 1 / -1; grid-row: 3; position: relative; z-index: 2; font-size: 17px; min-height: 56px; }
+  .btn-consult span[aria-hidden] { display: inline; }
+  .hero-alt { grid-area: auto; grid-column: 1 / -1; grid-row: 5; }
+}
