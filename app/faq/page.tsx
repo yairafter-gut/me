@@ -3,6 +3,7 @@ import JsonLd from "@/components/JsonLd";
 import FaqSearch from "@/components/FaqSearch";
 import { Closing } from "@/components/Sections";
 import { page } from "@/lib/schema";
+import { waHref } from "@/lib/site";
 import { pickHeadline } from "@/lib/areas";
 import { ALL_FAQ, AREA_TOPIC, TOPICS, type TopicKey } from "@/lib/faq";
 
@@ -32,7 +33,7 @@ export default async function FaqPage({ searchParams }: { searchParams: SP }) {
         <header className="legal-hd">
           <p className="legal-kick">{ALL_FAQ.length} שאלות ותשובות</p>
           <h1>{h1}</h1>
-          <p>חפשו מילה או בחרו נושא, והתשובות יופיעו מיד. לא מצאתם? כתבו ליאיר ב-WhatsApp.</p>
+          <p>חפשו מילה או בחרו נושא, והתשובות יופיעו מיד. לא מצאתם? <a href={waHref("שלום, יש לי שאלה שלא מצאתי בשאלות הנפוצות")} target="_blank" rel="noopener" data-track="whatsapp" className="wa-inline">כתבו ליאיר ב-WhatsApp</a>.</p>
         </header>
         <FaqSearch items={ALL_FAQ} topics={TOPICS.map((t) => ({ key: t.key, label: t.label }))} initialTopic={topic} />
         <p className="faqp-note">המידע כללי ואינו ייעוץ משפטי. כל מקרה שונה, ולכן כדאי לבדוק את הנסיבות שלכם.</p>

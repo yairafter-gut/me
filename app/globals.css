@@ -760,3 +760,5 @@ body { background: var(--paper); }
 .desk-card:hover { background: #f4eedf; }
 /* anchor jumps (#form etc.) land below the floating header */
 [id] { scroll-margin-top: 88px; }
+.wa-inline { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
+.wa-inline:hover { color: var(--gold-2, var(--gold)); }
