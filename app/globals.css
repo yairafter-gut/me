@@ -75,6 +75,7 @@ h2.hero-sub { font-family: inherit; font-weight: 400; line-height: 1.6; letter-s
 .lead button:disabled { opacity: .7; cursor: wait; }
 .lead .err { color: #b3261e; font-size: 14px; margin: 10px 0 0; }
 .lead.done strong { font-family: var(--f-display), serif; font-size: 24px; color: var(--navy); }
+:is(main, .pop, body) .lead.done p { color: var(--navy); font-weight: 500; font-size: 17px; margin: 8px 0 0; text-align: start; }
 .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }
 
 /* proof strip */
@@ -774,7 +775,7 @@ body { background: var(--paper); }
 }
 
 /* justified running text site-wide (Dan 2026-12-13); centered blocks, headings, buttons, nav stay as-is */
-:is(main, footer) :is(p, blockquote, dd, li:not(:has(> a:only-child))):not(:is(.legal-hd, .faq-more, .rv-foot, .rv-head, .ct-map-off, .pop-hd, .hero-pic) *):not(.rv-foot, .faq-more, .lead-t, .ab-kick, .desk-kick, .post-meta, .hp) {
+:is(main, footer) :is(p, blockquote, dd, li:not(:has(> a:only-child))):not(:is(.lead.done, .legal-hd, .faq-more, .rv-foot, .rv-head, .ct-map-off, .pop-hd, .hero-pic) *):not(.rv-foot, .faq-more, .lead-t, .ab-kick, .desk-kick, .post-meta, .hp) {
   text-align: justify;
   text-justify: inter-word;
 }
@@ -782,3 +783,25 @@ body { background: var(--paper); }
 .pop-hd p { text-align: center; }
 .lead .field-err { margin: 4px 0 6px; }
 .lead input[aria-invalid="true"] { border-color: #b3261e; box-shadow: 0 0 0 1px #b3261e; }
+
+/* practice areas overview (/practice-areas) */
+.pa-exp { background: #fff; }
+.pa-intro { max-width: 760px !important; margin: 0 auto 32px; color: var(--muted); font-size: 17px; }
+.pa-exp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.pa-exp-grid > div { display: flex; flex-direction: column; gap: 8px; padding: 24px; background: var(--mist); border-top: 3px solid var(--gold); border-radius: 0 0 20px 20px; }
+.pa-exp-grid .ic { color: var(--gold-ink); }
+.pa-exp-grid b { font-family: var(--f-display), serif; font-size: 20px; font-weight: 800; color: var(--navy); line-height: 1.3; }
+.pa-exp-grid p { margin: 0; color: var(--muted); font-size: 15px; }
+.pa-more { text-align: center !important; margin-top: 26px; }
+.pa-more a { color: var(--gold-ink); font-weight: 700; text-decoration: none; }
+.pa-group + .pa-group { margin-top: clamp(36px, 5vw, 56px); }
+.pa-gh { display: flex; align-items: baseline; gap: 6px 18px; flex-wrap: wrap; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 1px solid rgba(198,164,100,.5); }
+.pa-gh h3 { margin: 0; color: var(--navy); font-size: clamp(22px, 2.6vw, 28px); }
+.pa-gh p { margin: 0; color: var(--muted); font-size: 15px; }
+.card.pa-hub { border-color: rgba(198,164,100,.7); }
+@media (max-width: 1023px) { .pa-exp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .pa-exp-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* "all practice areas" link at the foot of the mega menu */
+.mega-all { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 12px; margin: 0; }
+.mega-panel .mega-all a { display: inline; font-weight: 800; color: var(--gold-ink); }
