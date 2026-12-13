@@ -109,7 +109,7 @@ export function About({ short }: { short?: boolean }) {
               <p>לאחר הסמכתו צבר ניסיון במשרדים מובילים בתחום הנזיקין, בוועדות רפואיות ובוועדות ערר, בבתי משפט, בעריכת תחשיבי נזק ובמשא ומתן מול חברות הביטוח. לצד זאת הוא מביא כעשור של ניסיון בעולם הביטוח, בפוליסות בריאות, סיעוד, חיים ורכב.</p>
             </>
           )}
-          <a href="#form" className="btn-gold">לבדיקת זכויות ללא עלות</a>
+          <div className="hero-cta"><a href="#form" className="btn-gold">לבדיקת זכויות ללא עלות</a><Link href="/about" className="btn-more">עוד על יאיר ←</Link></div>
         </div>
       </div>
     </section>
