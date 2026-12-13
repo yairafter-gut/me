@@ -762,3 +762,13 @@ body { background: var(--paper); }
 [id] { scroll-margin-top: 88px; }
 .wa-inline { color: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--gold); text-underline-offset: 4px; }
 .wa-inline:hover { color: var(--gold-2, var(--gold)); }
+
+/* About hero on phones: photo on top, text below it on the blue, so the face is never covered */
+@media (max-width: 899px) {
+  .ab-hero { display: block; min-height: 0; }
+  .ab-hero > img { position: relative; inset: auto; height: auto; aspect-ratio: 4 / 5; object-position: 50% 0; }
+  .ab-hero:first-child > img { aspect-ratio: 3 / 4; }
+  .ab-hero::after { inset: 0 0 auto 0; height: calc(100vw * 1.25); background: linear-gradient(180deg, rgba(15,26,56,0) 62%, var(--pet-2) 100%); }
+  .ab-hero:first-child::after { height: calc(100vw * 4 / 3); }
+  .ab-hero-tx, .ab-hero:first-child .ab-hero-tx { padding-top: 0; margin-top: -48px; }
+}
