@@ -720,3 +720,5 @@ body { background: var(--paper); }
 .pop-areas label { background: rgba(255,255,255,.7); }
 /* mobile: first screen leaves a ~40px peek of the next band above the sticky bar, so it is clear the page scrolls */
 @media (max-width: 720px) { .hero { min-height: calc(100svh - 64px - 70px); } }
+/* mobile hero: always clear the floating header (long dynamic H1s used to slide under it) */
+@media (max-width: 720px) { .hero { padding-top: 78px; } .hero-pic { margin-top: -62px; } }
