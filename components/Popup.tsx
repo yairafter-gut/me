@@ -29,7 +29,7 @@ export default function Popup({ area }: { area?: string }) {
       <div className="pop" role="dialog" aria-modal="true" aria-labelledby="pop-h">
         <button className="pop-x" onClick={() => setOpen(false)} aria-label="סגירה">×</button>
         <div className="pop-side">
-          <img src="/images/yair.jpg" alt='עו"ד יאיר אפטרגוט' width={120} height={180} />
+          <img src="/images/about-shirt.jpg" alt='עו"ד יאיר אפטרגוט' width={120} height={180} />
         </div>
         <div>
           <p id="pop-h" className="pop-h">רגע לפני שאתם הולכים</p>

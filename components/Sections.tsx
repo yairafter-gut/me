@@ -98,7 +98,7 @@ export function About({ short }: { short?: boolean }) {
   return (
     <section className="band about" id="about">
       <div className="about-in">
-        <img src="/images/yair.jpg" alt='עו"ד יאיר אפטרגוט' width={900} height={1350} loading="lazy" />
+        <img src="/images/about-shirt-smile.jpg" alt='עו"ד יאיר אפטרגוט' width={900} height={1350} loading="lazy" />
         <div>
           <h2>מי שעבר את זה בעצמו, יודע להילחם בשבילכם</h2>
           <p>עו"ד יאיר אפטרגוט מתמחה בייצוג נפגעי גוף ובמיצוי זכויות מול המוסד לביטוח לאומי, משרד הביטחון וחברות הביטוח. המשרד, הממוקם בקריית אתא, מעניק ללקוחותיו ליווי אישי, מקצועי וצמוד, מהגשת התביעה הראשונה ועד קבלת מלוא הפיצוי המגיע להם.</p>
