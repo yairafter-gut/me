@@ -10,6 +10,8 @@ import LeadForm from "@/components/LeadForm";
 import Icon from "@/components/Icon";
 import Popup from "@/components/Popup";
 import ConsultButton from "@/components/ConsultButton";
+import JsonLd from "@/components/JsonLd";
+import { page, serviceRef, ID } from "@/lib/schema";
 
 type P = Promise<{ slug: string }>;
 type SP = Promise<Record<string, string | string[] | undefined>>;
@@ -39,27 +41,30 @@ export default async function PostPage({ params, searchParams }: { params: P; se
   const sp = await searchParams;
   const hit = pickPostHeadline(post, one(sp.kw) || one(sp.utm_term));
   const area = areaBySlug(post.area);
-  const ld = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: post.metaDesc,
-    datePublished: post.date,
-    dateModified: post.date,
-    inLanguage: "he",
-    mainEntityOfPage: `${SITE.url}/blog/${post.slug}`,
-    author: { "@type": "Person", name: "עו\"ד יאיר אפטרגוט", url: `${SITE.url}/about` },
-    publisher: { "@type": "LegalService", name: SITE.name, url: SITE.url },
-  };
-  const crumbs = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "דף הבית", item: SITE.url },
-      { "@type": "ListItem", position: 2, name: "מאמרים", item: `${SITE.url}/blog` },
-      { "@type": "ListItem", position: 3, name: post.title },
-    ],
-  };
+  const url = `${SITE.url}/blog/${post.slug}`;
+  const ld = page({
+    path: `/blog/${post.slug}`, name: post.metaTitle, description: post.metaDesc,
+    crumbs: [{ name: "מאמרים", path: "/blog" }, { name: post.title }],
+    about: area ? serviceRef(area) : undefined,
+    extra: [{
+      "@type": "BlogPosting",
+      "@id": `${url}#article`,
+      headline: post.title,
+      description: post.metaDesc,
+      keywords: post.keywords.join(", "),
+      articleSection: post.cat,
+      timeRequired: `PT${post.minutes}M`,
+      datePublished: post.date,
+      dateModified: post.date,
+      inLanguage: "he-IL",
+      image: `${SITE.url}/images/yair.jpg`,
+      mainEntityOfPage: { "@id": `${url}#webpage` },
+      isPartOf: { "@type": "Blog", "@id": `${SITE.url}/blog#blog`, name: "מאמרים ומדריכים", url: `${SITE.url}/blog` },
+      author: { "@id": ID.person },
+      publisher: { "@id": ID.office },
+      ...(area ? { about: serviceRef(area) } : {}),
+    }],
+  });
   return (
     <>
       <section className="post-hero">
@@ -108,8 +113,7 @@ export default async function PostPage({ params, searchParams }: { params: P; se
       <Faq items={post.faq} />
       <BlogDesk limit={3} title="מאמרים נוספים" exclude={post.slug} />
       <Closing area={area} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
+      <JsonLd data={ld} />
       <Popup area={post.area} />
     </>
   );

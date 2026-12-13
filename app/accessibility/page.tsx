@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd";
+import { page } from "@/lib/schema";
 import { SITE } from "@/lib/site";
 
 export const metadata = { title: "הצהרת נגישות", alternates: { canonical: "/accessibility" } };
@@ -7,6 +9,7 @@ export default function A11yStatement() {
   const tel = `tel:${SITE.phone.replace(/[^0-9+]/g, "")}`;
   return (
     <article className="legal">
+      <JsonLd data={page({ path: "/accessibility", name: "הצהרת נגישות", crumbs: [{ name: "הצהרת נגישות" }] })} />
       <header className="legal-hd">
         <p className="legal-kick">מידע משפטי</p>
         <h1>הצהרת נגישות.</h1>

@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd";
+import { page } from "@/lib/schema";
 import type { Metadata } from "next";
 import { pickHeadline } from "@/lib/areas";
 import Reviews from "@/components/Reviews";
@@ -15,6 +17,7 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
   const hit = pickHeadline(undefined, one(sp.kw) || one(sp.utm_term));
   return (
     <>
+      <JsonLd data={page({ path: "/", name: 'עו"ד יאיר אפטרגוט | נזקי גוף, ביטוח לאומי ונכי צה"ל | קריית אתא', description: 'עו"ד יאיר אפטרגוט: תאונות דרכים, תאונות עבודה, ביטוח לאומי, נכי צה"ל, נפגעי איבה ותביעות ביטוח. ייעוץ ראשוני ללא התחייבות.' })} />
       <Hero
         h1={hit?.h1 || "נפגעתם? נילחם על כל הזכויות והפיצוי שמגיעים לכם"}
         sub={hit?.sub || "מיצוי זכויות מול הביטוח הלאומי, משרד הביטחון וחברות הביטוח."}

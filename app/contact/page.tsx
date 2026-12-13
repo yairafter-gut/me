@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd";
+import { page } from "@/lib/schema";
 import type { Metadata } from "next";
 import Icon from "@/components/Icon";
 import LeadForm from "@/components/LeadForm";
@@ -22,6 +24,7 @@ export default async function Contact({ searchParams }: { searchParams: SP }) {
   const h1 = hit ? `עורך דין ${hit.area.name} בקריית אתא` : "המשרד שלנו בקריית אתא";
   return (
     <>
+      <JsonLd data={page({ path: "/contact", name: "צור קשר", description: String(metadata.description), type: "ContactPage", crumbs: [{ name: "צור קשר" }] })} />
       <article className="legal contact">
         <header className="legal-hd">
           <p className="legal-kick">צור קשר</p>

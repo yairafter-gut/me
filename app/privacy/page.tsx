@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd";
+import { page } from "@/lib/schema";
 import { SITE } from "@/lib/site";
 import { CookieSettings } from "@/components/Cookies";
 
@@ -6,6 +8,7 @@ export const metadata = { title: "מדיניות פרטיות", alternates: { ca
 export default function Privacy() {
   return (
     <article className="legal">
+      <JsonLd data={page({ path: "/privacy", name: "מדיניות פרטיות", crumbs: [{ name: "מדיניות פרטיות" }] })} />
       <header className="legal-hd">
         <p className="legal-kick">מידע משפטי</p>
         <h1>מדיניות פרטיות.</h1>

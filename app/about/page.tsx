@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd";
+import { page, ID } from "@/lib/schema";
 import Link from "next/link";
 import Icon from "@/components/Icon";
 import LeadForm from "@/components/LeadForm";
@@ -24,6 +26,7 @@ export default async function AboutPage({ searchParams }: { searchParams: SP }) 
   const h1 = hit ? `נעים להכיר, אני יאיר. עורך דין ${hit.area.name}.` : A.hero.title;
   return (
     <div className="ab">
+      <JsonLd data={page({ path: "/about", name: metadata.title, description: metadata.description, type: "AboutPage", crumbs: [{ name: "אודות" }], about: { "@id": ID.person }, image: "/images/about-suit.jpg", extra: [{ "@type": "ProfilePage", "@id": `${SITE.url}/about#profile`, url: `${SITE.url}/about`, mainEntity: { "@id": ID.person } }] })} />
       {/* 1. hero: full-bleed portrait under a petrol gradient */}
       <section className="ab-hero">
         <img src={A.hero.img} alt='עו"ד יאיר אפטרגוט' width={1100} height={1650} fetchPriority="high" />
