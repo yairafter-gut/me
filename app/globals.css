@@ -575,7 +575,7 @@ main > .desk-page:first-child { padding-top: calc(66px + clamp(32px, 5vw, 64px))
 .hero-rest { grid-area: rest; align-self: start; padding-bottom: 56px; }
 .hero-pic { display: block; grid-area: pic; max-width: 420px; justify-self: center; width: 100%; }
 .hero-cta { align-items: center; }
-.btn-consult { min-height: 56px; padding: 0 28px; font-size: 18px; box-shadow: 0 12px 30px -8px rgba(198,164,100,.6); }
+.btn-consult { min-height: 48px; padding: 0 24px; font-size: 15.3px; box-shadow: 0 10px 26px -7px rgba(198,164,100,.6); }
 .hero-alt { display: flex; gap: 10px; flex-wrap: wrap; }
 .hero-alt .btn-line { min-height: 48px; padding: 0 16px; font-weight: 500; }
 @media (max-width: 1100px) {
@@ -636,7 +636,7 @@ body { background: var(--paper); }
   .hero-rest { border-top: 0; padding: 0 0 22px; align-self: start; }
   .hero-sub { font-size: 15px; line-height: 1.5; margin-bottom: 14px; }
   .hero-cta { gap: 8px; }
-  .btn-consult { min-height: 52px; padding: 0 12px; font-size: 15px; }
+  .btn-consult { min-height: 44px; padding: 0 10px; font-size: 12.75px; }
   .btn-consult span[aria-hidden] { display: none; }
   .hero-alt { grid-template-columns: 1fr; gap: 8px; }
   .hero-alt .btn-line { min-height: 44px; font-size: 15px; }
@@ -648,7 +648,7 @@ body { background: var(--paper); }
 @media (max-width: 720px) {
   .hero-pic { position: relative; min-height: 100%; }
   .hero-pic img { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 100%; width: auto; max-height: none; }
-  .btn-consult { white-space: nowrap; font-size: 14.5px; padding: 0 8px; }
+  .btn-consult { white-space: nowrap; font-size: 12.3px; padding: 0 7px; }
 }
 @media (max-width: 720px) {
   .hero-pic img { left: 0; transform: none; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 12%); mask-image: linear-gradient(90deg, transparent 0%, #000 12%); }
@@ -664,7 +664,7 @@ body { background: var(--paper); }
   .hero-sub { grid-area: sub; align-self: start; margin: 0 0 18px; font-size: 15px; }
   .ticks { display: none; }
   .hero-pic { grid-area: pic; margin: 0 -16px 0 0; min-height: 300px; }
-  .btn-consult { grid-area: btn; margin: 14px 0 0; min-height: 56px; font-size: 17px; white-space: normal; }
+  .btn-consult { grid-area: btn; margin: 14px 0 0; min-height: 48px; font-size: 14.5px; white-space: normal; }
   .btn-consult span[aria-hidden] { display: inline; }
   .hero-alt { grid-area: alt; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   .hero-alt .btn-line { min-height: 48px; }
@@ -682,7 +682,7 @@ body { background: var(--paper); }
 @media (max-width: 720px) {
   .hero-in { grid-template-rows: 1fr auto auto 0.35fr auto; grid-template-areas: "head pic" "sub pic" "btn pic" ". pic" "alt alt"; }
   .hero-sub { margin-bottom: 14px; }
-  .btn-consult { margin: 0; min-height: 54px; padding: 0 10px; font-size: 15px; white-space: nowrap; align-self: start; }
+  .btn-consult { margin: 0; min-height: 46px; padding: 0 8.5px; font-size: 12.75px; white-space: nowrap; align-self: start; }
   .btn-consult span[aria-hidden] { display: none; }
   .hero-alt { margin-top: 16px; }
 }
@@ -691,7 +691,7 @@ body { background: var(--paper); }
   .hero-head { grid-area: auto; grid-column: 1; grid-row: 1; }
   .hero-sub { grid-area: auto; grid-column: 1; grid-row: 2; }
   .hero-pic { grid-area: auto; grid-column: 2; grid-row: 1 / 5; }
-  .btn-consult { grid-area: auto; grid-column: 1 / -1; grid-row: 3; position: relative; z-index: 2; font-size: 17px; min-height: 56px; }
+  .btn-consult { grid-area: auto; grid-column: 1 / -1; grid-row: 3; position: relative; z-index: 2; font-size: 14.5px; min-height: 48px; }
   .btn-consult span[aria-hidden] { display: inline; }
   .hero-alt { grid-area: auto; grid-column: 1 / -1; grid-row: 5; }
 }
