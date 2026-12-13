@@ -1,6 +1,6 @@
 import { SITE } from "@/lib/site";
 
-export const metadata = { title: "הצהרת נגישות" };
+export const metadata = { title: "הצהרת נגישות", alternates: { canonical: "/accessibility" } };
 
 // Accessibility statement per Equal Rights for Persons with Disabilities (Service Accessibility) Regulations 2013, reg. 35.
 export default function A11yStatement() {

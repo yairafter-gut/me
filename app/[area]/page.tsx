@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AREAS, areaBySlug, pickHeadline, childrenOf } from "@/lib/areas";
+import Reviews from "@/components/Reviews";
 import { Hero, Proof, AreaGrid, About, Process, Faq, Closing, Rights, Tracks } from "@/components/Sections";
-import Popup from "@/components/Popup";
 
 type P = Promise<{ area: string }>;
 type SP = Promise<Record<string, string | string[] | undefined>>;
@@ -33,11 +33,11 @@ export default async function AreaPage({ params, searchParams }: { params: P; se
       <Rights area={area} />
       <AreaGrid items={family} title={area.parent ? `עוד בתחום ${hub!.name}` : `${area.name}: במה אנחנו מטפלים`} />
       <About short />
+      <Reviews />
       <Process />
       <Faq items={area.faq} />
       <AreaGrid exclude={hub?.slug || area.slug} />
       <Closing area={area} />
-      <Popup area={area.slug} />
     </>
   );
 }
