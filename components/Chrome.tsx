@@ -58,18 +58,24 @@ export function Footer() {
             <li><a href={SITE.gbp} target="_blank" rel="noopener">ביקורות והגעה ב-Google</a></li>
           </ul>
           <MapEmbed zoom={18} className="ftr-map" />
-          {SOCIAL.some((s) => s.url) && (
+          {(
             <div className="ftr-social">
-              {SOCIAL.filter((s) => s.url).map((s) => (
-                <a key={s.key} href={s.url} target="_blank" rel="noopener" aria-label={`${SITE.name} ב-${s.label}`}>
+              {SOCIAL.map((s) => {
+                const Tag = s.url ? "a" : "span";
+                const props = s.url
+                  ? { href: s.url, target: "_blank", rel: "noopener", "aria-label": `${SITE.name} ב-${s.label}` }
+                  : { "aria-label": `${s.label}: בקרוב`, className: "soon" };
+                return (
+                <Tag key={s.key} {...props}>
                   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">
                     {s.key === "facebook"
                       ? <path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4a20 20 0 0 0-2.2-.1c-2.2 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z" />
                       : <g fill="none" stroke="currentColor" strokeWidth="1.8"><rect x="4" y="4" width="16" height="16" rx="4.5" /><circle cx="12" cy="12" r="3.6" /><circle cx="17" cy="7" r=".6" fill="currentColor" /></g>}
                   </svg>
                   <span>{s.label}</span>
-                </a>
-              ))}
+                </Tag>
+                );
+              })}
             </div>
           )}
         </div>
