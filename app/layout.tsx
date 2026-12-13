@@ -25,6 +25,7 @@ const LD = {
   name: SITE.name,
   url: SITE.url,
   telephone: "+972-50-477-4032",
+  email: SITE.email,
   image: `${SITE.url}/images/yair.jpg`,
   logo: `${SITE.url}/images/logo.jpg`,
   address: { "@type": "PostalAddress", streetAddress: SITE.street, addressLocality: SITE.city, addressCountry: "IL" },

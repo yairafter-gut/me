@@ -9,10 +9,14 @@ export const SITE = {
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.aftergut-law.co.il",
   phone: process.env.NEXT_PUBLIC_PHONE || "050-477-4032",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "972504774032", // international format, no +
+  email: process.env.NEXT_PUBLIC_EMAIL || "yair@aftergut-law.co.il",
   gtmId: process.env.NEXT_PUBLIC_GTM_ID || "GTM-KNR636BM",
   // Google Business Profile ("יאיר אפטרגוט עורך דין", CID 12878982401753298063)
   gbp: "https://maps.google.com/?cid=12878982401753298063",
 };
+
+// Map embed of the Google Business Profile location (no API key needed).
+export const MAP_EMBED = "https://maps.google.com/maps?q=" + encodeURIComponent("יאיר אפטרגוט עורך דין, בית לחם 6, קריית אתא") + "&z=16&hl=iw&output=embed";
 
 export const telHref = () => `tel:${SITE.phone.replace(/[^0-9+]/g, "")}`;
 export const waHref = (text = "שלום, אשמח לייעוץ ראשוני") =>
