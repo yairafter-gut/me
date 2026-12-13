@@ -815,3 +815,8 @@ body { background: var(--paper); }
 .ftr-social a:hover { background: rgba(198,164,100,.15); }
 .ftr-social svg { color: var(--gold); }
 .ftr-social .soon { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 1px solid rgba(198,164,100,.3); border-radius: 999px; color: #c9d0df; font-size: 15px; cursor: default; }
+
+/* hero call/WhatsApp buttons duplicate the sticky bottom bar: hide them wherever that bar shows */
+@media (max-width: 1024px) { .hero-alt { display: none !important; } }
+/* consultation button: 15% narrower on mobile (was full width), centered */
+@media (max-width: 720px) { .btn-consult { width: 85% !important; justify-self: center; margin-inline: auto !important; } }
