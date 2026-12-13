@@ -3,6 +3,7 @@ import { pickHeadline } from "@/lib/areas";
 import Reviews from "@/components/Reviews";
 import { Hero, Proof, AreaGrid, About, Process, Faq, Closing } from "@/components/Sections";
 import { BlogDesk } from "@/components/Blog";
+import Popup from "@/components/Popup";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
@@ -28,6 +29,7 @@ export default async function Home({ searchParams }: { searchParams: SP }) {
       <Faq />
       <Closing />
       <BlogDesk />
+      <Popup area={hit?.area?.slug} />
     </>
   );
 }
