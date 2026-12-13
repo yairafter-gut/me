@@ -24,3 +24,9 @@ Final URL suffix ברמת החשבון: `kw={keyword}&utm_source=google&utm_medi
 הטופס דוחף ל-dataLayer אירוע `generate_lead` עם `lead_source`, `lead_area` ו-`user_data.phone_number` (ל-Enhanced Conversions).
 ב-GTM: טריגר Custom Event `generate_lead` → תג GA4 Event + תג Google Ads Conversion (AW-18617723094).
 קליקים על טלפון/WhatsApp: טריגר Click URL מתחיל ב-`tel:` / `https://wa.me`.
+
+## אבטחה
+- כותרות אבטחה (CSP, HSTS, X-Frame-Options, Referrer-Policy, Permissions-Policy) ב-`next.config.ts`. דומיין חיצוני חדש (למשל כלי צ'אט) צריך להיכנס ל-CSP, אחרת הדפדפן יחסום אותו.
+- `/api/lead`: רק מהאתר עצמו (Origin), honeypot + מלכודת זמן, מגבלת קצב לפי IP (5 ב-10 דקות, 20 ביום) ולפי מספר (2 ביום), מספרים ישראליים בלבד, WhatsApp/SMS לפונה רק לנייד. בלוגים הטלפון מוסתר ושם הפונה לא נרשם.
+- מומלץ להוסיף ב-Vercel → Firewall → Rate Limiting כלל על `/api/lead` (למשל 10 בקשות לדקה ל-IP), כי המגבלה בקוד היא לכל שרת בנפרד.
+- `LEADS_WEBHOOK_SECRET`: אם הלידים נשמרים ב-Google Sheet דרך Apps Script, הסקריפט צריך לדחות בקשה שה-`secret` שלה שונה.
