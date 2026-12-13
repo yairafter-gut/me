@@ -73,7 +73,7 @@ export default async function AboutPage({ searchParams }: { searchParams: SP }) 
 
       {/* 6. why us */}
       <section className="ab-hero ab-why">
-        <img src={A.why.img} alt='עו"ד יאיר אפטרגוט, עורך דין נזקי גוף בקריית אתא' width={1100} height={1650} loading="lazy" decoding="async" />
+        <img src={A.why.img} alt='עו"ד יאיר אפטרגוט, עורך דין נזקי גוף בקרית אתא' width={1100} height={1650} loading="lazy" decoding="async" />
         <div className="ab-hero-tx">
           <h2>{A.why.title}</h2>
           <p className="ab-intro">{A.why.text}</p>

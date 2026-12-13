@@ -3,7 +3,7 @@
 export const SITE = {
   name: 'עו"ד יאיר אפטרגוט',
   tagline: "נזקי גוף ומיצוי זכויות",
-  city: "קריית אתא",
+  city: "קרית אתא",
   street: "בית לחם 6",
   geo: { lat: 32.8054362, lng: 35.1061548 },
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.aftergut-law.co.il",
@@ -23,7 +23,7 @@ export const SOCIAL: { key: "facebook" | "instagram"; label: string; url: string
 export const socialUrls = () => SOCIAL.map((s) => s.url).filter(Boolean);
 
 // Map embed of the Google Business Profile location (no API key needed).
-export const MAP_EMBED = "https://maps.google.com/maps?q=" + encodeURIComponent("יאיר אפטרגוט עורך דין, בית לחם 6, קריית אתא") + "&z=16&hl=iw&output=embed";
+export const MAP_EMBED = "https://maps.google.com/maps?q=" + encodeURIComponent("יאיר אפטרגוט עורך דין, בית לחם 6, קרית אתא") + "&z=16&hl=iw&output=embed";
 
 export const telHref = () => `tel:${SITE.phone.replace(/[^0-9+]/g, "")}`;
 export const waHref = (text = "שלום יאיר, אשמח לייעוץ") =>
