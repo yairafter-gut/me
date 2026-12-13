@@ -772,3 +772,11 @@ body { background: var(--paper); }
   .ab-hero:first-child::after { height: calc(100vw * 4 / 3); }
   .ab-hero-tx, .ab-hero:first-child .ab-hero-tx { padding-top: 0; margin-top: -48px; }
 }
+
+/* justified running text site-wide (Dan 2026-12-13); centered blocks, headings, buttons, nav stay as-is */
+:is(main, footer) :is(p, blockquote, dd, li:not(:has(> a:only-child))):not(:is(.legal-hd, .faq-more, .rv-foot, .rv-head, .ct-map-off, .pop-hd, .hero-pic) *):not(.rv-foot, .faq-more) {
+  text-align: justify;
+  text-justify: inter-word;
+}
+.pop-bd :is(p, li), .ck p { text-align: justify; text-justify: inter-word; }
+.pop-hd p { text-align: center; }
