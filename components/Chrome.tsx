@@ -57,7 +57,7 @@ export function Footer() {
             <li><a href={SITE.gbp} target="_blank" rel="noopener">המשרד שלנו ב{SITE.city}: {SITE.street}</a></li>
             <li><a href={SITE.gbp} target="_blank" rel="noopener">ביקורות והגעה ב-Google</a></li>
           </ul>
-          <MapEmbed zoom={18} className="ftr-map" />
+          <MapEmbed zoom={16} compact className="ftr-map" />
           {(
             <div className="ftr-social">
               {SOCIAL.map((s) => {
