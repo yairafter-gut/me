@@ -714,3 +714,9 @@ body { background: var(--paper); }
     mask-image: linear-gradient(270deg, transparent 0%, #000 45%, #000 90%, transparent 100%), linear-gradient(0deg, transparent 0%, #000 14%); }
 }
 @media (min-width: 721px) { .hero-pic { margin-top: 110px; } }
+/* popup: Yair's portrait faded behind the area list (like the reference) */
+.pop-bd { position: relative; isolation: isolate; }
+.pop-bd::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url(/images/yair-cut.webp) no-repeat 50% 0 / 90% auto; opacity: .24; pointer-events: none; }
+.pop-areas label { background: rgba(255,255,255,.7); }
+/* mobile: first screen leaves a ~40px peek of the next band above the sticky bar, so it is clear the page scrolls */
+@media (max-width: 720px) { .hero { min-height: calc(100svh - 64px - 70px); } }
