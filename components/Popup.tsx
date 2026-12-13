@@ -60,7 +60,7 @@ export default function Popup({ area }: { area?: string }) {
         <div className="pop-hd">
           <button className="pop-x" onClick={close} aria-label="סגירה">×</button>
           <img src="/images/monogram.jpg" alt="" width={72} height={40} />
-          <p id="pop-h">צרו קשר לשיחת ייעוץ, ונילחם יחד על הזכויות שלכם</p>
+          <p id="pop-h">בדקו עכשיו אילו זכויות מגיעות לכם</p>
         </div>
         <div className="pop-bd">
           {step === 1 ? (
