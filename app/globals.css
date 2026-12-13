@@ -482,3 +482,19 @@ main > .desk-page:first-child { padding-top: calc(66px + clamp(32px, 5vw, 64px))
   .desk-grid { grid-template-columns: minmax(0, 1fr); }
   .desk-card { border-inline-start: 0 !important; }
 }
+
+/* Practice-areas mega menu (desktop) */
+.nav { align-items: center; }
+.mega { position: relative; }
+.mega-btn { font: inherit; font-size: 15px; font-weight: 500; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; gap: 4px; align-items: center; }
+.mega-btn span { font-size: 11px; transition: transform .2s; }
+.mega.on .mega-btn, .mega-btn:hover { color: var(--blue); }
+.mega.on .mega-btn span { transform: rotate(180deg); }
+.mega-panel { position: absolute; top: 100%; inset-inline-start: 50%; transform: translateX(50%); margin-top: 0; padding: 22px 24px; padding-top: 34px; width: min(880px, 90vw); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; background: transparent; }
+.mega-panel::before { content: ""; position: absolute; inset: 14px 0 0; background: rgba(255,255,255,.97); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-radius: 22px; box-shadow: 0 24px 48px rgba(15,26,56,.2); border: 1px solid var(--line); z-index: -1; }
+.mega-panel[hidden] { display: none; }
+.mega-h { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--gold-ink); }
+.mega-panel ul { list-style: none; margin: 0; padding: 0; }
+.mega-panel a { display: block; padding: 7px 0; font-size: 15px; color: var(--navy); text-decoration: none; }
+.mega-panel a.hub { font-weight: 800; }
+.mega-panel a:hover { color: var(--blue); }

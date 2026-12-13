@@ -3,10 +3,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
+import type { MenuGroup } from "./AreasMenu";
+
 type L = { href: string; label: string };
 
 // Mobile/tablet menu: a round button in the floating header opens a full-width glass panel.
-export default function Menu({ main, areas, info }: { main: L[]; areas: L[]; info: L[] }) {
+export default function Menu({ main, groups, info }: { main: L[]; groups: MenuGroup[]; info: L[] }) {
   const [open, setOpen] = useState(false);
   const path = usePathname();
   useEffect(() => setOpen(false), [path]);
@@ -23,10 +25,14 @@ export default function Menu({ main, areas, info }: { main: L[]; areas: L[]; inf
         <span /><span /><span />
       </button>
       <div id="mnav" className={`mnav${open ? " on" : ""}`} hidden={!open}>
-        <nav aria-label="תפריט ראשי">
+        <nav aria-label="תפריט ראשי" onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
           <ul className="mnav-main">{main.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
-          <p className="mnav-h">תחומי התמחות</p>
-          <ul className="mnav-areas">{areas.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
+          {groups.map((g) => (
+            <div key={g.label}>
+              <p className="mnav-h">{g.label}</p>
+              <ul className="mnav-areas">{g.links.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
+            </div>
+          ))}
           <ul className="mnav-info">{info.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
         </nav>
       </div>
