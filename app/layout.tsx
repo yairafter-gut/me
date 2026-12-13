@@ -6,6 +6,7 @@ import { Header, Footer, StickyBar } from "@/components/Chrome";
 import { SITE } from "@/lib/site";
 import Cookies from "@/components/Cookies";
 import A11y from "@/components/A11y";
+import WaPrefill from "@/components/WaPrefill";
 import JsonLd from "@/components/JsonLd";
 import { siteGraph } from "@/lib/schema";
 import { SEO, OG_IMAGE } from "@/lib/seo";
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <StickyBar />
         <Cookies />
         <A11y />
+        <WaPrefill />
       </body>
     </html>
   );
