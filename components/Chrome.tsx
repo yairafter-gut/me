@@ -6,7 +6,7 @@ import { SITE, telHref, waHref } from "@/lib/site";
 import Menu from "./Menu";
 import { CookieSettings } from "./Cookies";
 
-const MAIN = [{ href: "/", label: "דף הבית" }, { href: "/about", label: "אודות" }, { href: "/blog", label: "מאמרים" }, { href: "#contact", label: "צור קשר" }];
+const MAIN = [{ href: "/", label: "דף הבית" }, { href: "/about", label: "אודות" }, { href: "/blog", label: "מאמרים" }, { href: "/contact", label: "צור קשר" }];
 const INFO = [{ href: "/privacy", label: "מדיניות פרטיות" }, { href: "/terms", label: "תנאי שימוש ומידע משפטי" }, { href: "/accessibility", label: "הצהרת נגישות" }];
 // Grouped the way leading injury/rights firms do it: by who you claim from.
 const MENU: MenuGroup[] = GROUPS.map((g) => ({
@@ -26,7 +26,7 @@ export function Header() {
           <Link href="/about">אודות</Link>
           <AreasMenu groups={MENU} />
           <Link href="/blog">מאמרים</Link>
-          <a href="#contact">צור קשר</a>
+          <Link href="/contact">צור קשר</Link>
         </nav>
         <a className="hdr-call" href={telHref()} data-track="call" aria-label={`התקשרו ${SITE.phone}`}><Icon name="phone" size={18} /><span dir="ltr">{SITE.phone}</span></a>
         <Menu main={MAIN} groups={MENU} info={INFO} />
@@ -51,7 +51,9 @@ export function Footer() {
           <ul>
             <li><a href={telHref()} dir="ltr">{SITE.phone}</a></li>
             <li><a href={waHref()} target="_blank" rel="noopener">WhatsApp</a></li>
-            <li>משרד ב{SITE.city}</li>
+            <li><a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a></li>
+            <li><a href={SITE.gbp} target="_blank" rel="noopener">{SITE.street}, {SITE.city}</a></li>
+            <li><a href={SITE.gbp} target="_blank" rel="noopener">ביקורות והגעה ב-Google</a></li>
           </ul>
         </div>
         <div>
@@ -59,6 +61,7 @@ export function Footer() {
           <ul>
             <li><Link href="/privacy">מדיניות פרטיות</Link></li>
             <li><Link href="/about">אודות המשרד</Link></li>
+            <li><Link href="/contact">צור קשר והגעה</Link></li>
             <li><Link href="/blog">מאמרים ומדריכים</Link></li>
             <li><Link href="/terms">תנאי שימוש ומידע משפטי</Link></li>
             <li><Link href="/accessibility">הצהרת נגישות</Link></li>

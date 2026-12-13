@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { PostGrid } from "@/components/Blog";
 import { Closing } from "@/components/Sections";
 import { POSTS } from "@/lib/blog";
+import { pickHeadline } from "@/lib/areas";
+
+type SP = Promise<Record<string, string | string[] | undefined>>;
+const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 export const metadata: Metadata = {
   title: "מאמרים ומדריכים לנפגעי עבודה ותאונות",
@@ -11,14 +15,17 @@ export const metadata: Metadata = {
   robots: POSTS.every((p) => p.reviewed) ? undefined : { index: false, follow: true },
 };
 
-export default function BlogIndex() {
+export default async function BlogIndex({ searchParams }: { searchParams: SP }) {
+  // Dynamic H1 by search term (standing rule).
+  const sp = await searchParams;
+  const hit = pickHeadline(undefined, one(sp.kw) || one(sp.utm_term));
   return (
     <>
       <section className="band desk desk-page">
         <div className="desk-head">
           <div>
             <p className="desk-kick">מאמרים ומדריכים</p>
-            <h1>מהשולחן של עו"ד אפטרגוט</h1>
+            <h1>{hit ? `מדריכים ל${hit.area.name}, מהשולחן של עו"ד אפטרגוט` : "מהשולחן של עו\"ד אפטרגוט"}</h1>
             <p className="desk-sub">כל מה שצריך לדעת אחרי פגיעה בעבודה או בתאונה: זכויות, טפסים, מועדים וטעויות שעולות בכסף.</p>
           </div>
         </div>

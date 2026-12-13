@@ -1,7 +1,7 @@
 import { SITE } from "@/lib/site";
 import { CookieSettings } from "@/components/Cookies";
 
-export const metadata = { title: "מדיניות פרטיות" };
+export const metadata = { title: "מדיניות פרטיות", alternates: { canonical: "/privacy" } };
 
 export default function Privacy() {
   return (

@@ -35,7 +35,6 @@ export default function LeadForm({ source, area, title = "ייעוץ ראשונ�
     const phone = String(fd.get("tel") || "").replace(/[^\d+]/g, "");
     if (name.length < 2) return setErr("נא למלא שם");
     if (!/^(\+?972|0)5\d{8}$|^(\+?972|0)[2-9]\d{7}$/.test(phone)) return setErr("נא למלא מספר טלפון תקין");
-    if (!fd.get("consent")) return setErr("נא לאשר את יצירת הקשר");
     setErr(""); setState("sending");
     try {
       const res = await fetch("/api/lead", {
@@ -58,7 +57,7 @@ export default function LeadForm({ source, area, title = "ייעוץ ראשונ�
     return (
       <div className="lead done" role="status">
         <strong>תודה, קיבלנו!</strong>
-        <p>עו"ד יאיר אפטרגוט יחזור אליכם בהקדם. שלחנו לכם גם הודעת אישור ל-WhatsApp.</p>
+        <p>עו"ד יאיר אפטרגוט יחזור אליכם בהקדם.</p>
       </div>
     );
 
@@ -70,12 +69,10 @@ export default function LeadForm({ source, area, title = "ייעוץ ראשונ�
       <label htmlFor={`${idPrefix}-tel`}>טלפון</label>
       <input id={`${idPrefix}-tel`} name="tel" type="tel" inputMode="tel" autoComplete="tel" required placeholder="050-0000000" dir="ltr" />
       <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <label className="consent" htmlFor={`${idPrefix}-consent`}>
-        <input id={`${idPrefix}-consent`} name="consent" type="checkbox" defaultChecked />
-        <span>אני מאשר/ת שיחזרו אליי בטלפון וב-WhatsApp בנוגע לפנייה, בהתאם ל<a href="/privacy">מדיניות הפרטיות</a></span>
-      </label>
+      {/* Privacy Protection Law s.11 notice. A pre-ticked box is not valid consent, so the notice replaces it. */}
+      <p className="consent">הפרטים ישמשו רק כדי לחזור אליכם בטלפון או ב-WhatsApp בנוגע לפנייה. <a href="/privacy">מדיניות הפרטיות</a></p>
       {err && <p className="err" role="alert">{err}</p>}
-      <button type="submit" disabled={state === "sending"}>{state === "sending" ? "שולח..." : "חזרו אליי לייעוץ חינם"}</button>
+      <button type="submit" disabled={state === "sending"}>{state === "sending" ? "שולח..." : "חזרו אליי לייעוץ"}</button>
     </form>
   );
 }
