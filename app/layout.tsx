@@ -6,6 +6,8 @@ import { Header, Footer, StickyBar } from "@/components/Chrome";
 import { SITE } from "@/lib/site";
 import Cookies from "@/components/Cookies";
 import A11y from "@/components/A11y";
+import JsonLd from "@/components/JsonLd";
+import { siteGraph } from "@/lib/schema";
 
 const text = Heebo({ subsets: ["hebrew", "latin"], weight: ["400", "500", "700", "800"], variable: "--f-text" });
 
@@ -17,24 +19,6 @@ export const metadata: Metadata = {
   formatDetection: { telephone: false },
 };
 
-// Local business markup: name, address and phone match the Google Business Profile (NAP consistency).
-const LD = {
-  "@context": "https://schema.org",
-  "@type": "LegalService",
-  "@id": `${SITE.url}/#office`,
-  name: SITE.name,
-  url: SITE.url,
-  telephone: "+972-50-477-4032",
-  email: SITE.email,
-  image: `${SITE.url}/images/yair.jpg`,
-  logo: `${SITE.url}/images/logo.jpg`,
-  address: { "@type": "PostalAddress", streetAddress: SITE.street, addressLocality: SITE.city, addressCountry: "IL" },
-  geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng },
-  areaServed: ["קריית אתא", "הקריות", "חיפה", "הצפון"],
-  hasMap: SITE.gbp,
-  sameAs: [SITE.gbp],
-  founder: { "@type": "Person", name: "יאיר אפטרגוט", jobTitle: "עורך דין" },
-};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -46,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${SITE.gtmId}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} /></noscript>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(LD) }} />
+        <JsonLd data={siteGraph} />
         <a href="#main" className="skip">דלג לתוכן הראשי</a>
         <Header />
         <main id="main" tabIndex={-1}>{children}</main>

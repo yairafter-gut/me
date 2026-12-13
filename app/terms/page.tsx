@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd";
+import { page } from "@/lib/schema";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 
@@ -6,6 +8,7 @@ export const metadata = { title: "תנאי שימוש ומידע משפטי", al
 export default function Terms() {
   return (
     <article className="legal">
+      <JsonLd data={page({ path: "/terms", name: "תנאי שימוש ומידע משפטי", crumbs: [{ name: "תנאי שימוש ומידע משפטי" }] })} />
       <header className="legal-hd">
         <p className="legal-kick">מידע משפטי</p>
         <h1>תנאי שימוש ומידע משפטי.</h1>

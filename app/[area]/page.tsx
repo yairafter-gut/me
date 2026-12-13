@@ -1,3 +1,5 @@
+import JsonLd from "@/components/JsonLd";
+import { page, service, serviceId } from "@/lib/schema";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AREAS, areaBySlug, pickHeadline, childrenOf } from "@/lib/areas";
@@ -28,6 +30,7 @@ export default async function AreaPage({ params, searchParams }: { params: P; se
   const family = hub ? [hub, ...childrenOf(hub.slug)].filter((a) => a.slug !== area.slug) : [];
   return (
     <>
+      <JsonLd data={page({ path: `/${area.slug}`, name: `עורך דין ${area.name}`, description: area.sub, crumbs: [...(area.parent && hub ? [{ name: hub.name, path: `/${hub.slug}` }] : []), { name: area.name }], about: { "@id": serviceId(area) }, extra: [service(area)] })} />
       <Hero h1={hit.h1} sub={hit.sub} area={area} points={area.points} />
       <Proof />
       <Tracks area={area} />

@@ -1,3 +1,6 @@
+import { SITE } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { page } from "@/lib/schema";
 import type { Metadata } from "next";
 import { PostGrid } from "@/components/Blog";
 import { Closing } from "@/components/Sections";
@@ -21,6 +24,7 @@ export default async function BlogIndex({ searchParams }: { searchParams: SP }) 
   const hit = pickHeadline(undefined, one(sp.kw) || one(sp.utm_term));
   return (
     <>
+      <JsonLd data={page({ path: "/blog", name: "מאמרים ומדריכים", description: String(metadata.description), type: "CollectionPage", crumbs: [{ name: "מאמרים" }], extra: [{ "@type": "Blog", "@id": `${SITE.url}/blog#blog`, name: "מאמרים ומדריכים", url: `${SITE.url}/blog`, publisher: { "@id": `${SITE.url}/#office` }, inLanguage: "he-IL" }, { "@type": "ItemList", "@id": `${SITE.url}/blog#list`, itemListElement: POSTS.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE.url}/blog/${p.slug}`, name: p.title })) }] })} />
       <section className="band desk desk-page">
         <div className="desk-head">
           <div>
