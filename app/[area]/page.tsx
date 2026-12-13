@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { AREAS, areaBySlug, pickHeadline, childrenOf } from "@/lib/areas";
 import Reviews from "@/components/Reviews";
 import { Hero, Proof, AreaGrid, About, Process, Faq, Closing, Rights, Tracks } from "@/components/Sections";
+import Popup from "@/components/Popup";
 
 type P = Promise<{ area: string }>;
 type SP = Promise<Record<string, string | string[] | undefined>>;
@@ -38,6 +39,7 @@ export default async function AreaPage({ params, searchParams }: { params: P; se
       <Faq items={area.faq} />
       <AreaGrid exclude={hub?.slug || area.slug} />
       <Closing area={area} />
+      <Popup area={area.slug} />
     </>
   );
 }

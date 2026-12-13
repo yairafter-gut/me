@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Icon from "./Icon";
 import LeadForm from "./LeadForm";
+import ConsultButton from "./ConsultButton";
 import { AREAS, type Area } from "@/lib/areas";
 import { SITE, telHref, waHref } from "@/lib/site";
 
@@ -11,22 +12,24 @@ export function Hero({ h1, sub, area, points }: { h1: string; sub: string; area?
         <path d="M-40 560 C 200 600, 380 470, 520 330 C 640 200, 700 60, 640 70 C 580 80, 560 260, 620 420 C 660 520, 760 520, 900 420 C 1020 330, 1120 250, 1260 170" />
       </svg>
       <div className="hero-in">
-        <div className="hero-copy">
+        <div className="hero-head">
           <p className="kicker">{area ? area.name : "משרד עורכי דין לנזקי גוף"} · {SITE.city}</p>
           <h1>{h1}</h1>
+        </div>
+        <figure className="hero-pic">
+          <img src="/images/yair.jpg" alt='עו"ד יאיר אפטרגוט' width={900} height={1350} fetchPriority="high" />
+          <figcaption><b>עו"ד יאיר אפטרגוט</b><span>נכה צה"ל, לוחם וחובש קרבי בגולני</span></figcaption>
+        </figure>
+        <div className="hero-rest">
           <p className="hero-sub">{sub}</p>
           <ul className="ticks">{points.map((p) => <li key={p}><Icon name="check" size={18} />{p}</li>)}</ul>
           <div className="hero-cta">
-            <a href={telHref()} className="btn-gold"><Icon name="phone" size={18} />התקשרו: <span dir="ltr">{SITE.phone}</span></a>
-            <a href={waHref()} className="btn-line" target="_blank" rel="noopener"><Icon name="wa" size={18} />WhatsApp</a>
+            <ConsultButton area={area?.slug} className="btn-gold btn-consult">לייעוץ ראשוני ללא התחייבות <span aria-hidden="true">←</span></ConsultButton>
+            <div className="hero-alt">
+              <a href={telHref()} className="btn-line" data-track="call"><Icon name="phone" size={18} /><span dir="ltr">{SITE.phone}</span></a>
+              <a href={waHref()} className="btn-line" target="_blank" rel="noopener" data-track="whatsapp"><Icon name="wa" size={18} />WhatsApp</a>
+            </div>
           </div>
-        </div>
-        <figure className="hero-pic">
-          <img src="/images/yair.jpg" alt='עו"ד יאיר אפטרגוט' width={900} height={1350} />
-          <figcaption><b>עו"ד יאיר אפטרגוט</b><span>נכה צה"ל, לוחם וחובש קרבי בגולני</span></figcaption>
-        </figure>
-        <div className="hero-form" id="form">
-          <LeadForm source="hero" area={area?.slug} />
         </div>
       </div>
     </section>
@@ -111,7 +114,7 @@ export function About({ short }: { short?: boolean }) {
               <p>לאחר הסמכתו צבר ניסיון במשרדים מובילים בתחום הנזיקין, בוועדות רפואיות ובוועדות ערר, בבתי משפט, בעריכת תחשיבי נזק ובמשא ומתן מול חברות הביטוח. לצד זאת הוא מביא כעשור של ניסיון בעולם הביטוח, בפוליסות בריאות, סיעוד, חיים ורכב.</p>
             </>
           )}
-          <div className="hero-cta"><a href="#form" className="btn-gold">לבדיקת זכויות ללא התחייבות</a><Link href="/about" className="btn-more">עוד על יאיר ←</Link></div>
+          <div className="hero-cta"><ConsultButton>לבדיקת זכויות ללא התחייבות</ConsultButton><Link href="/about" className="btn-more">עוד על יאיר ←</Link></div>
         </div>
       </div>
     </section>
@@ -153,7 +156,7 @@ export function Faq({ items }: { items?: { q: string; a: string }[] }) {
 
 export function Closing({ area }: { area?: Area }) {
   return (
-    <section className="closing">
+    <section className="closing" id="form">
       <div className="closing-in">
         <div>
           <h2>כל יום שעובר יכול לעלות לכם בזכויות</h2>
