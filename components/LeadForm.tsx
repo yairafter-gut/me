@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { normPhone, PHONE_ERR } from "@/lib/phone";
 
 declare global {
   interface Window { dataLayer?: Record<string, unknown>[] }
@@ -26,6 +27,7 @@ export const leadSent = () => { try { return localStorage.getItem("ya_lead") ===
 export default function LeadForm({ source, area, title = "ייעוץ ראשוני ללא התחייבות", compact, idPrefix = "lf" }: Props) {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [err, setErr] = useState("");
+  const [telErr, setTelErr] = useState("");
   const [shownAt] = useState(() => Date.now());
   useEffect(() => { tracking(); }, []);
 
@@ -33,10 +35,12 @@ export default function LeadForm({ source, area, title = "ייעוץ ראשונ�
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const name = String(fd.get("name") || "").trim();
-    const phone = String(fd.get("tel") || "").replace(/[^\d+]/g, "");
+    const intl = normPhone(String(fd.get("tel") || ""));
+    if (!intl) { setTelErr(PHONE_ERR); (e.currentTarget.elements.namedItem("tel") as HTMLInputElement | null)?.focus(); }
     if (name.length < 2) return setErr("נא למלא שם");
-    if (!/^(\+?972|0)5\d{8}$|^(\+?972|0)[2-9]\d{7}$/.test(phone)) return setErr("נא למלא מספר טלפון תקין");
-    setErr(""); setState("sending");
+    if (!intl) return setErr("");
+    const phone = "0" + intl.slice(3);
+    setErr(""); setTelErr(""); setState("sending");
     try {
       const res = await fetch("/api/lead", {
         method: "POST",
@@ -68,7 +72,11 @@ export default function LeadForm({ source, area, title = "ייעוץ ראשונ�
       <label htmlFor={`${idPrefix}-name`}>שם מלא</label>
       <input id={`${idPrefix}-name`} name="name" type="text" autoComplete="name" required />
       <label htmlFor={`${idPrefix}-tel`}>טלפון</label>
-      <input id={`${idPrefix}-tel`} name="tel" type="tel" inputMode="tel" autoComplete="tel" required dir="ltr" />
+      <input id={`${idPrefix}-tel`} name="tel" type="tel" inputMode="tel" autoComplete="tel" required dir="ltr"
+        aria-invalid={telErr ? true : undefined} aria-describedby={telErr ? `${idPrefix}-tel-err` : undefined}
+        onBlur={(e) => setTelErr(e.currentTarget.value.trim() && !normPhone(e.currentTarget.value) ? PHONE_ERR : "")}
+        onInput={(e) => { if (telErr && normPhone(e.currentTarget.value)) setTelErr(""); }} />
+      {telErr && <p id={`${idPrefix}-tel-err`} className="err field-err" role="alert">{telErr}</p>}
       <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       {/* Privacy Protection Law s.11 notice. A pre-ticked box is not valid consent, so the notice replaces it. */}
       <p className="consent">הפרטים ישמשו רק כדי לחזור אליכם בטלפון או ב-WhatsApp בנוגע לפנייה. <a href="/privacy">מדיניות הפרטיות</a></p>
