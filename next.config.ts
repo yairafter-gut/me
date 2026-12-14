@@ -38,6 +38,12 @@ const headers = [
 
 const config: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [
+      // Article removed: the office does not handle non-work personal accidents via NII; private policies are under insurance claims.
+      { source: "/blog/personal-accident-bituach-leumi", destination: "/insurance-claims", permanent: true },
+    ];
+  },
   async headers() {
     return [
       { source: "/:path*", headers },
