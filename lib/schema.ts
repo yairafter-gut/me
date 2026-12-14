@@ -60,7 +60,7 @@ export const siteGraph = {
       alternateName: ['עו"ד יאיר אפטרגוט', "Yair Aftergut"],
       honorificPrefix: 'עו"ד',
       jobTitle: "עורך דין",
-      description: 'עורך דין לנזקי גוף ומיצוי זכויות. התמחה בלשכה המשפטית של המוסד לביטוח לאומי בחיפה.',
+      description: 'עורך דין לנזקי גוף ומיצוי זכויות. התמחה בלשכה המשפטית של המוסד לביטוח לאומי, מחוז חיפה. כ-15 שנות ניסיון בעולם הביטוח.',
       image: `${U}/images/yair.jpg`,
       url: `${U}/about`,
       telephone: PHONE,
