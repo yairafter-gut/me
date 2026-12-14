@@ -39,14 +39,14 @@ export function Hero({ h1, sub, area, points, subH2 }: { h1: string; sub: string
 
 export function Proof() {
   const items = [
-    ["הוכשר בביטוח הלאומי", "התמחות בלשכה המשפטית, מחוז חיפה"],
-    ["היכרות עם המסמכים הרפואיים", "הכנה יסודית לוועדה הרפואית"],
-    ["כעשור בעולם הביטוח", "קורא כל פוליסה ומזהה כל זכות"],
-    ["ליווי אישי וזמין", "יאיר מטפל בתיק שלכם בעצמו"],
+    "הוכשר בביטוח הלאומי",
+    "היכרות עם המסמכים הרפואיים",
+    "כעשור בעולם הביטוח",
+    "ליווי אישי וזמין",
   ];
   return (
     <section className="proof" aria-label="למה אנחנו">
-      {items.map(([t, d]) => <div key={t}><b>{t}</b><span>{d}</span></div>)}
+      {items.map((t) => <div key={t}><Icon name="check" size={18} /><b>{t}</b></div>)}
     </section>
   );
 }
