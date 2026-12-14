@@ -18,7 +18,7 @@ export function Hero({ h1, sub, area, points, subH2 }: { h1: string; sub: string
           <h1>{h1}</h1>
         </div>
         <figure className="hero-pic">
-          <img src="/images/yair-cut.webp" alt='עו"ד יאיר אפטרגוט' width={830} height={800} fetchPriority="high" />
+          <img src="/images/yair-cut.webp" alt='עו"ד יאיר אפטרגוט' width={1304} height={1178} fetchPriority="high" />
           <figcaption><b>עו"ד יאיר אפטרגוט</b><span>נכה צה"ל, לוחם וחובש קרבי בגולני</span></figcaption>
         </figure>
         <div className="hero-rest">
@@ -104,7 +104,7 @@ export function About({ short, alt = 'עו"ד יאיר אפטרגוט, עורך 
   return (
     <section className="band about" id="about">
       <div className="about-in">
-        <img src="/images/about-portrait.webp" alt={alt} width={1100} height={1375} loading="lazy" decoding="async" />
+        <img src="/images/about-portrait.webp" alt={alt} width={1024} height={1536} loading="lazy" decoding="async" />
         <div>
           <h2>מי שעבר את זה בעצמו, יודע להילחם בשבילכם</h2>
           <p>עו"ד יאיר אפטרגוט מתמחה בייצוג נפגעי גוף ובמיצוי זכויות מול המוסד לביטוח לאומי, משרד הביטחון וחברות הביטוח. המשרד, הממוקם בקריית אתא, מעניק ללקוחותיו ליווי אישי, מקצועי וצמוד, מהגשת התביעה הראשונה ועד קבלת מלוא הפיצוי המגיע להם.</p>
