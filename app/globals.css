@@ -80,9 +80,10 @@ h2.hero-sub { font-family: inherit; font-weight: 400; line-height: 1.6; letter-s
 
 /* proof strip */
 .proof { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--navy-2); color: #fff; border-top: 1px solid rgba(198,164,100,.35); }
-.proof div { padding: 22px max(2vw, 16px); border-inline-start: 1px solid rgba(255,255,255,.08); }
-.proof b { display: block; color: var(--gold-2); font-size: 17px; }
-.proof span { font-size: 14px; color: #c5cde0; }
+.proof div { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 20px max(2vw, 14px); border-inline-start: 1px solid rgba(255,255,255,.08); text-align: center; }
+.proof div:first-child { border-inline-start: 0; }
+.proof svg { flex: none; color: var(--gold-2); }
+.proof b { color: #fff; font-size: 17px; font-weight: 600; line-height: 1.35; }
 
 /* practice areas */
 .areas { background: var(--mist); }
@@ -164,6 +165,9 @@ h2.hero-sub { font-family: inherit; font-weight: 400; line-height: 1.6; letter-s
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .process ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .proof { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .proof div { justify-content: flex-start; text-align: start; padding: 16px 14px; border-top: 1px solid rgba(255,255,255,.08); }
+  .proof div:nth-child(odd) { border-inline-start: 0; }
+  .proof b { font-size: 15.5px; }
 }
 @media (max-width: 720px) {
   body { font-size: 16px; }
