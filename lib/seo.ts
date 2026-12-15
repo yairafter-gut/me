@@ -5,7 +5,7 @@
 import type { Metadata } from "next";
 import { SITE } from "./site";
 
-export const OG_IMAGE = { url: "/images/og.jpg", width: 1200, height: 630, alt: 'עו"ד יאיר אפטרגוט, נזקי גוף ומיצוי זכויות' };
+export const OG_IMAGE = { url: "/images/og-2026-12.jpg", width: 1200, height: 630, alt: 'עו"ד יאיר אפטרגוט, נזקי גוף ומיצוי זכויות' };
 
 /** Full metadata for a page. `title` is the whole <title>, no template is added. */
 export function meta({ title, description, path, type = "website", noindex }: { title: string; description: string; path: string; type?: "website" | "article"; noindex?: boolean }): Metadata {
