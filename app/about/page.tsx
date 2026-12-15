@@ -23,10 +23,10 @@ export default async function AboutPage({ searchParams }: { searchParams: SP }) 
   const h1 = hit ? `נעים להכיר, אני יאיר. עורך דין ${hit.area.name}.` : A.hero.title;
   return (
     <div className="ab">
-      <JsonLd data={page({ path: "/about", name: SEO["/about"].title, description: SEO["/about"].description, type: "AboutPage", crumbs: [{ name: "אודות" }], about: { "@id": ID.person }, image: "/images/about-suit.jpg", extra: [{ "@type": "ProfilePage", "@id": `${SITE.url}/about#profile`, url: `${SITE.url}/about`, mainEntity: { "@id": ID.person } }] })} />
+      <JsonLd data={page({ path: "/about", name: SEO["/about"].title, description: SEO["/about"].description, type: "AboutPage", crumbs: [{ name: "אודות" }], about: { "@id": ID.person }, image: "/images/about-portrait.webp", extra: [{ "@type": "ProfilePage", "@id": `${SITE.url}/about#profile`, url: `${SITE.url}/about`, mainEntity: { "@id": ID.person } }] })} />
       {/* 1. hero: full-bleed portrait under a petrol gradient */}
       <section className="ab-hero">
-        <img src={A.hero.img} alt='עו"ד יאיר אפטרגוט' width={1100} height={1650} fetchPriority="high" />
+        <img src={A.hero.img} alt='עו"ד יאיר אפטרגוט' width={1024} height={1536} fetchPriority="high" />
         <div className="ab-hero-tx">
           <p className="ab-kick">{A.hero.kicker}</p>
           <h1>{h1}</h1>
@@ -45,14 +45,14 @@ export default async function AboutPage({ searchParams }: { searchParams: SP }) 
         </div>
       </section>
 
-      {/* 3-4. photo slides */}
+      {/* 3-4. text slides (only two photos are used site-wide) */}
       {A.slides.map((s, i) => (
-        <section key={s.title} className={`ab-slide${i % 2 ? " flip" : ""}`}>
-          <figure>
-            <img src={s.img} alt={`עו"ד יאיר אפטרגוט: ${s.title.replace(/\.$/, "")}`} width={1100} height={1650} loading="lazy" decoding="async" />
-            <figcaption><span className="ab-no">{String(i + 2).padStart(2, "0")}</span><h2>{s.title}</h2></figcaption>
-          </figure>
-          <div className="ab-slide-tx">{s.text.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}</div>
+        <section key={s.title} className={`ab-solid${i % 2 ? " alt" : ""}`}>
+          <div>
+            <span className="ab-no">{String(i + 2).padStart(2, "0")}</span>
+            <h2>{s.title}</h2>
+            {s.text.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
+          </div>
         </section>
       ))}
 
@@ -72,11 +72,10 @@ export default async function AboutPage({ searchParams }: { searchParams: SP }) 
       </section>
 
       {/* 6. why us */}
-      <section className="ab-hero ab-why">
-        <img src={A.why.img} alt='עו"ד יאיר אפטרגוט, עורך דין נזקי גוף' width={1100} height={1650} loading="lazy" decoding="async" />
-        <div className="ab-hero-tx">
+      <section className="ab-solid ab-why">
+        <div>
           <h2>{A.why.title}</h2>
-          <p className="ab-intro">{A.why.text}</p>
+          <p>{A.why.text}</p>
         </div>
       </section>
 
