@@ -61,7 +61,7 @@ export function Footer() {
     <footer className="ftr">
       <div className="ftr-in">
         <div>
-          <img src="/images/logo.jpg" alt={SITE.name} width={110} height={110} />
+          <img className="ftr-logo" src="/images/logo.jpg" alt={SITE.name} width={110} height={110} />
         </div>
         <div>
           <p className="ftr-h">תחומי עיסוק</p>
@@ -71,7 +71,7 @@ export function Footer() {
           <p className="ftr-h">אזורי שירות</p>
           <ul>{CITY_MENU.map((c) => <li key={c.label}><Link href={c.links[0].href}>{c.label}</Link></li>)}<li><Link href="/torts">נזיקין ונפילות</Link></li></ul>
         </div>
-        <div id="contact">
+        <div id="contact" className="ftr-contact">
           <p className="ftr-h">יצירת קשר</p>
           <ul>
             <li><a href={telHref()} dir="ltr">{SITE.phone}</a></li>
