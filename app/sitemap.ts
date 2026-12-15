@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     u("/", 1, [IMG("yair-cut.webp"), IMG("about-portrait.webp")]),
     ...AREAS.map((a) => u(`/${a.slug}`, a.main ? 0.9 : 0.8, [IMG("yair-cut.webp")])),
     u("/practice-areas", 0.8),
-    u("/about", 0.7, ["about-suit-smile.webp", "about-shirt.webp", "about-suit.webp", "about-suit-tie.webp"].map(IMG)),
+    u("/about", 0.7, [IMG("about-portrait.webp")]),
     u("/contact", 0.7),
     u("/faq", 0.7),
     ...(POSTS.every((p) => p.reviewed) ? [u("/blog", 0.6)] : []),

@@ -59,7 +59,7 @@ export default async function PostPage({ params, searchParams }: { params: P; se
       datePublished: post.date,
       dateModified: post.date,
       inLanguage: "he-IL",
-      image: `${SITE.url}/images/yair.jpg`,
+      image: `${SITE.url}/images/about-portrait.webp`,
       mainEntityOfPage: { "@id": `${url}#webpage` },
       isPartOf: { "@type": "Blog", "@id": `${SITE.url}/blog#blog`, name: "מאמרים ומדריכים", url: `${SITE.url}/blog` },
       author: { "@id": ID.person },
