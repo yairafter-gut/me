@@ -2,9 +2,10 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 import { AREAS } from "@/lib/areas";
 import { POSTS } from "@/lib/blog";
+import { LOCAL } from "@/lib/local";
 
 // Date the page content last really changed. Bump it when copy changes, so Google trusts lastmod.
-const UPDATED = "2026-12-13";
+const UPDATED = "2026-12-15";
 const IMG = (n: string) => `${SITE.url}/images/${n}`;
 
 // Only indexable pages: articles join once their legal review flips `reviewed` to true.
@@ -13,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     u("/", 1, [IMG("yair-cut.webp"), IMG("about-portrait.webp")]),
     ...AREAS.map((a) => u(`/${a.slug}`, a.main ? 0.9 : 0.8, [IMG("yair-cut.webp")])),
+    ...LOCAL.map((l) => u(l.path, l.organic ? 0.6 : 0.7)),
     u("/practice-areas", 0.8),
     u("/about", 0.7, [IMG("about-portrait.webp")]),
     u("/contact", 0.7),

@@ -110,7 +110,7 @@ export async function POST(req: Request) {
   // The same number may get at most 2 messages a day, whoever sends the form.
   if (limited("phone:" + phone, 2, 86_400_000)) return ok();
 
-  const areaName = areaBySlug(clean(b.area, 40))?.name || "כללי";
+  const areaName = areaBySlug(clean(b.area, 40))?.name || (clean(b.area, 40) === "torts" ? "נזיקין ונפילות" : "כללי");
   const lead = {
     time: new Date().toISOString(), name, phone, area: areaName,
     source: clean(b.source, 20), page: clean(b.page, 80), kw: clean(b.kw || b.utm_term),

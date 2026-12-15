@@ -8,6 +8,8 @@ import Reviews from "@/components/Reviews";
 import { Hero, Proof, AreaGrid, About, Process, Faq, Closing, Rights, Tracks } from "@/components/Sections";
 import Popup from "@/components/Popup";
 import LocalArea from "@/components/LocalArea";
+import Link from "next/link";
+import { localUnder } from "@/lib/local";
 
 type P = Promise<{ area: string }>;
 type SP = Promise<Record<string, string | string[] | undefined>>;
@@ -45,6 +47,18 @@ export default async function AreaPage({ params, searchParams }: { params: P; se
       <Process />
       <Faq items={area.faq} area={area.slug} />
       <AreaGrid exclude={hub?.slug || area.slug} />
+      {localUnder(area.slug).length > 0 && (
+        <section className="band areas" aria-labelledby="cities-h">
+          <h2 id="cities-h">{area.name} לפי עיר</h2>
+          <ul className="city-links">{localUnder(area.slug).map((l) => <li key={l.path}><Link href={l.path}>{l.name}</Link></li>)}</ul>
+        </section>
+      )}
+      {area.slug === "medical-committees" || area.slug === "general-disability" ? (
+        <section className="band areas" aria-labelledby="appeal-h">
+          <h2 id="appeal-h">קיבלתם החלטה שלא מתאימה למצב?</h2>
+          <ul className="city-links"><li><Link href="/medical-committee-appeal">ערר על ועדה רפואית: מה עושים ומתי</Link></li></ul>
+        </section>
+      ) : null}
       <LocalArea area={area} />
       <Closing area={area} />
       <Popup area={area.slug} />
