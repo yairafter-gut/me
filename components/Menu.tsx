@@ -8,8 +8,9 @@ import type { MenuGroup } from "./AreasMenu";
 type L = { href: string; label: string };
 
 // Mobile/tablet menu: a round button in the floating header opens a full-width glass panel.
-export default function Menu({ main, groups, info }: { main: L[]; groups: MenuGroup[]; info: L[] }) {
+export default function Menu({ main, groups, cities, info }: { main: L[]; groups: MenuGroup[]; cities: MenuGroup[]; info: L[] }) {
   const [open, setOpen] = useState(false);
+  const [city, setCity] = useState(0);
   const path = usePathname();
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
@@ -33,6 +34,13 @@ export default function Menu({ main, groups, info }: { main: L[]; groups: MenuGr
               <ul className="mnav-areas">{g.links.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
             </div>
           ))}
+          <div>
+            <p className="mnav-h">אזורי שירות</p>
+            <div className="mnav-chips" role="group" aria-label="בחירת עיר">
+              {cities.map((c, i) => <button key={c.label} type="button" aria-pressed={i === city} onClick={() => setCity(i)}>{c.label}</button>)}
+            </div>
+            <ul className="mnav-areas">{cities[city]?.links.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
+          </div>
           <ul className="mnav-info">{info.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
         </nav>
       </div>
