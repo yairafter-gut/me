@@ -18,7 +18,7 @@ export const siteGraph = {
       "@id": ID.office,
       name: SITE.name,
       alternateName: ["יאיר אפטרגוט עורך דין", "Yair Aftergut, Attorney", "Aftergut Law"],
-      description: 'משרד עורכי דין לנזקי גוף ומיצוי זכויות בקרית אתא: תאונות דרכים, תאונות עבודה, ביטוח לאומי, נכי צה"ל, נפגעי פעולות איבה ותביעות ביטוח.',
+      description: 'משרד עורכי דין לנזקי גוף ומיצוי זכויות: תאונות דרכים, תאונות עבודה, ביטוח לאומי, נכי צה"ל, נפגעי פעולות איבה ותביעות ביטוח.',
       url: U,
       telephone: PHONE,
       email: SITE.email,

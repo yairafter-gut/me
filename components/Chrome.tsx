@@ -21,7 +21,7 @@ export function Header() {
       <header className="hdr">
         <Link href="/" className="brand">
           <img src="/images/monogram.jpg" alt="" width={72} height={40} />
-          <span><b>{SITE.name}</b><small>{SITE.tagline} · {SITE.city}</small></span>
+          <span><b>{SITE.name}</b><small>{SITE.tagline}</small></span>
         </Link>
         <nav className="nav" aria-label="תחומים">
           <Link href="/about">אודות</Link>

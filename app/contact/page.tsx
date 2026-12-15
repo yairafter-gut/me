@@ -20,7 +20,7 @@ export default async function Contact({ searchParams }: { searchParams: SP }) {
   // Dynamic H1 by search term (standing rule).
   const sp = await searchParams;
   const hit = pickHeadline(undefined, one(sp.kw) || one(sp.utm_term));
-  const h1 = hit ? `עורך דין ${hit.area.name} בקרית אתא` : "המשרד שלנו בקרית אתא";
+  const h1 = hit ? `עורך דין ${hit.area.name}` : "צרו קשר עם המשרד";
   return (
     <>
       <JsonLd data={page({ path: "/contact", name: "צור קשר", description: SEO["/contact"].description, type: "ContactPage", crumbs: [{ name: "צור קשר" }] })} />
@@ -28,7 +28,7 @@ export default async function Contact({ searchParams }: { searchParams: SP }) {
         <header className="legal-hd">
           <p className="legal-kick">צור קשר</p>
           <h1>{h1}</h1>
-          <p>משרתים את קרית אתא, הקריות, חיפה והצפון. אפשר להגיע למשרד, להתקשר, לכתוב ב-WhatsApp או במייל.</p>
+          <p>אפשר להגיע למשרד, להתקשר, לכתוב ב-WhatsApp או במייל.</p>
         </header>
         <div className="ct">
           <div className="ct-info">
