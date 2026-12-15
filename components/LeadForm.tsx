@@ -89,7 +89,7 @@ export default function LeadForm({ source, area, title = "ייעוץ ראשונ�
       {telErr && <p id={`${idPrefix}-tel-err`} className="err field-err" role="alert">{telErr}</p>}
       <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       {/* Privacy Protection Law s.11 notice. A pre-ticked box is not valid consent, so the notice replaces it. */}
-      <p className="consent">הפרטים ישמשו רק כדי לחזור אליכם בטלפון או ב-WhatsApp בנוגע לפנייה. <a href="/privacy">מדיניות הפרטיות</a></p>
+      <p className="consent">הפרטים ישמשו רק כדי לחזור אליכם בטלפון, ב-WhatsApp או ב-SMS בנוגע לפנייה, ולא לפרסום. <a href="/privacy">מדיניות הפרטיות</a></p>
       {err && <p className="err" role="alert">{err}</p>}
       <button type="submit" disabled={state === "sending"}>{state === "sending" ? "שולח..." : "חזרו אליי לייעוץ"}</button>
     </form>
