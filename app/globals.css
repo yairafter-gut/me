@@ -259,6 +259,10 @@ h2.hero-sub { font-family: inherit; font-weight: 400; line-height: 1.6; letter-s
   .ab-hero > img { left: 0; right: auto; }
   .ab-why > img { right: 0; left: auto; }
 }
+/* About hero (desktop): size the portrait by the hero's height, never stretched to the width, and fade its edge into the blue */
+@media (min-width: 900px) {
+  .ab > .ab-hero > img { width: auto; max-width: 62%; aspect-ratio: 2 / 3; object-position: 50% 0; left: max(0px, calc(50% - 640px)); -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 70%, transparent 100%); mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 70%, transparent 100%); }
+}
 
 /* light numbered list slide */
 .ab-list { background: linear-gradient(180deg, #f5f8fd 0%, #dfe7f5 100%); padding: clamp(56px, 9vw, 110px) max(6vw, 20px); }
