@@ -832,3 +832,8 @@ body { background: var(--paper); }
 @media (max-width: 720px) { .btn-consult { width: 85% !important; justify-self: center; margin-inline: auto !important; } }
 /* mobile hero: chest-height portrait (Dec 2026) sits whole in the column instead of being zoomed in */
 @media (max-width: 720px) { .hero-pic img { object-fit: contain; object-position: 50% 22%; } }
+
+/* city pages: links to the same service in other cities */
+.city-links { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 1000px; }
+.city-links a { display: inline-block; padding: 10px 18px; border-radius: 999px; background: #fff; border: 1px solid #d6deec; color: var(--navy); font-weight: 600; text-decoration: none; }
+.city-links a:hover, .city-links a:focus-visible { border-color: var(--gold); }
