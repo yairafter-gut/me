@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     u("/practice-areas", 0.8),
     u("/about", 0.7, [IMG("about-portrait.webp")]),
     u("/contact", 0.7),
+    u("/book", 0.7),
     u("/faq", 0.7),
     ...(POSTS.every((p) => p.reviewed) ? [u("/blog", 0.6)] : []),
     ...POSTS.filter((p) => p.reviewed).map((p) => u(`/blog/${p.slug}`, 0.6, undefined, p.date)),
