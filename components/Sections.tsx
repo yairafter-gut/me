@@ -14,12 +14,12 @@ export function Hero({ h1, sub, area, points, subH2 }: { h1: string; sub: string
       </svg>
       <div className="hero-in">
         <div className="hero-head">
-          <p className="kicker">{area ? area.name : "משרד עורכי דין לנזקי גוף"} · {SITE.city}</p>
+          <p className="kicker">{area ? area.name : "משרד עורכי דין לנזקי גוף"}</p>
           <h1>{h1}</h1>
         </div>
         <figure className="hero-pic">
           <img src="/images/yair-cut.webp" alt='עו"ד יאיר אפטרגוט' width={1304} height={1178} fetchPriority="high" />
-          <figcaption><b>עו"ד יאיר אפטרגוט</b><span>עורך דין נזקי גוף · קרית אתא</span></figcaption>
+          <figcaption><b>עו"ד יאיר אפטרגוט</b><span>עורך דין נזקי גוף ומיצוי זכויות</span></figcaption>
         </figure>
         <div className="hero-rest">
           {subH2 ? <h2 className="hero-sub">{sub}</h2> : <p className="hero-sub">{sub}</p>}
@@ -100,15 +100,15 @@ export function Tracks({ area }: { area: Area }) {
   );
 }
 
-export function About({ short, alt = 'עו"ד יאיר אפטרגוט, עורך דין נזקי גוף בקרית אתא' }: { short?: boolean; alt?: string }) {
+export function About({ short, alt = 'עו"ד יאיר אפטרגוט, עורך דין נזקי גוף' }: { short?: boolean; alt?: string }) {
   return (
     <section className="band about" id="about">
       <div className="about-in">
         <img src="/images/about-portrait.webp" alt={alt} width={1024} height={1536} loading="lazy" decoding="async" />
         <div>
           <h2>ליווי אישי, מקצועי וצמוד, עד קבלת מלוא הזכויות</h2>
-          <p>אני מייצג נפגעי גוף ופועל למיצוי זכויות מול המוסד לביטוח לאומי, משרד הביטחון וחברות הביטוח. מהמשרד שלי בקרית אתא אני מלווה כל לקוח באופן אישי, מקצועי וצמוד, מהגשת התביעה הראשונה ועד קבלת מלוא הפיצוי המגיע לו.</p>
-          <p>אני מכיר לעומק את המסמכים הרפואיים ואת עבודת הוועדות הרפואיות. הניסיון הזה עוזר לי לזהות מה חסר בתיק, להכין את הלקוחות לוועדות ולהבין את המשמעות האמיתית של פגיעה גופנית על החיים.</p>
+          <p>אני מייצג נפגעי גוף ופועל למיצוי זכויות מול המוסד לביטוח לאומי, משרד הביטחון וחברות הביטוח. אני מלווה כל לקוח באופן אישי, מקצועי וצמוד, מהגשת התביעה הראשונה ועד קבלת מלוא הפיצוי המגיע לו.</p>
+          <p>אני קורא כל מסמך רפואי בתיק לעומק ומכיר היטב את עבודת הוועדות הרפואיות. כך אני מזהה כבר בשלב מוקדם מה חסר בתיק, מכין כל לקוח לוועדה ומקפיד שהפגיעה, וההשפעה שלה על העבודה ועל החיים, יקבלו ביטוי מלא בתביעה.</p>
           {!short && (
             <>
               <p>את ההתמחות שלי עשיתי בלשכה המשפטית של המוסד לביטוח לאומי, מחוז חיפה. שם הכנתי כתבי טענות וחוות דעת משפטיות, טיפלתי בערעורים וסייעתי בייצוג בבתי הדין האזוריים לעבודה. ההיכרות מבפנים עם שיקולי המוסד היא יתרון ממשי עבור הלקוחות שלי, כבר משלב הגשת התביעה.</p>
