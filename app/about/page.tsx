@@ -20,7 +20,7 @@ export default async function AboutPage({ searchParams }: { searchParams: SP }) 
   // Dynamic H1 by search term (standing rule): name the practice area the visitor searched for.
   const sp = await searchParams;
   const hit = pickHeadline(undefined, one(sp.kw) || one(sp.utm_term));
-  const h1 = hit ? `נעים להכיר, אני יאיר. עורך דין ${hit.area.name}.` : A.hero.title;
+  const h1 = hit ? `נעים להכיר: עו"ד יאיר אפטרגוט, עורך דין ${hit.area.name}.` : A.hero.title;
   return (
     <div className="ab">
       <JsonLd data={page({ path: "/about", name: SEO["/about"].title, description: SEO["/about"].description, type: "AboutPage", crumbs: [{ name: "אודות" }], about: { "@id": ID.person }, image: "/images/about-portrait.webp", extra: [{ "@type": "ProfilePage", "@id": `${SITE.url}/about#profile`, url: `${SITE.url}/about`, mainEntity: { "@id": ID.person } }] })} />
