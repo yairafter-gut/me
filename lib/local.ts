@@ -631,3 +631,7 @@ export function pickLocalHeadline(p: LocalPage, kw: string | undefined) {
   const rule = term ? p.rules.find((r) => r.match.test(term)) : undefined;
   return rule?.h1 || p.h1;
 }
+
+// Yair, 16.12.2026: the city × practice pages (and torts / appeal / reservists) stay online at their URLs,
+// but are not linked from the menu, the footer or the practice-area pages. Set to true to show the links again.
+export const SHOW_LOCAL_LINKS = false;

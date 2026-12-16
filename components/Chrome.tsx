@@ -6,7 +6,7 @@ import { SITE, SOCIAL, telHref, waHref, mailHref } from "@/lib/site";
 import Menu from "./Menu";
 import { CookieSettings } from "./Cookies";
 import MapEmbed from "./MapEmbed";
-import { LOCAL, CITIES, type CityKey } from "@/lib/local";
+import { LOCAL, CITIES, SHOW_LOCAL_LINKS, type CityKey } from "@/lib/local";
 
 const MAIN = [{ href: "/", label: "דף הבית" }, { href: "/about", label: "אודות" }, { href: "/practice-areas", label: "תחומי עיסוק" }, { href: "/blog", label: "מאמרים" }, { href: "/faq", label: "שאלות ותשובות" }, { href: "/contact", label: "צור קשר" }];
 const INFO = [{ href: "/privacy", label: "מדיניות פרטיות" }, { href: "/terms", label: "תנאי שימוש ומידע משפטי" }, { href: "/accessibility", label: "הצהרת נגישות" }];
@@ -21,7 +21,7 @@ const MENU: MenuGroup[] = GROUPS.map((g) => ({
   label: g.label,
   links: [
     ...areasIn(g.key).map((a) => ({ href: `/${a.slug}`, label: a.main && areasIn(g.key).some((x) => x.parent === a.slug) ? `${a.name}: כל הזכויות` : a.name, hub: !!a.main })),
-    ...(EXTRA[g.key] || []),
+    ...(SHOW_LOCAL_LINKS ? EXTRA[g.key] || [] : []),
   ],
 }));
 // "אזורי שירות": one column per city, Kiryat Ata first (Dan's 14.12 menu proposal).
@@ -44,13 +44,13 @@ export function Header() {
         <nav className="nav" aria-label="תחומים">
           <Link href="/about">אודות</Link>
           <AreasMenu groups={MENU} />
-          <AreasMenu groups={CITY_MENU} label="אזורי שירות" id="mega-cities" foot={CITY_FOOT} cols={5} />
+          {SHOW_LOCAL_LINKS && <AreasMenu groups={CITY_MENU} label="אזורי שירות" id="mega-cities" foot={CITY_FOOT} cols={5} />}
           <Link href="/blog">מאמרים</Link>
           <Link href="/faq">שאלות ותשובות</Link>
           <Link href="/contact">צור קשר</Link>
         </nav>
         <a className="hdr-call" href={telHref()} data-track="call" aria-label={`התקשרו ${SITE.phone}`}><Icon name="phone" size={18} /><span dir="ltr">{SITE.phone}</span></a>
-        <Menu main={MAIN} groups={MENU} cities={CITY_MENU} info={INFO} />
+        <Menu main={MAIN} groups={MENU} cities={SHOW_LOCAL_LINKS ? CITY_MENU : []} info={INFO} />
       </header>
     </div>
   );
@@ -59,7 +59,7 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="ftr">
-      <div className="ftr-in">
+      <div className={SHOW_LOCAL_LINKS ? "ftr-in" : "ftr-in no-cities"}>
         <div>
           <img className="ftr-logo" src="/images/logo.jpg" alt={SITE.name} width={110} height={110} />
         </div>
@@ -67,10 +67,12 @@ export function Footer() {
           <p className="ftr-h">תחומי עיסוק</p>
           <ul>{AREAS.filter((a) => a.main || a.footer).map((a) => <li key={a.slug}><Link href={`/${a.slug}`}>{a.name}</Link></li>)}<li><Link href="/practice-areas">כל תחומי העיסוק</Link></li></ul>
         </div>
+        {SHOW_LOCAL_LINKS && (
         <div>
           <p className="ftr-h">אזורי שירות</p>
           <ul>{CITY_MENU.map((c) => <li key={c.label}><Link href={c.links[0].href}>{c.label}</Link></li>)}<li><Link href="/torts">נזיקין ונפילות</Link></li></ul>
         </div>
+        )}
         <div id="contact" className="ftr-contact">
           <p className="ftr-h">יצירת קשר</p>
           <ul>

@@ -859,3 +859,6 @@ body { background: var(--paper); }
   .ftr-in > div:last-child ul { grid-template-columns: 1fr 1fr; column-gap: 16px; }
   .ftr-map { max-width: none; aspect-ratio: 16 / 7; }
 }
+/* city pages hidden from the footer (Yair 16.12): one column less */
+@media (min-width: 901px) { .ftr-in.no-cities { grid-template-columns: auto repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .ftr-in.no-cities > div:nth-child(2) { grid-column: 1 / -1; } }

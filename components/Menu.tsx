@@ -34,13 +34,13 @@ export default function Menu({ main, groups, cities, info }: { main: L[]; groups
               <ul className="mnav-areas">{g.links.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
             </div>
           ))}
-          <div>
+          {cities.length > 0 && <div>
             <p className="mnav-h">אזורי שירות</p>
             <div className="mnav-chips" role="group" aria-label="בחירת עיר">
               {cities.map((c, i) => <button key={c.label} type="button" aria-pressed={i === city} onClick={() => setCity(i)}>{c.label}</button>)}
             </div>
             <ul className="mnav-areas">{cities[city]?.links.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
-          </div>
+          </div>}
           <ul className="mnav-info">{info.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
         </nav>
       </div>
