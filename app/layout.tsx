@@ -3,7 +3,7 @@ import Script from "next/script";
 import { Heebo } from "next/font/google";
 import "./globals.css";
 import { Header, Footer, StickyBar } from "@/components/Chrome";
-import { SITE } from "@/lib/site";
+import { SITE, PAUSED } from "@/lib/site";
 import Cookies from "@/components/Cookies";
 import A11y from "@/components/A11y";
 import WaPrefill from "@/components/WaPrefill";
@@ -37,10 +37,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${SITE.gtmId}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} /></noscript>
         <JsonLd data={siteGraph} />
         <a href="#main" className="skip">דלג לתוכן הראשי</a>
-        <Header />
+        {!PAUSED && <Header />}
         <main id="main" tabIndex={-1}>{children}</main>
-        <Footer />
-        <StickyBar />
+        {!PAUSED && <><Footer /><StickyBar /></>}
         <Cookies />
         <A11y />
         <WaPrefill />

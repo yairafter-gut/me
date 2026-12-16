@@ -32,3 +32,7 @@ export const waHref = (text = "שלום יאיר, אשמח לייעוץ") =>
 // E-mail links: fixed subject (Dan, 13.12): the address appears only in the footer and on /contact.
 export const mailHref = () =>
   `mailto:${SITE.email}?subject=${encodeURIComponent("פנייה מהאתר לייעוץ משפטי דחוף")}&body=${encodeURIComponent("שלום יאיר,\n\nאשמח ליצירת קשר דחוף.\n\nשם:\nטלפון:\n")}`;
+
+// Site pause (Yair, 16.12.2026): while true, every page shows the "coming soon" page (proxy.ts).
+// To bring the site back: set SITE_PAUSED=0 in Vercel and redeploy (or revert this change).
+export const PAUSED = (process.env.SITE_PAUSED ?? "1") !== "0";
