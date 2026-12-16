@@ -42,6 +42,11 @@ const config: NextConfig = {
     return [
       // Article removed: the office does not handle non-work personal accidents via NII; private policies are under insurance claims.
       { source: "/blog/personal-accident-bituach-leumi", destination: "/insurance-claims", permanent: true },
+      // City / torts / appeal / reservists pages removed (Yair, 16.12.2026): send any old link to the matching main page.
+      { source: "/:area(work-accidents|road-accidents|bituach-leumi|idf-veterans)/:city(haifa|kiryat-ata|kiryat-bialik|kiryat-motzkin|kiryat-yam)", destination: "/:area", permanent: false },
+      { source: "/torts/:path*", destination: "/", permanent: false },
+      { source: "/medical-committee-appeal", destination: "/medical-committees", permanent: false },
+      { source: "/reservists", destination: "/idf-veterans", permanent: false },
     ];
   },
   async headers() {
