@@ -24,7 +24,7 @@ export const siteGraph = {
       email: SITE.email,
       logo: { "@type": "ImageObject", "@id": ID.logo, url: `${U}/images/logo.jpg`, caption: SITE.name },
       image: [`${U}/images/about-portrait.webp`, `${U}/images/og-2026-12.jpg`],
-      address: { "@type": "PostalAddress", streetAddress: SITE.street, addressLocality: SITE.city, addressRegion: "מחוז חיפה", addressCountry: "IL" },
+      address: { "@type": "PostalAddress", streetAddress: SITE.street, addressLocality: SITE.city, postalCode: SITE.postalCode, addressRegion: "מחוז חיפה", addressCountry: "IL" },
       geo: { "@type": "GeoCoordinates", latitude: SITE.geo.lat, longitude: SITE.geo.lng },
       hasMap: SITE.gbp,
       sameAs: [SITE.gbp, ...socialUrls()],

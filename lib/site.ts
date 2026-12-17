@@ -5,6 +5,7 @@ export const SITE = {
   tagline: "נזקי גוף ומיצוי זכויות",
   city: "קרית אתא",
   street: "בית לחם 6",
+  postalCode: "2808139", // Israel Post lookup, 17.12.2026
   geo: { lat: 32.8054362, lng: 35.1061548 },
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.aftergut-law.co.il",
   phone: process.env.NEXT_PUBLIC_PHONE || "050-477-4032",
