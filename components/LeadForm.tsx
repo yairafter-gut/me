@@ -32,6 +32,8 @@ function openNow() {
   return false;
 }
 
+const NAME_ERR = "נא למלא שם";
+
 export const leadSent = () => { try { return localStorage.getItem("ya_lead") === "1"; } catch { return false; } };
 
 export default function LeadForm({ source, area, title = "ייעוץ ראשוני ללא התחייבות", compact, idPrefix = "lf" }: Props) {
@@ -47,7 +49,7 @@ export default function LeadForm({ source, area, title = "ייעוץ ראשונ�
     const name = String(fd.get("name") || "").trim();
     const intl = normPhone(String(fd.get("tel") || ""));
     if (!intl) { setTelErr(PHONE_ERR); (e.currentTarget.elements.namedItem("tel") as HTMLInputElement | null)?.focus(); }
-    if (name.length < 2) return setErr("נא למלא שם");
+    if (name.length < 2) return setErr(NAME_ERR);
     if (!intl) return setErr("");
     const phone = "0" + intl.slice(3);
     setErr(""); setTelErr(""); setState("sending");
@@ -79,8 +81,8 @@ export default function LeadForm({ source, area, title = "ייעוץ ראשונ�
   return (
     <form className={`lead${compact ? " compact" : ""}`} onSubmit={onSubmit} noValidate>
       <p className="lead-t">{title}</p>
-      <label htmlFor={`${idPrefix}-name`}>שם מלא</label>
-      <input id={`${idPrefix}-name`} name="name" type="text" autoComplete="name" required />
+      <label htmlFor={`${idPrefix}-name`}>שם</label>
+      <input id={`${idPrefix}-name`} name="name" type="text" autoComplete="name" required aria-invalid={err === NAME_ERR ? true : undefined} />
       <label htmlFor={`${idPrefix}-tel`}>טלפון</label>
       <input id={`${idPrefix}-tel`} name="tel" type="tel" inputMode="tel" autoComplete="tel" required dir="ltr"
         aria-invalid={telErr ? true : undefined} aria-describedby={telErr ? `${idPrefix}-tel-err` : undefined}
