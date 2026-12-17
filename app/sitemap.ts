@@ -4,7 +4,7 @@ import { AREAS } from "@/lib/areas";
 import { POSTS } from "@/lib/blog";
 
 // Date the page content last really changed. Bump it when copy changes, so Google trusts lastmod.
-const UPDATED = "2026-12-13";
+const UPDATED = "2026-12-16";
 const IMG = (n: string) => `${SITE.url}/images/${n}`;
 
 // Only indexable pages: articles join once their legal review flips `reviewed` to true.
