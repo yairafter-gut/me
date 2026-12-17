@@ -3,13 +3,15 @@ import { useEffect, useRef, useState } from "react";
 import LeadForm, { leadSent } from "./LeadForm";
 import { AREAS } from "@/lib/areas";
 
-// Two-step consultation popup (modelled on the Markman-Tomshin site): pick the area, then name + phone.
+// Consultation popup: name + phone. The area-picking step is switched off for now (ASK_AREA);
+// set it to true to bring back the two-step flow (pick the area, then name + phone).
+const ASK_AREA = false;
 // Opens once per session, after 20s or on exit intent (desktop). Never after a lead was sent.
 // Easy to dismiss: ×, Esc, click outside. Focus is trapped while open and restored on close.
 export default function Popup({ area }: { area?: string }) {
   const [open, setOpen] = useState(false);
   const [pick, setPick] = useState<string | undefined>(area);
-  const [step, setStep] = useState<1 | 2>(area ? 2 : 1);
+  const [step, setStep] = useState<1 | 2>(area || !ASK_AREA ? 2 : 1);
   const box = useRef<HTMLDivElement>(null);
   const back = useRef<HTMLElement | null>(null);
 
@@ -28,7 +30,7 @@ export default function Popup({ area }: { area?: string }) {
       const a = (e as CustomEvent<string | undefined>).detail || area;
       try { sessionStorage.setItem("ya_pop", "1"); } catch {}
       back.current = document.activeElement as HTMLElement;
-      setPick(a); setStep(a ? 2 : 1); setOpen(true);
+      setPick(a); setStep(a || !ASK_AREA ? 2 : 1); setOpen(true);
     };
     (window as unknown as { __yaPop?: boolean }).__yaPop = true;
     document.addEventListener("mouseout", onLeave);
@@ -75,7 +77,7 @@ export default function Popup({ area }: { area?: string }) {
             </fieldset>
           ) : (
             <>
-              {!area && <button type="button" className="pop-back" onClick={() => setStep(1)}>→ חזרה לבחירת תחום</button>}
+              {!area && ASK_AREA && <button type="button" className="pop-back" onClick={() => setStep(1)}>→ חזרה לבחירת תחום</button>}
               <LeadForm source="popup" area={pick} title="השאירו שם וטלפון, ויאיר יחזור אליכם מייד" compact idPrefix="pop" />
             </>
           )}
