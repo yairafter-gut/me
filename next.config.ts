@@ -47,6 +47,8 @@ const config: NextConfig = {
       { source: "/torts/:path*", destination: "/", permanent: false },
       { source: "/medical-committee-appeal", destination: "/medical-committees", permanent: false },
       { source: "/reservists", destination: "/idf-veterans", permanent: false },
+      // Micro-trauma page hidden (Yair, 17.12.2026): old links go to the work accidents page.
+      { source: "/micro-trauma", destination: "/work-accidents", permanent: false },
     ];
   },
   async headers() {
