@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { normPhone } from "@/lib/phone";
 import { areaBySlug } from "@/lib/areas";
+import { cityName } from "@/lib/geo";
 
 /*
   Env vars (set in Vercel → Settings → Environment Variables):
@@ -111,12 +112,15 @@ export async function POST(req: Request) {
   if (limited("phone:" + phone, 2, 86_400_000)) return ok();
 
   const areaName = areaBySlug(clean(b.area, 40))?.name || "כללי";
+  // City of the ad click: where the searcher is, else the place named in the search (lib/geo.ts).
+  const city = cityName(clean(b.loc_physical_ms, 20)) || cityName(clean(b.loc_interest_ms, 20)) || "";
+  const areaCity = city ? `${areaName} · ${city}` : areaName;
   const lead = {
     time: new Date().toISOString(), name, phone, area: areaName,
     source: clean(b.source, 20), page: clean(b.page, 80), kw: clean(b.kw || b.utm_term),
-    campaign: clean(b.utm_campaign), gclid: clean(b.gclid, 200),
+    campaign: clean(b.utm_campaign), gclid: clean(b.gclid, 200), city,
   };
-  console.log("lead", JSON.stringify({ time: lead.time, phone: mask(phone), area: areaName, source: lead.source, page: lead.page }));
+  console.log("lead", JSON.stringify({ time: lead.time, phone: mask(phone), area: areaName, city, source: lead.source, page: lead.page }));
 
   const mobile = /^9725\d{8}$/.test(phone);
   const owner = process.env.OWNER_WHATSAPP;
@@ -130,8 +134,8 @@ export async function POST(req: Request) {
       : Promise.resolve(false),
     // 2. Alert to Yair
     owner
-      ? waTemplate(owner, process.env.WA_TEMPLATE_OWNER || "new_lead_alert", [name, local, areaName]).then(
-          (ok) => ok || sms(owner, `ליד חדש: ${name} ${local} (${areaName})${lead.kw ? " | " + lead.kw : ""}`)
+      ? waTemplate(owner, process.env.WA_TEMPLATE_OWNER || "new_lead_alert", [name, local, areaCity]).then(
+          (ok) => ok || sms(owner, `ליד חדש: ${name} ${local} (${areaCity})${lead.kw ? " | " + lead.kw : ""}`)
         )
       : Promise.resolve(false),
     // 3. Store. LEADS_WEBHOOK_SECRET is sent so the Sheet script can reject requests that are not from this site.

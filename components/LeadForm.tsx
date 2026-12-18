@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { normPhone, PHONE_ERR } from "@/lib/phone";
+import { cityName } from "@/lib/geo";
 
 declare global {
   interface Window { dataLayer?: Record<string, unknown>[] }
@@ -11,7 +12,7 @@ type Props = { source: string; area?: string; title?: string; compact?: boolean;
 function tracking() {
   if (typeof window === "undefined") return {};
   const q = new URLSearchParams(window.location.search);
-  const keep = ["kw", "utm_term", "utm_source", "utm_medium", "utm_campaign", "gclid", "gbraid", "wbraid"];
+  const keep = ["kw", "utm_term", "utm_source", "utm_medium", "utm_campaign", "gclid", "gbraid", "wbraid", "loc_physical_ms", "loc_interest_ms"];
   const out: Record<string, string> = {};
   keep.forEach((k) => { const v = q.get(k); if (v) out[k] = v.slice(0, 200); });
   try {
@@ -54,17 +55,20 @@ export default function LeadForm({ source, area, title = "ייעוץ ראשונ�
     const phone = "0" + intl.slice(3);
     setErr(""); setTelErr(""); setState("sending");
     try {
+      const track = tracking();
+      const city = cityName(track.loc_physical_ms) || cityName(track.loc_interest_ms) || "לא ידוע";
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, area, source, page: location.pathname, website: fd.get("website"), ...tracking(), t: Date.now() - shownAt }),
+        body: JSON.stringify({ name, phone, area, source, page: location.pathname, website: fd.get("website"), ...track, t: Date.now() - shownAt }),
       });
       if (!res.ok) throw new Error();
       setState("done");
       try { localStorage.setItem("ya_lead", "1"); } catch {}
       window.dataLayer = window.dataLayer || [];
-      // GTM: trigger "generate_lead" → GA4 event + Google Ads conversion (Enhanced Conversions reads user_data.phone_number)
-      window.dataLayer.push({ event: "generate_lead", lead_source: source, lead_area: area || "general", user_data: { phone_number: phone.replace(/^0/, "+972") } });
+      // GTM: trigger "generate_lead" → GA4 event + Google Ads conversion (Enhanced Conversions reads user_data.phone_number).
+      // lead_city: the city of the ad click (lib/geo.ts), for a GA4 custom dimension.
+      window.dataLayer.push({ event: "generate_lead", lead_source: source, lead_area: area || "general", lead_city: city, user_data: { phone_number: phone.replace(/^0/, "+972") } });
     } catch {
       setState("error"); setErr("משהו השתבש. אפשר להתקשר אלינו או לשלוח הודעת WhatsApp.");
     }
