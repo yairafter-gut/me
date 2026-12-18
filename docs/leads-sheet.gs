@@ -11,6 +11,7 @@
  * The URL is public, so every request must carry SECRET; anything else is ignored.
  */
 const SECRET = 'PASTE_LEADS_WEBHOOK_SECRET_HERE';
+const SHEET_ID = '10rLfivUPXrjZOKOyEM_8_rd-YDdUeGj9rE4NRL-NrnQ'; // "לידים מהאתר" in Yair's Drive
 const LEADS = 'לידים';
 const UPLOAD = 'העלאה לגוגל אדס';
 const SETTINGS = 'הגדרות';
@@ -29,7 +30,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
-    SpreadsheetApp.getActiveSpreadsheet().getSheetByName(LEADS).appendRow([
+    SpreadsheetApp.openById(SHEET_ID).getSheetByName(LEADS).appendRow([
       isNaN(when) ? new Date() : when, t(b.name), t(local), t(b.area), t(b.source), t(b.page), t(b.kw),
       t(b.campaign), t(b.utm_source), t(b.utm_medium), t(b.loc), t(b.gclid), t(b.gbraid), t(b.wbraid), 'חדש',
     ]);
@@ -45,7 +46,7 @@ function out_(ok) {
 
 /** Run once: time zone, column formats and the Google Ads upload formula. Safe to run again. */
 function setup() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = SpreadsheetApp.openById(SHEET_ID);
   ss.setSpreadsheetTimeZone('Asia/Jerusalem');
   const leads = ss.getSheetByName(LEADS);
   leads.getRange('A2:A').setNumberFormat('dd/mm/yyyy hh:mm');
