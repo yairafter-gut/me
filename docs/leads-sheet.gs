@@ -33,6 +33,8 @@ function doPost(e) {
     SpreadsheetApp.openById(SHEET_ID).getSheetByName(LEADS).appendRow([
       isNaN(when) ? new Date() : when, t(b.name), t(local), t(b.area), t(b.source), t(b.page), t(b.kw),
       t(b.campaign), t(b.utm_source), t(b.utm_medium), t(b.loc), t(b.gclid), t(b.gbraid), t(b.wbraid), 'חדש',
+      // P (case-opened date) and Q (value) are Yair's; the city goes last so the upload formula's columns stay put.
+      '', '', t(b.city),
     ]);
   } finally {
     lock.releaseLock();
@@ -53,6 +55,7 @@ function setup() {
   leads.getRange('C2:C').setNumberFormat('@');
   leads.getRange('P2:P').setNumberFormat('dd/mm/yyyy');
   leads.getRange('Q2:Q').setNumberFormat('#,##0 ₪');
+  if (!leads.getRange('R1').getValue()) leads.getRange('R1').setValue('עיר');
 
   // Rows with status "תיק נפתח" and a case-opened date, in Google Ads' offline conversion format.
   // Conversion time: the case-opened date at 12:00, or the lead time + 1 hour when the case opened the same day
