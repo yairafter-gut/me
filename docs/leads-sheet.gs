@@ -58,7 +58,7 @@ function setup() {
   // Conversion time: the case-opened date at 12:00, or the lead time + 1 hour when the case opened the same day
   // (Google Ads rejects a conversion time earlier than the click).
   const L = "'" + LEADS + "'!", G = "'" + SETTINGS + "'!";
-  ss.getSheetByName(UPLOAD).getRange('A3').setFormula(
+  ss.getSheetByName(UPLOAD).getRange('A2').setFormula(
     '=IFERROR(ARRAYFORMULA(FILTER({' +
       L + 'L2:L,' +
       'IF(' + L + 'C2:C="","","+972"&MID(' + L + 'C2:C,2,20)),' +
