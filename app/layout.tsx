@@ -9,6 +9,8 @@ import A11y from "@/components/A11y";
 import WaPrefill from "@/components/WaPrefill";
 import ContactClicks from "@/components/ContactClicks";
 import JsonLd from "@/components/JsonLd";
+import LpSwitch from "@/components/LpChrome";
+import { LpHeader, LpFooter } from "@/components/Lp";
 import { siteGraph } from "@/lib/schema";
 import { SEO, OG_IMAGE } from "@/lib/seo";
 
@@ -38,9 +40,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${SITE.gtmId}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} /></noscript>
         <JsonLd data={siteGraph} />
         <a href="#main" className="skip">דלג לתוכן הראשי</a>
-        <Header />
+        <LpSwitch lp={<LpHeader />}><Header /></LpSwitch>
         <main id="main" tabIndex={-1}>{children}</main>
-        <Footer />
+        <LpSwitch lp={<LpFooter />}><Footer /></LpSwitch>
         <StickyBar />
         <Cookies />
         <A11y />

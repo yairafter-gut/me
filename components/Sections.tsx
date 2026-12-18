@@ -5,8 +5,9 @@ import ConsultButton from "./ConsultButton";
 import { AREAS, type Area } from "@/lib/areas";
 import { SITE, telHref, waHref } from "@/lib/site";
 import { GENERAL_FAQ, AREA_TOPIC } from "@/lib/faq";
+import { Rating } from "./Lp";
 
-export function Hero({ h1, sub, area, points, subH2 }: { h1: string; sub: string; area?: Area; points: string[]; subH2?: boolean }) {
+export function Hero({ h1, sub, area, points, subH2, rating }: { h1: string; sub: string; area?: Area; points: string[]; subH2?: boolean; rating?: boolean }) {
   return (
     <section className="hero">
       <svg className="flourish" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -16,6 +17,7 @@ export function Hero({ h1, sub, area, points, subH2 }: { h1: string; sub: string
         <div className="hero-head">
           <p className="kicker">{area ? area.name : "משרד עורכי דין לנזקי גוף"}</p>
           <h1>{h1}</h1>
+          {rating && <Rating light />}
         </div>
         <figure className="hero-pic">
           <img src="/images/yair-cut.webp" alt='עו"ד יאיר אפטרגוט' width={1304} height={1178} fetchPriority="high" />
