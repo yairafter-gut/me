@@ -29,7 +29,7 @@ export default function Cookies() {
   const pick = (v: "all" | "essential") => { setConsent(v); setShow(false); };
   return (
     <div className="ck" role="region" aria-label="הגדרות עוגיות">
-      <p>אנחנו משתמשים בעוגיות חיוניות כדי שהאתר יעבוד כמו שצריך. עוגיות למדידה ולפרסום יופעלו רק באישורכם. <Link href="/privacy#cookies">פרטים נוספים</Link></p>
+      <p>עוגיות חיוניות פועלות תמיד. עוגיות למדידה ולפרסום רק באישורכם. <Link href="/privacy#cookies">פרטים</Link></p>
       <div className="ck-b">
         <button onClick={() => pick("all")} className="ck-yes">אישור הכול</button>
         <button onClick={() => pick("essential")} className="ck-no">רק חיוניות</button>

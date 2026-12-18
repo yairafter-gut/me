@@ -846,3 +846,48 @@ body { background: var(--paper); }
   .ftr-in > div:last-child ul { grid-template-columns: 1fr 1fr; column-gap: 16px; }
   .ftr-map { max-width: none; aspect-ratio: 16 / 7; }
 }
+
+/* ===== ad landing pages (/lp/[area]): no menu, early form, short ===== */
+.lp-hdr { justify-content: space-between; }
+.lp-hdr .brand { cursor: default; }
+.lp-rate { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; text-decoration: none; color: var(--ink); }
+.lp-rate b { font-size: 16px; }
+.lp-rate .lp-stars { color: #f4b400; letter-spacing: 1px; }
+.lp-rate.light { color: #dbe2f2; background: rgba(255,255,255,.08); border: 1px solid rgba(198,164,100,.45); border-radius: 999px; padding: 5px 12px; }
+.lp-rate.light b { color: #fff; }
+.lp-form { background: var(--sky); }
+.lp-form-in { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 40px; align-items: center; }
+.lp-form h2 { text-align: start; margin-bottom: 10px; }
+.lp-form p { color: #2c3650; margin: 0 0 16px; }
+.lp-proof { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.lp-proof li { display: flex; gap: 10px; align-items: center; font-weight: 500; color: var(--navy); }
+.lp-proof svg { color: var(--gold); flex: none; }
+.lp-about-in { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 36px; align-items: center; }
+.lp-about-in img { width: 100%; border-radius: 24px; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
+.lp-about-in h2 { text-align: start; }
+.lp-about-in p { color: #2c3650; }
+.lp-about details summary { cursor: pointer; font-weight: 700; color: var(--blue); }
+.lp-ftr { background: var(--navy-2); color: #c9d2e6; text-align: center; padding: 28px 16px 90px; font-size: 14px; }
+.lp-ftr p { margin: 0 0 8px; }
+.lp-ftr b { color: #fff; }
+.lp-ftr a { color: #c9d2e6; }
+.lp-ftr .lp-note { font-size: 12px; opacity: .8; }
+@media (min-width: 1025px) { .lp-ftr { padding-bottom: 28px; } }
+@media (max-width: 720px) {
+  .lp-form-in { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .lp-proof { display: none; }
+  .lp-about-in { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .lp-about-in img { border-radius: 14px; }
+  .lp-about-in h2 { font-size: 22px; }
+  .lp-rate.light { font-size: 12px; padding: 4px 10px; margin-top: 8px; gap: 5px; }
+  .lp-rate .lp-cnt { display: none; }
+}
+
+/* cookie banner, phones: one slim strip above the call bar instead of a large card */
+@media (max-width: 720px) {
+  .ck { inset-inline: 8px; bottom: 64px; padding: 10px 12px; border-radius: 16px; display: flex; align-items: center; gap: 10px; }
+  .ck p { margin: 0; font-size: 12.5px; line-height: 1.4; flex: 1; }
+  .ck-b { grid-template-columns: 1fr; gap: 6px; flex: none; }
+  .ck button { min-height: 34px; padding: 0 12px; font-size: 13px; }
+}
+.lp-form .lead.compact { background: #fff; padding: 22px; border-radius: 16px; box-shadow: 0 14px 34px rgba(15,26,56,.14); border-top: 4px solid var(--gold); }
