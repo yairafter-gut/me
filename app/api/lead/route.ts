@@ -10,7 +10,7 @@ import { areaBySlug } from "@/lib/areas";
   WA_TEMPLATE_OWNER         template sent to Yair (default new_lead_alert, params: name, phone, area)
   OWNER_WHATSAPP            Yair's mobile, e.g. 9725XXXXXXXX
   TWILIO_SID / TWILIO_TOKEN / TWILIO_FROM   optional SMS fallback
-  LEADS_WEBHOOK_URL         optional: Google Apps Script / Make / Zapier URL that stores the lead (e.g. in a Sheet)
+  LEADS_WEBHOOK_URL         optional: Google Apps Script web app that stores the lead in the leads Sheet (docs/leads-sheet.gs)
   LEADS_WEBHOOK_SECRET      optional: shared secret sent as "secret" in the body; the Sheet script should reject other requests
 */
 
@@ -114,7 +114,11 @@ export async function POST(req: Request) {
   const lead = {
     time: new Date().toISOString(), name, phone, area: areaName,
     source: clean(b.source, 20), page: clean(b.page, 80), kw: clean(b.kw || b.utm_term),
-    campaign: clean(b.utm_campaign), gclid: clean(b.gclid, 200),
+    campaign: clean(b.utm_campaign), utm_source: clean(b.utm_source, 40), utm_medium: clean(b.utm_medium, 40),
+    // Google Ads location id of the click ({loc_physical_ms} in the final URL suffix), when the ad passes it.
+    loc: clean(b.loc_physical_ms, 20),
+    // Click ids, kept so a lead that becomes a paying case can be reported back to Google Ads (offline conversion import).
+    gclid: clean(b.gclid, 200), gbraid: clean(b.gbraid, 200), wbraid: clean(b.wbraid, 200),
   };
   console.log("lead", JSON.stringify({ time: lead.time, phone: mask(phone), area: areaName, source: lead.source, page: lead.page }));
 

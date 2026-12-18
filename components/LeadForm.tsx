@@ -11,7 +11,7 @@ type Props = { source: string; area?: string; title?: string; compact?: boolean;
 function tracking() {
   if (typeof window === "undefined") return {};
   const q = new URLSearchParams(window.location.search);
-  const keep = ["kw", "utm_term", "utm_source", "utm_medium", "utm_campaign", "gclid", "gbraid", "wbraid"];
+  const keep = ["kw", "utm_term", "utm_source", "utm_medium", "utm_campaign", "gclid", "gbraid", "wbraid", "loc_physical_ms"];
   const out: Record<string, string> = {};
   keep.forEach((k) => { const v = q.get(k); if (v) out[k] = v.slice(0, 200); });
   try {
