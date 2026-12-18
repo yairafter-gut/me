@@ -17,6 +17,11 @@ Final URL suffix ברמת החשבון: `kw={keyword}&utm_source=google&utm_medi
 ## לידים
 `app/api/lead/route.ts`: כל ליד שולח WhatsApp לפונה (תבנית `lead_thanks_case_type`), WhatsApp ליאיר (תבנית `new_lead_alert`), ו-SMS כגיבוי אם WhatsApp נכשל. אפשר גם לשמור ל-Google Sheet דרך `LEADS_WEBHOOK_URL`.
 
+### גיליון הלידים ותיקים משלמים
+- כל ליד נשמר בגיליון "לידים מהאתר" בדרייב דרך Apps Script (`docs/leads-sheet.gs`, הוראות התקנה בראש הקובץ) → `LEADS_WEBHOOK_URL` + `LEADS_WEBHOOK_SECRET` ב-Vercel.
+- נשמרים: זמן, שם, טלפון, תחום, טופס, עמוד, מילת חיפוש, קמפיין, utm_source/medium, מיקום הקליק (`loc_physical_ms`), GCLID/GBRAID/WBRAID.
+- ליד שהפך לתיק: בגיליון סטטוס "תיק נפתח" + תאריך פתיחה (+ שווי). הלשונית "העלאה לגוגל אדס" מתמלאת אוטומטית, ו-Google Ads מושך אותה בהעלאה מתוזמנת (Goals → Uploads → Schedules → Google Sheets) לפעולת המרה "תיק נפתח".
+
 תבנית ליאיר להגשה ב-Meta (UTILITY, he), שם `new_lead_alert`:
 > ליד חדש מהאתר: {{1}}, טלפון {{2}}, תחום: {{3}}. מומלץ לחזור תוך 5 דקות.
 
