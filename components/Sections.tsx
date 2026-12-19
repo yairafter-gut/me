@@ -1,3 +1,4 @@
+import OpenNow from "./OpenNow";
 import Link from "next/link";
 import Icon from "./Icon";
 import LeadForm from "./LeadForm";
@@ -7,18 +8,32 @@ import { SITE, telHref, waHref } from "@/lib/site";
 import { GENERAL_FAQ, AREA_TOPIC } from "@/lib/faq";
 import { Rating } from "./Lp";
 
-export function Hero({ h1, sub, area, points, subH2, rating, loc }: { h1: string; sub: string; area?: Area; points: string[]; subH2?: boolean; rating?: boolean; loc?: string }) {
+/** Gold hand-drawn underline under the words of the H1 that echo the visitor's search. */
+function Marked({ text, mark }: { text: string; mark?: string }) {
+  const i = mark ? text.indexOf(mark) : -1;
+  if (!mark || i < 0) return <>{text}</>;
   return (
-    <section className="hero">
+    <>
+      {text.slice(0, i)}
+      <span className="h1-mark">{mark}<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C50 2 120 13 198 5" /></svg></span>
+      {text.slice(i + mark.length)}
+    </>
+  );
+}
+
+export function Hero({ h1, sub, area, points, subH2, rating, loc, mark, openBadge }: { h1: string; sub: string; area?: Area; points: string[]; subH2?: boolean; rating?: boolean; loc?: string; mark?: string; openBadge?: boolean }) {
+  return (
+    <section className={openBadge ? "hero lp-hero-sheen" : "hero"}>
       <svg className="flourish" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <path d="M-40 560 C 200 600, 380 470, 520 330 C 640 200, 700 60, 640 70 C 580 80, 560 260, 620 420 C 660 520, 760 520, 900 420 C 1020 330, 1120 250, 1260 170" />
       </svg>
       <div className="hero-in">
         <div className="hero-head">
           <p className="kicker">{area ? area.name : "משרד עורכי דין לנזקי גוף"}</p>
-          <h1>{h1}</h1>
+          <h1><Marked text={h1} mark={mark} /></h1>
           {loc && <h2 className="hero-loc">{loc}</h2>}
           {rating && <Rating light />}
+          {openBadge && <OpenNow />}
         </div>
         <figure className="hero-pic">
           <img src="/images/yair-cut.webp" alt='עו"ד יאיר אפטרגוט' width={1304} height={1178} fetchPriority="high" />

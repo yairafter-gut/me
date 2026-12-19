@@ -400,7 +400,10 @@ export function pickHeadline(area: Area | undefined, kw: string | undefined) {
   const a = area || (term ? [...AREAS.filter((x) => !x.main), ...AREAS.filter((x) => x.main)].find((x) => x.keys.test(term)) : undefined);
   if (!a) return null;
   const rule = term ? a.rules.find((r) => r.match.test(term)) : undefined;
-  return { h1: rule?.h1 || a.h1, sub: rule?.sub || a.sub, area: a };
+  const h1 = rule?.h1 || a.h1;
+  // The words in the H1 that echo the search: the rule's phrase, else the area's own keywords.
+  const mark = ((rule && h1.match(rule.match)) || h1.match(a.keys))?.[0];
+  return { h1, sub: rule?.sub || a.sub, area: a, mark };
 }
 
 export const areasIn = (g: GroupKey) => AREAS.filter((a) => a.group === g);

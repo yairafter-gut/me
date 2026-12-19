@@ -13,6 +13,8 @@ import { LpForm, LpAbout, LpFaq } from "@/components/Lp";
 // the full /[area] pages stay the organic pages.
 type P = Promise<{ area: string }>;
 type SP = Promise<Record<string, string | string[] | undefined>>;
+// Trial of the "wow" effects (gold underline on the searched words + live open-now badge), one page first.
+const WOW = new Set(["road-accidents"]);
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 export function generateStaticParams() {
@@ -33,7 +35,7 @@ export default async function LandingPage({ params, searchParams }: { params: P;
   const hit = pickHeadline(area, one(sp.kw) || one(sp.utm_term))!;
   return (
     <>
-      <Hero h1={hit.h1} loc={locationLine(one(sp.loc_i), one(sp.loc_p))} sub={hit.sub} area={area} points={area.points.slice(0, 3)} rating />
+      <Hero h1={hit.h1} loc={locationLine(one(sp.loc_i), one(sp.loc_p))} sub={hit.sub} area={area} points={area.points.slice(0, 3)} rating {...(WOW.has(area.slug) ? { mark: hit.mark, openBadge: true } : {})} />
       <LpForm area={area} />
       <Rights area={area} />
       <Reviews />
