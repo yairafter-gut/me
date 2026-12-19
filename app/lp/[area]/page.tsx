@@ -5,6 +5,7 @@ import { AREAS, areaBySlug, pickHeadline } from "@/lib/areas";
 import Reviews from "@/components/Reviews";
 import Popup from "@/components/Popup";
 import { Hero, Rights, Closing } from "@/components/Sections";
+import { locationLine } from "@/lib/geo";
 import { LpForm, LpAbout, LpFaq } from "@/components/Lp";
 
 // Ad landing pages: the Final URL of the Google Ads campaigns.
@@ -32,7 +33,7 @@ export default async function LandingPage({ params, searchParams }: { params: P;
   const hit = pickHeadline(area, one(sp.kw) || one(sp.utm_term))!;
   return (
     <>
-      <Hero h1={hit.h1} sub={hit.sub} area={area} points={area.points.slice(0, 3)} rating />
+      <Hero h1={hit.h1} loc={locationLine(one(sp.loc_i), one(sp.loc_p))} sub={hit.sub} area={area} points={area.points.slice(0, 3)} rating />
       <LpForm area={area} />
       <Rights area={area} />
       <Reviews />
