@@ -25,7 +25,7 @@ const CITY: Record<string, string> = {
   "9237305": "עכו",
 };
 
-export const FALLBACK_PLACE = "חיפה והקריות";
+export const FALLBACK_PLACE = "קריית אתא, הקריות וחיפה";
 
 export function placeFromIds(interest?: string, physical?: string): string | null {
   // the place they searched for wins over where they are
