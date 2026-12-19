@@ -15,7 +15,7 @@ export default function OpenNow() {
   return (
     <p className={`open-now${open ? "" : " off"}`}>
       <span className="open-dot" aria-hidden="true" />
-      {open ? "המשרד פתוח עכשיו · מענה תוך דקות" : "המשרד סגור · נחזור אליכם בפתיחה"}
+      {open ? "פתוח עכשיו · מענה תוך דקות" : "המשרד סגור · נחזור אליכם בפתיחה"}
     </p>
   );
 }

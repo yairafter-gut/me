@@ -785,7 +785,7 @@ body { background: var(--paper); }
 }
 
 /* justified running text site-wide (Dan 2026-12-13); centered blocks, headings, buttons, nav stay as-is */
-:is(main, footer) :is(p, blockquote, dd, li:not(:has(> a:only-child))):not(:is(.lead.done, .legal-hd, .faq-more, .rv-foot, .rv-head, .ct-map-off, .pop-hd, .hero-pic) *):not(.rv-foot, .faq-more, .lead-t, .ab-kick, .desk-kick, .post-meta, .hp) {
+:is(main, footer) :is(p, blockquote, dd, li:not(:has(> a:only-child))):not(:is(.lead.done, .legal-hd, .faq-more, .rv-foot, .rv-head, .ct-map-off, .pop-hd, .hero-pic) *):not(.rv-foot, .faq-more, .lead-t, .ab-kick, .desk-kick, .post-meta, .hp, .open-now) {
   text-align: justify;
   text-justify: inter-word;
 }
