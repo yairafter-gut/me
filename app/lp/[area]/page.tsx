@@ -15,6 +15,8 @@ type P = Promise<{ area: string }>;
 type SP = Promise<Record<string, string | string[] | undefined>>;
 // Trial of the "wow" effects (gold underline on the searched words + live open-now badge), one page first.
 const WOW = new Set(["road-accidents"]);
+// Short hero sub-line for ad traffic (a few words read in seconds); others keep the area's full sub.
+const LP_SUB: Record<string, string> = { "road-accidents": "פיצוי מחברת הביטוח ומהביטוח הלאומי, במקביל." };
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
 
 export function generateStaticParams() {
@@ -35,7 +37,7 @@ export default async function LandingPage({ params, searchParams }: { params: P;
   const hit = pickHeadline(area, one(sp.kw) || one(sp.utm_term))!;
   return (
     <>
-      <Hero h1={hit.h1} loc={locationLine(one(sp.loc_i), one(sp.loc_p))} sub={hit.sub} area={area} points={area.points.slice(0, 3)} rating {...(WOW.has(area.slug) ? { mark: hit.mark, openBadge: true } : {})} />
+      <Hero h1={hit.h1} loc={locationLine(one(sp.loc_i), one(sp.loc_p))} sub={LP_SUB[area.slug] && hit.sub === area.sub ? LP_SUB[area.slug] : hit.sub} area={area} points={area.points.slice(0, 3)} rating {...(WOW.has(area.slug) ? { mark: hit.mark, openBadge: true } : {})} />
       <LpForm area={area} />
       <Rights area={area} />
       <Reviews />

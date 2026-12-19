@@ -910,3 +910,4 @@ body { background: var(--paper); }
 @keyframes open-ping { to { transform: scale(2.6); opacity: 0; } }
 @media (max-width: 720px) { .open-now { font-size: 13px; padding: 5px 12px; min-height: 32px; margin-top: 8px; } }
 @media (prefers-reduced-motion: reduce) { .h1-mark path { animation: none; stroke-dashoffset: 0; } .open-dot::after, .lp-hero-sheen::after { animation: none; display: none; } }
+.lp-hero-sheen .hero-sub { text-align: start; }
