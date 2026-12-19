@@ -1,4 +1,5 @@
 "use client";
+import { openNow } from "@/lib/hours";
 import { useEffect, useState } from "react";
 import { normPhone, PHONE_ERR } from "@/lib/phone";
 
@@ -20,16 +21,6 @@ function tracking() {
     sessionStorage.setItem("ya_track", JSON.stringify(saved));
     return saved;
   } catch { return out; }
-}
-
-/** Office hours, Israel time (verified GBP): Sun-Thu 09-19, Fri 09-12. */
-function openNow() {
-  const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Jerusalem", weekday: "short", hour: "numeric", hourCycle: "h23" })
-    .formatToParts(new Date()).map((x) => [x.type, x.value]));
-  const h = Number(p.hour);
-  if (["Sun", "Mon", "Tue", "Wed", "Thu"].includes(p.weekday)) return h >= 9 && h < 19;
-  if (p.weekday === "Fri") return h >= 9 && h < 12;
-  return false;
 }
 
 const NAME_ERR = "נא למלא שם";
