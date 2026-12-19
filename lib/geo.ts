@@ -37,5 +37,5 @@ export function placeFromIds(interest?: string, physical?: string): string | nul
 }
 
 export function locationLine(interest?: string, physical?: string) {
-  return `ליווי משפטי לתושבי ${placeFromIds(interest, physical) || FALLBACK_PLACE}`;
+  return `שירות ב${placeFromIds(interest, physical) || FALLBACK_PLACE}`;
 }
